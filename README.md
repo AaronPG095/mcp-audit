@@ -54,6 +54,13 @@ candidate file parsed successfully. A valid editor settings file without MCP
 servers also satisfies the check. Use `scan --no-global --require-config`
 to require a config in the repository. An explicit `--config` also counts.
 
+### Local Remediation Reports
+
+Run `node dist/cli.js scan --no-global --remediation` for a Markdown worklist.
+Add `--format json` for a versioned JSON report. Each active finding includes
+its location, reason, and a suggested fix for review. The worklist omits
+config bodies and evidence excerpts and counts suppressed findings separately.
+
 ---
 
 ## Rule Catalog (14 Rules)

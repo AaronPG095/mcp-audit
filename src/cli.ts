@@ -6,6 +6,7 @@ import { DEFAULT_INSPECT_TIMEOUT_MS } from './inspect/client.js';
 import { buildLockfile, DEFAULT_LOCKFILE_NAME, writeLockfile } from './lockfile/lockfile.js';
 import { formatJsonReport } from './reporters/json.js';
 import { formatMarkdownReport } from './reporters/markdown.js';
+import { formatRemediationReport } from './reporters/remediation.js';
 import { formatSarifReport } from './reporters/sarif.js';
 import { formatTerminalReport } from './reporters/terminal.js';
 import type { FailOnThreshold, OutputFormat } from './types.js';
@@ -25,6 +26,7 @@ Options:
   --config <path>        Additional MCP config file to scan (repeatable)
   --no-global            Skip user/global client configs (repo + --config only)
   --require-config       For scan, exit 1 unless at least one config is successfully parsed
+  --remediation          For scan, emit a findings-only report (Markdown by default, or JSON)
   --inspect              Enable read-only live tools/list + resources/list inspection
   --timeout <ms>         Per-server inspection timeout in ms (default: ${DEFAULT_INSPECT_TIMEOUT_MS})
   --lockfile <path>      Path to lockfile (default: <cwd>/${DEFAULT_LOCKFILE_NAME})
@@ -81,6 +83,7 @@ export async function runCli(
         config: { type: 'string', multiple: true },
         'no-global': { type: 'boolean', default: false },
         'require-config': { type: 'boolean', default: false },
+        remediation: { type: 'boolean', default: false },
         inspect: { type: 'boolean', default: false },
         timeout: { type: 'string' },
         lockfile: { type: 'string' },
@@ -115,6 +118,11 @@ export async function runCli(
       throw new Error('--require-config is supported only by scan.');
     }
     const format = parseFormat(parsed.values.format);
+    if (parsed.values.remediation && (
+      command !== 'scan' || (parsed.values.format && format !== 'json' && format !== 'markdown')
+    )) {
+      throw new Error('--remediation is supported by scan with Markdown or JSON output.');
+    }
     const failOn = parseFailOn(parsed.values['fail-on']);
     const inspectTimeoutMs = parseTimeout(parsed.values.timeout);
     const resolvedLockfile = parsed.values.lockfile
@@ -164,8 +172,9 @@ export async function runCli(
       noIgnore: parsed.values['no-ignore'],
     });
 
-    const stdout =
-      format === 'json'
+    const stdout = parsed.values.remediation
+      ? `${formatRemediationReport(result, format === 'json' ? 'json' : 'markdown')}\n`
+      : format === 'json'
         ? `${formatJsonReport(result)}\n`
         : format === 'sarif'
           ? `${formatSarifReport(result)}\n`
