@@ -3,6 +3,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { runAudit, shouldFailAudit, TOOL_VERSION } from './engine.js';
 import { DEFAULT_INSPECT_TIMEOUT_MS } from './inspect/client.js';
+import { compareSnapshots, formatSnapshotComparison } from './lockfile/compare.js';
 import { buildLockfile, DEFAULT_LOCKFILE_NAME, writeLockfile } from './lockfile/lockfile.js';
 import { formatJsonReport } from './reporters/json.js';
 import { formatMarkdownReport } from './reporters/markdown.js';
@@ -15,11 +16,13 @@ const HELP_TEXT = `mcp-audit v${TOOL_VERSION} — Read-only MCP Security & Permi
 
 Usage:
   mcp-audit [scan|lock|diff] [options]
+  mcp-audit compare <baseline> <current> [--format terminal|json]
 
 Commands:
   scan                   Audit MCP configs (default). Add --inspect for live tools/list checks
   lock                   Inspect configured servers (read-only) and write mcp-audit.lock.json
   diff                   Inspect configured servers and fail on schema/description drift vs lockfile
+  compare                Compare two saved lockfiles without inspecting any servers
 
 Options:
   --cwd <dir>            Project directory to scan (default: current directory)
@@ -42,6 +45,8 @@ Exit codes:
   0  No findings at or above --fail-on threshold
   1  Finding threshold or --require-config check failed
   2  Invalid CLI usage or runtime error
+
+For compare: 0 = no drift, 1 = drift, 2 = invalid input.
 `;
 
 function parseFailOn(raw: string | undefined): FailOnThreshold {
@@ -105,7 +110,7 @@ export async function runCli(
     }
 
     const command = parsed.positionals[0] ?? 'scan';
-    if (command !== 'scan' && command !== 'lock' && command !== 'diff') {
+    if (command !== 'scan' && command !== 'lock' && command !== 'diff' && command !== 'compare') {
       return {
         exitCode: 2,
         stdout: '',
@@ -122,6 +127,26 @@ export async function runCli(
       command !== 'scan' || (parsed.values.format && format !== 'json' && format !== 'markdown')
     )) {
       throw new Error('--remediation is supported by scan with Markdown or JSON output.');
+    }
+    if (command === 'compare') {
+      const [, baseline, current] = parsed.positionals;
+      if (!baseline || !current || parsed.positionals.length !== 3) {
+        throw new Error('Usage: mcp-audit compare <baseline> <current> [--format terminal|json]');
+      }
+      if (format !== 'terminal' && format !== 'json') {
+        throw new Error('compare supports terminal or JSON output.');
+      }
+      if (parsed.values.inspect || parsed.values.config || parsed.values.lockfile ||
+        parsed.values.timeout || parsed.values['ignore-file'] || parsed.values['no-ignore'] ||
+        parsed.values['fail-on']) {
+        throw new Error('compare reads only the supplied lockfiles. Audit and inspection flags do not apply.');
+      }
+      const comparison = compareSnapshots(path.resolve(cwd, baseline), path.resolve(cwd, current));
+      return {
+        exitCode: comparison.changes.length > 0 ? 1 : 0,
+        stdout: `${formatSnapshotComparison(comparison, format)}\n`,
+        stderr: '',
+      };
     }
     const failOn = parseFailOn(parsed.values['fail-on']);
     const inspectTimeoutMs = parseTimeout(parsed.values.timeout);
