@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.4 Scan Coverage
 ticket: local://MCPA:MCPA-Plan-v0-4-Scan-Coverage-2026-11
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewVerdict: pass
 reviewSession: /root/coverage_review
 baseBranch: main
 reviewFingerprint: 923053ce1617ef51021601cbe14b18d25c2e5ce50e7b36dc1f62d3de1fa07e77
+pr: https://github.com/AaronPG095/mcp-audit/pull/8
 ---
 # v0.4 Scan Coverage
 
