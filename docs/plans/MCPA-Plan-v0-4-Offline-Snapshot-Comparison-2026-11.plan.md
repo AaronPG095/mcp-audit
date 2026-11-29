@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.4 Offline Snapshot Comparison
 ticket: local://MCPA:MCPA-Plan-v0-4-Offline-Snapshot-Comparison-2026-11
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewVerdict: warn
 reviewSession: /root/coverage_review
 baseBranch: main
 reviewFingerprint: e35f4609e08ea92d9d63df5923b08f08cb8f301417e8bca4f32b32740dd1faf3
+pr: https://github.com/AaronPG095/mcp-audit/pull/10
 ---
 # v0.4 Offline Snapshot Comparison
 
