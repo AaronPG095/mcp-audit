@@ -45,8 +45,14 @@ npx mcp-audit scan --ignore-file .mcp-audit-ignore.json
 
 ### Exit Codes
 - `0` — Clean (no findings at or above `--fail-on`, default `HIGH`)
-- `1` — One or more findings at or above `--fail-on`
+- `1` — Findings at or above `--fail-on`, or no successfully parsed config with `scan --require-config`
 - `2` — Invalid CLI usage or runtime error
+
+Terminal and JSON reports show which config paths were scanned, missing,
+skipped, or had errors. `scan --require-config` checks that at least one
+candidate file parsed successfully. A valid editor settings file without MCP
+servers also satisfies the check. Use `scan --no-global --require-config`
+to require a config in the repository. An explicit `--config` also counts.
 
 ---
 

@@ -19,18 +19,20 @@ function toDisplayPath(filePath: string, cwd: string): string {
 export function formatMarkdownReport(result: AuditResult): string {
   const lines: string[] = [];
   const c = result.summary.countsBySeverity;
-  const passed = result.findings.length === 0;
-
-  lines.push(
-    passed
-      ? `### ✅ mcp-audit v${result.version} — PASS`
-      : `### ❌ mcp-audit v${result.version} — ${result.summary.totalFindings} Finding(s) Detected`,
-  );
+  const scannedCount = result.coverage.filter((config) => config.status === 'scanned').length;
+  const title = `mcp-audit v${result.version}`;
+  if (result.findings.length > 0) {
+    lines.push(`### ❌ ${title} — ${result.summary.totalFindings} Finding(s) Detected`);
+  } else if (scannedCount > 0) {
+    lines.push(`### ✅ ${title} — PASS`);
+  } else {
+    lines.push(`### ⚠️ ${title} — No config was successfully scanned`);
+  }
   lines.push('');
 
   const mode = result.inspections ? 'static + dynamic read-only' : 'static read-only';
   lines.push(
-    `Scanned **${result.summary.configsScanned}** config(s), **${result.summary.serversScanned}** enabled server(s) (${mode}).`,
+    `Scanned **${scannedCount}** config(s), **${result.summary.serversScanned}** enabled server(s) (${mode}).`,
   );
   lines.push('');
 

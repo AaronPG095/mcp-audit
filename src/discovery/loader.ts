@@ -3,6 +3,8 @@ import { parseJsonc } from '../parsers/jsonc.js';
 import { parseToml } from '../parsers/toml.js';
 import type {
   CandidateConfigPath,
+  ConfigCoverage,
+  ConfigCoverageStatus,
   DiscoveredConfig,
   McpServerConfig,
   TransportKind,
@@ -127,28 +129,38 @@ export function extractServersFromParsedConfig(parsed: unknown): McpServerConfig
   return servers;
 }
 
-export function loadConfigFile(candidate: CandidateConfigPath): DiscoveredConfig | null {
+function loadConfigFile(candidate: CandidateConfigPath): {
+  config: DiscoveredConfig | null;
+  status: ConfigCoverageStatus;
+} {
   let isFile = false;
   try {
     const stats = statSync(candidate.path);
     isFile = stats.isFile();
-  } catch {
-    // Missing or unreadable path -> skip silently unless custom
-    if (candidate.scope === 'custom') {
-      return {
-        path: candidate.path,
-        client: candidate.client,
-        format: candidate.format,
-        scope: candidate.scope,
-        exists: false,
-        servers: [],
-        parseError: `Config file not found: ${candidate.path}`,
-      };
-    }
-    return null;
+  } catch (error) {
+    const code = isRecord(error) ? error.code : undefined;
+    const status = code === 'ENOENT' || code === 'ENOTDIR' ? 'missing' : 'error';
+    const config = candidate.scope === 'custom' ? {
+      path: candidate.path,
+      client: candidate.client,
+      format: candidate.format,
+      scope: candidate.scope,
+      exists: false,
+      servers: [],
+      parseError: status === 'missing' ? 'Config file not found' : 'Config path could not be accessed',
+    } : null;
+    return { config, status };
   }
 
-  if (!isFile) return null;
+  if (!isFile) return { config: null, status: 'skipped' };
+
+  const metadata = {
+    path: candidate.path,
+    client: candidate.client,
+    format: candidate.format,
+    scope: candidate.scope,
+    exists: true,
+  };
 
   try {
     const rawText = readFileSync(candidate.path, 'utf8');
@@ -165,34 +177,37 @@ export function loadConfigFile(candidate: CandidateConfigPath): DiscoveredConfig
     }
 
     const servers = extractServersFromParsedConfig(parsed);
+    return { config: { ...metadata, servers }, status: 'scanned' };
+  } catch {
     return {
-      path: candidate.path,
-      client: candidate.client,
-      format: candidate.format,
-      scope: candidate.scope,
-      exists: true,
-      servers,
-    };
-  } catch (err) {
-    return {
-      path: candidate.path,
-      client: candidate.client,
-      format: candidate.format,
-      scope: candidate.scope,
-      exists: true,
-      servers: [],
-      parseError: err instanceof Error ? err.message : String(err),
+      config: {
+        ...metadata,
+        servers: [],
+        parseError: `Could not read or parse ${candidate.format} configuration`,
+      },
+      status: 'error',
     };
   }
 }
 
-export function loadAllConfigs(candidates: CandidateConfigPath[]): DiscoveredConfig[] {
-  const results: DiscoveredConfig[] = [];
+export function loadAllConfigs(candidates: CandidateConfigPath[]): {
+  configs: DiscoveredConfig[];
+  coverage: ConfigCoverage[];
+} {
+  const configs: DiscoveredConfig[] = [];
+  const coverage: ConfigCoverage[] = [];
   for (const candidate of candidates) {
-    const loaded = loadConfigFile(candidate);
-    if (loaded) {
-      results.push(loaded);
+    const { config, status } = loadConfigFile(candidate);
+    if (config) {
+      configs.push(config);
     }
+    coverage.push({
+      path: candidate.path,
+      client: candidate.client,
+      scope: candidate.scope,
+      status,
+      enabledServers: config?.servers.filter((server) => !server.disabled).map((server) => server.name) ?? [],
+    });
   }
-  return results;
+  return { configs, coverage };
 }
