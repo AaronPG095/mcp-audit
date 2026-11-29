@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.4 Local Remediation Reports
 ticket: local://MCPA:MCPA-Plan-v0-4-Local-Remediation-Reports-2026-11
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewVerdict: warn
 reviewSession: /root/coverage_review
 baseBranch: main
 reviewFingerprint: 0fc9589020d352a6f35275c68d79aa6a7e55e0aaed2de5e9c6a420c27e66796b
+pr: https://github.com/AaronPG095/mcp-audit/pull/9
 ---
 # v0.4 Local Remediation Reports
 
