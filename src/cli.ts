@@ -24,6 +24,7 @@ Options:
   --cwd <dir>            Project directory to scan (default: current directory)
   --config <path>        Additional MCP config file to scan (repeatable)
   --no-global            Skip user/global client configs (repo + --config only)
+  --require-config       For scan, exit 1 unless at least one config is successfully parsed
   --inspect              Enable read-only live tools/list + resources/list inspection
   --timeout <ms>         Per-server inspection timeout in ms (default: ${DEFAULT_INSPECT_TIMEOUT_MS})
   --lockfile <path>      Path to lockfile (default: <cwd>/${DEFAULT_LOCKFILE_NAME})
@@ -37,7 +38,7 @@ Options:
 
 Exit codes:
   0  No findings at or above --fail-on threshold
-  1  One or more findings at or above --fail-on threshold
+  1  Finding threshold or --require-config check failed
   2  Invalid CLI usage or runtime error
 `;
 
@@ -79,6 +80,7 @@ export async function runCli(
         cwd: { type: 'string' },
         config: { type: 'string', multiple: true },
         'no-global': { type: 'boolean', default: false },
+        'require-config': { type: 'boolean', default: false },
         inspect: { type: 'boolean', default: false },
         timeout: { type: 'string' },
         lockfile: { type: 'string' },
@@ -109,6 +111,9 @@ export async function runCli(
     }
 
     const cwd = parsed.values.cwd ? path.resolve(parsed.values.cwd) : process.cwd();
+    if (parsed.values['require-config'] && command !== 'scan') {
+      throw new Error('--require-config is supported only by scan.');
+    }
     const format = parseFormat(parsed.values.format);
     const failOn = parseFailOn(parsed.values['fail-on']);
     const inspectTimeoutMs = parseTimeout(parsed.values.timeout);
@@ -170,8 +175,14 @@ export async function runCli(
                 useColor: parsed.values['no-color'] ? false : undefined,
               })}\n`;
 
-    const exitCode = shouldFailAudit(result.findings, failOn) ? 1 : 0;
-    return { exitCode, stdout, stderr: '' };
+    const coverageFailed = parsed.values['require-config'] &&
+      !result.coverage.some((config) => config.status === 'scanned');
+    const exitCode = coverageFailed || shouldFailAudit(result.findings, failOn) ? 1 : 0;
+    return {
+      exitCode,
+      stdout,
+      stderr: coverageFailed ? 'Error: --require-config needs at least one successfully parsed config.\n' : '',
+    };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     return { exitCode: 2, stdout: '', stderr: `Error: ${message}\n` };

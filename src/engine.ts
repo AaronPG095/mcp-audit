@@ -15,6 +15,7 @@ import {
   SEVERITY_RANK,
   type AuditResult,
   type AuditSummary,
+  type ConfigCoverage,
   type DiscoveredConfig,
   type ExpiredSuppressionWarning,
   type FailOnThreshold,
@@ -112,13 +113,14 @@ function buildSummary(
 function evaluateStaticStage(options: ScanOptions): {
   cwd: string;
   rawConfigs: DiscoveredConfig[];
+  coverage: ConfigCoverage[];
   findings: Finding[];
   serversScanned: number;
   configsWithErrors: number;
 } {
   const cwd = options.cwd ?? process.cwd();
   const candidates = getCandidateConfigPaths(options);
-  const rawConfigs = loadAllConfigs(candidates);
+  const { configs: rawConfigs, coverage } = loadAllConfigs(candidates);
 
   const findings: Finding[] = [];
   let serversScanned = 0;
@@ -143,7 +145,7 @@ function evaluateStaticStage(options: ScanOptions): {
     }
   }
 
-  return { cwd, rawConfigs, findings, serversScanned, configsWithErrors };
+  return { cwd, rawConfigs, coverage, findings, serversScanned, configsWithErrors };
 }
 
 function finalizeAuditResult(
@@ -183,6 +185,7 @@ function finalizeAuditResult(
     scannedAt: new Date().toISOString(),
     cwd: stage.cwd,
     configs: sanitizedConfigs,
+    coverage: stage.coverage,
     findings: sortedFindings,
     suppressedFindings,
     expiredSuppressions,

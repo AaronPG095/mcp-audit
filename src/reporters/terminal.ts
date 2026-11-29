@@ -33,6 +33,10 @@ const PLAIN_PALETTE: Palette = {
   magenta: '',
 };
 
+function singleLine(value: string): string {
+  return value.replace(/[\x00-\x1f\x7f-\x9f]/g, '?');
+}
+
 function colorForSeverity(severity: Severity, p: Palette): string {
   switch (severity) {
     case 'CRITICAL':
@@ -59,10 +63,19 @@ export function formatTerminalReport(
   const lines: string[] = [];
 
   const modeLabel = result.inspections ? 'read-only static + dynamic scan' : 'read-only static scan';
+  const scannedCount = result.coverage.filter((config) => config.status === 'scanned').length;
   lines.push(`${p.bold}mcp-audit v${result.version}${p.reset} ${p.dim}(${modeLabel})${p.reset}`);
   lines.push(
-    `Scanned ${result.summary.configsScanned} config(s), ${result.summary.serversScanned} enabled server(s).`,
+    `Scanned ${scannedCount} config(s), ${result.summary.serversScanned} enabled server(s).`,
   );
+  lines.push('Config coverage:');
+  for (const config of result.coverage) {
+    const servers = config.enabledServers.map(singleLine).join(', ');
+    const enabled = config.status === 'scanned' ? ` — enabled: ${servers || 'none'}` : '';
+    lines.push(
+      `  [${config.status}] ${singleLine(config.path)} (${config.client}, ${config.scope})${enabled}`,
+    );
+  }
 
   if (result.inspections) {
     const okCount = result.inspections.filter((i) => i.status === 'ok').length;
@@ -97,7 +110,11 @@ export function formatTerminalReport(
   lines.push('');
 
   if (result.findings.length === 0) {
-    lines.push(`${p.green}${p.bold}PASS${p.reset} No security findings detected.`);
+    if (scannedCount > 0) {
+      lines.push(`${p.green}${p.bold}PASS${p.reset} No security findings detected.`);
+    } else {
+      lines.push(`${p.yellow}[WARN]${p.reset} No config was successfully scanned.`);
+    }
   } else {
     for (const f of result.findings) {
       const sevColor = colorForSeverity(f.severity, p);

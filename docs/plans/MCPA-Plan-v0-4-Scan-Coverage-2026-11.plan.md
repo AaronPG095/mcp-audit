@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.4 Scan Coverage
 ticket: local://MCPA:MCPA-Plan-v0-4-Scan-Coverage-2026-11
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,14 @@ impact: minor
 blueprint: docs/architecture/MCPA-Blueprint-v0-4-Local-Audit-Roadmap.md
 devTicketKey: MCPA:MCPA-Plan-v0-4-Scan-Coverage-2026-11
 agent: Codex
+branch: feat/v0.4-scan-coverage
+worktree: MCP-Audit
+startedAt: 2026-11-29
+reviewedBy: Codex
+reviewVerdict: pass
+reviewSession: /root/coverage_review
+baseBranch: main
+reviewFingerprint: 923053ce1617ef51021601cbe14b18d25c2e5ce50e7b36dc1f62d3de1fa07e77
 ---
 # v0.4 Scan Coverage
 
@@ -32,15 +40,15 @@ None.
 
 ## Acceptance criteria
 
-- [ ] AC1: Terminal and JSON show each candidate's path, client, scope, and outcome and inventory the enabled servers in successfully parsed configs. Outcomes distinguish scanned, missing, skipped, and erroneous inputs. Coverage exposes safe metadata and omits raw config values and parser snippets.
-- [ ] AC2: `scan --require-config` returns exit code 1 with a clear diagnostic when no config was successfully parsed, including when every discovered config has an error. Existing exit behavior and summary fields remain compatible with v0.3.0.
-- [ ] AC3: Repo-only verification covers zero candidates scanned, a directory skipped, an invalid config, and a successfully parsed config with enabled and disabled servers. Typecheck, build, and the full test suite pass locally.
+- [x] AC1: Terminal and JSON show each candidate's path, client, scope, and outcome and inventory the enabled servers in successfully parsed configs. Outcomes distinguish scanned, missing, skipped, and erroneous inputs. Coverage exposes safe metadata and omits raw config values and parser snippets. verified(test): Coverage integration test verifies all outcomes, enabled names, and safe diagnostics.
+- [x] AC2: `scan --require-config` returns exit code 1 with a clear diagnostic when no config was successfully parsed, including when every discovered config has an error. Existing exit behavior and summary fields remain compatible with v0.3.0. verified(test): CLI integration test verifies opt-in failure and legacy default behavior.
+- [x] AC3: Repo-only verification covers zero candidates scanned, a directory skipped, an invalid config, and a successfully parsed config with enabled and disabled servers. Typecheck, build, and the full test suite pass locally. verified(cmd): npm run typecheck, npm run build, and npm test passed locally (37 tests).
 
 ## Steps
 
-- [ ] Record the outcome of each candidate without changing the existing config-loading or rule evaluation contract. Add and render safe coverage metadata (AC1).
-- [ ] Wire the opt-in scan gate and document its behavior and exit code (AC2).
-- [ ] Verify coverage, gate behavior, and regression cases locally (AC1, AC2, AC3).
+- [x] Record the outcome of each candidate without changing the existing config-loading or rule evaluation contract. Add and render safe coverage metadata (AC1). verified: Discovery and terminal/JSON checks passed.
+- [x] Wire the opt-in scan gate and document its behavior and exit code (AC2). verified: CLI gate and README verified.
+- [x] Verify coverage, gate behavior, and regression cases locally (AC1, AC2, AC3). verified: Typecheck, build, and all 37 tests passed locally.
 
 ## Risks
 
@@ -65,3 +73,5 @@ Verification and independent AI review run locally.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-11-29 12:18 UTC, Codex (handoff): Done: Coverage inventory and opt-in gate implemented. Typecheck, build, 37 tests, and Sentry pilot passed locally.; Next: Finish independent review and open the scan coverage PR.; Open: none; Tree: 9 dirty file(s)
+- 2026-11-29 12:18 UTC, Codex (review: pass): Independent review passed after clarifying parseable-file semantics and verifying Markdown reports zero coverage. All 37 local tests passed. [reviewer: /root/coverage_review]

@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, it } from 'node:test';
+import { runCli } from '../src/cli.js';
 import { extractServersFromParsedConfig } from '../src/discovery/loader.js';
 import { getCandidateConfigPaths } from '../src/discovery/paths.js';
+import { runStaticAudit } from '../src/engine.js';
 
 describe('Config path discovery', () => {
   it('discovers Windows global and repo paths without duplicates', () => {
@@ -75,5 +80,72 @@ describe('Config server extraction', () => {
       servers.map((s) => s.name),
       ['a', 'b', 'c', 'd', 'e'],
     );
+  });
+});
+
+describe('Scan coverage', () => {
+  it('reports missing, skipped, invalid, and scanned configs with only enabled server names', async (context) => {
+    const cwd = mkdtempSync(path.join(tmpdir(), 'mcp-audit-coverage-'));
+    context.after(() => rmSync(cwd, { recursive: true, force: true }));
+    mkdirSync(path.join(cwd, '.cursor', 'mcp.json'), { recursive: true });
+    mkdirSync(path.join(cwd, '.vscode'));
+    writeFileSync(path.join(cwd, '.vscode', 'mcp.json'), 'invalid-test-input');
+    writeFileSync(path.join(cwd, '.mcp.json'), JSON.stringify({
+      mcpServers: {
+        enabled: { command: 'node' },
+        disabled: { command: 'node', disabled: true },
+      },
+    }));
+
+    const args = ['scan', '--cwd', cwd, '--no-global', '--require-config'];
+    const expected = [
+      { path: path.join(cwd, '.mcp.json'), client: 'repo', scope: 'repo', status: 'scanned', enabledServers: ['enabled'] },
+      { path: path.join(cwd, '.cursor', 'mcp.json'), client: 'cursor', scope: 'repo', status: 'skipped', enabledServers: [] },
+      { path: path.join(cwd, '.vscode', 'mcp.json'), client: 'vscode', scope: 'repo', status: 'error', enabledServers: [] },
+      { path: path.join(cwd, '.codex', 'config.toml'), client: 'codex', scope: 'repo', status: 'missing', enabledServers: [] },
+    ];
+    const audit = runStaticAudit({ cwd, includeGlobal: false });
+    assert.equal(audit.summary.configsScanned, 2);
+    assert.equal(audit.summary.configsWithErrors, 1);
+    assert.equal(audit.summary.serversScanned, 1);
+
+    const json = await runCli([...args, '--format', 'json']);
+    assert.equal(json.exitCode, 0);
+    assert.deepEqual(JSON.parse(json.stdout).coverage, expected);
+    assert.doesNotMatch(json.stdout, /invalid-test-input/);
+
+    const terminal = await runCli([...args, '--no-color']);
+    assert.equal(terminal.exitCode, 0);
+    for (const { status, path: configPath } of expected) {
+      assert.ok(terminal.stdout.includes(`[${status}] ${configPath}`));
+    }
+    assert.match(terminal.stdout, /enabled: enabled/);
+    assert.doesNotMatch(terminal.stdout, /invalid-test-input|disabled/);
+  });
+
+  it('fails only the opt-in coverage check when no config can be parsed', async (context) => {
+    const cwd = mkdtempSync(path.join(tmpdir(), 'mcp-audit-empty-'));
+    context.after(() => rmSync(cwd, { recursive: true, force: true }));
+    const args = ['scan', '--cwd', cwd, '--no-global', '--no-color', '--fail-on', 'none'];
+
+    const empty = await runCli(args);
+    assert.equal(empty.exitCode, 0);
+    assert.match(empty.stdout, /No config was successfully scanned/);
+    assert.doesNotMatch(empty.stdout, /PASS/);
+    assert.equal((await runCli([...args, '--require-config'])).exitCode, 1);
+    const markdown = await runCli([...args, '--require-config', '--format', 'markdown']);
+    assert.equal(markdown.exitCode, 1);
+    assert.match(markdown.stdout, /No config was successfully scanned/);
+    assert.doesNotMatch(markdown.stdout, /PASS/);
+
+    const config = path.join(cwd, '.mcp.json');
+    writeFileSync(config, 'invalid-test-input');
+    assert.equal((await runCli(args)).exitCode, 0);
+    const invalid = await runCli([...args, '--require-config']);
+    assert.equal(invalid.exitCode, 1);
+    assert.match(invalid.stderr, /at least one successfully parsed config/);
+
+    writeFileSync(config, '{}');
+    assert.equal((await runCli([...args, '--require-config'])).exitCode, 0);
   });
 });

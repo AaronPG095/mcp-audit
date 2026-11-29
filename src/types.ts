@@ -58,6 +58,16 @@ export interface DiscoveredConfig {
   parseError?: string;
 }
 
+export type ConfigCoverageStatus = 'scanned' | 'missing' | 'skipped' | 'error';
+
+export interface ConfigCoverage {
+  path: string;
+  client: ClientKind;
+  scope: ConfigScope;
+  status: ConfigCoverageStatus;
+  enabledServers: string[];
+}
+
 export interface Finding {
   ruleId: string;
   severity: Severity;
@@ -87,6 +97,7 @@ export interface AuditResult {
   scannedAt: string;
   cwd: string;
   configs: DiscoveredConfig[];
+  coverage: ConfigCoverage[];
   findings: Finding[];
   suppressedFindings?: SuppressedFinding[];
   expiredSuppressions?: ExpiredSuppressionWarning[];
