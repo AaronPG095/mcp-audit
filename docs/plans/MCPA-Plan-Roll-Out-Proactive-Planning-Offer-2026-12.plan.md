@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Roll Out Proactive Planning Offer
 ticket: local://MCPA:MCPA-Plan-Roll-Out-Proactive-Planning-Offer-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -18,6 +18,7 @@ reviewVerdict: pass
 reviewSession: 01a2329e-a789-79d0-852c-2a08bd212fd9
 baseBranch: main
 reviewFingerprint: 5bf00087f2065c218491f124281b40775dc2d2a7bd06c8c9702656f16424f9dd
+pr: https://github.com/AaronPG095/mcp-audit/pull/11
 ---
 
 # Roll Out Proactive Planning Offer
