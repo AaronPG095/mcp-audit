@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Universal V5 Workflow Sync
 ticket: local://MCPA:MCPA-Plan-Universal-V5-Workflow-Sync-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -18,6 +18,7 @@ reviewVerdict: pass
 reviewSession: wave1-universal-audit
 baseBranch: main
 reviewFingerprint: f5964b671b1d290cf4397a70fa23e7808ea36ef7a32d55a6ff5ad7293786b388
+pr: https://github.com/AaronPG095/mcp-audit/pull/12
 ---
 # Universal V5 Workflow Sync
 
