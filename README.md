@@ -89,7 +89,7 @@ Labels can retain hosts and paths. Review them before sharing comparison output.
 
 ---
 
-## Rule Catalog (14 Rules)
+## Rule Catalog (15 Rules)
 
 | Rule ID | Severity | Stage | What It Detects |
 | :--- | :--- | :--- | :--- |
@@ -98,6 +98,7 @@ Labels can retain hosts and paths. Review them before sharing comparison output.
 | `MCP-SC-002` | `HIGH` | Static | Remote/VCS code execution (`git+https://`, `https://`, `curl \| sh`) |
 | `MCP-SC-003` | `MEDIUM` | Static | Shell wrapper invocation (`cmd /c`, `powershell -c`, `bash -c`, `sh -c`) |
 | `MCP-NET-001` | `HIGH` | Static | Plaintext `http://` remote MCP URLs (excluding localhost) or disabled TLS verification |
+| `MCP-PERF-001` | `INFO` | Dynamic | High MCP tool schema token footprint (>15 tools or >2,500 est. tokens; Code Mode candidate) |
 | `MCP-PRIV-001` | `CRITICAL` | Static | Unrestricted filesystem root (`/`, `C:\`), bare home dir (`~`, `%USERPROFILE%`), or sensitive host paths (`.ssh`, `.aws`, `.gnupg`) |
 | `MCP-PRIV-002` | `HIGH` | Static | Sandbox/permission bypass flags (`--yolo`, `--no-sandbox`, `--allow-all`) or unrestricted shell MCP servers |
 | `MCP-PRIV-003` | `MEDIUM` | Static | Wildcard env forwarding or cross-domain credential forwarding to unrelated servers |

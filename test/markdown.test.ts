@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import { runCli } from '../src/cli.js';
 import { runStaticAudit } from '../src/engine.js';
 import { formatMarkdownReport } from '../src/reporters/markdown.js';
+import { formatTerminalReport } from '../src/reporters/terminal.js';
 
 const ROOT = process.cwd();
 
@@ -49,5 +50,35 @@ describe('Markdown reporter (--format markdown)', () => {
       'markdown',
     ]);
     assert.equal(mal.exitCode, 1);
+  });
+
+  it('renders inspected server schema token footprint in markdown and terminal reports', () => {
+    const base = runStaticAudit({
+      cwd: ROOT,
+      includeGlobal: false,
+      extraConfigs: [path.join(ROOT, 'fixtures', 'clean-mcp', 'claude_desktop_config.json')],
+    });
+    const withInspections = {
+      ...base,
+      inspections: [
+        {
+          serverName: 'notion',
+          configPath: base.coverage[0]?.path ?? 'mcp.json',
+          transport: 'stdio' as const,
+          status: 'ok' as const,
+          tools: [{ name: 'search', description: 'Search pages' }],
+          resources: [],
+          prompts: [],
+          estimatedSchemaTokens: 42,
+        },
+      ],
+    };
+
+    const md = formatMarkdownReport(withInspections);
+    assert.ok(md.includes('| Server | Transport | Tools | Est. Schema Tokens |'));
+    assert.ok(md.includes('| `notion` | `stdio` | 1 | ~42 |'));
+
+    const term = formatTerminalReport(withInspections, { useColor: false });
+    assert.ok(term.includes('[ok] notion (stdio): 1 tool(s), ~42 est. schema tokens'));
   });
 });

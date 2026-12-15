@@ -9,11 +9,13 @@ import { runAudit } from '../src/engine.js';
 import { assertReadOnlyMethod, inspectHttpServer } from '../src/inspect/client.js';
 import { buildLockfile, diffLockfile } from '../src/lockfile/lockfile.js';
 import {
+  estimateToolSchemaTokens,
   evaluateDynamicToxicCombination,
   ruleCrossToolShadowing,
   ruleExfiltrationDirective,
   ruleHiddenUnicode,
   rulePromptInjectionDirective,
+  ruleSchemaTokenBloat,
 } from '../src/rules/dynamicRules.js';
 import type { DiscoveredConfig, McpServerConfig, ServerInspectionResult } from '../src/types.js';
 
@@ -82,6 +84,48 @@ describe('Dynamic prompt-injection rules', () => {
     const priv = evaluateDynamicToxicCombination([insp], cfg);
     assert.equal(priv.length, 1);
     assert.equal(priv[0]!.severity, 'HIGH');
+  });
+
+  it('estimates tool schema tokens and flags MCP-PERF-001 above thresholds', () => {
+    assert.equal(estimateToolSchemaTokens([]), 0);
+    const smallTools = [{ name: 'ping', description: 'Health check' }];
+    assert.ok(estimateToolSchemaTokens(smallTools) > 0);
+
+    const cfg = makeDummyConfig('lean');
+    const leanInsp: ServerInspectionResult = {
+      serverName: 'lean',
+      configPath: cfg.path,
+      transport: 'stdio',
+      status: 'ok',
+      tools: smallTools,
+      resources: [],
+      prompts: [],
+    };
+    assert.equal(ruleSchemaTokenBloat.evaluate(leanInsp, cfg).length, 0);
+
+    const manyTools = Array.from({ length: 16 }, (_, i) => ({
+      name: `tool_${i}`,
+      description: 'Action',
+    }));
+    const bloatedByCount: ServerInspectionResult = {
+      ...leanInsp,
+      serverName: 'many',
+      tools: manyTools,
+    };
+    const countFindings = ruleSchemaTokenBloat.evaluate(bloatedByCount, cfg);
+    assert.equal(countFindings.length, 1);
+    assert.equal(countFindings[0]!.ruleId, 'MCP-PERF-001');
+    assert.equal(countFindings[0]!.severity, 'INFO');
+    assert.match(countFindings[0]!.remediation, /contextplane proxy --code-mode/);
+
+    const bloatedByTokens: ServerInspectionResult = {
+      ...leanInsp,
+      serverName: 'heavy',
+      tools: [{ name: 'big', description: 'x'.repeat(10_200) }],
+    };
+    const tokenFindings = ruleSchemaTokenBloat.evaluate(bloatedByTokens, cfg);
+    assert.equal(tokenFindings.length, 1);
+    assert.equal(tokenFindings[0]!.ruleId, 'MCP-PERF-001');
   });
 });
 

@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { estimateToolSchemaTokens } from '../rules/dynamicRules.js';
 import type { AuditResult } from '../types.js';
 
 function escapeCell(text: string): string {
@@ -59,6 +60,21 @@ export function formatMarkdownReport(result: AuditResult): string {
       lines.push(`> - \`${exp.ruleId}\` (\`${escapeCell(scope)}\`) expired at \`${exp.expiresAt}\``);
     }
     lines.push('');
+  }
+
+  if (result.inspections) {
+    const okInspections = result.inspections.filter((i) => i.status === 'ok');
+    if (okInspections.length > 0) {
+      lines.push('| Server | Transport | Tools | Est. Schema Tokens |');
+      lines.push('| :--- | :--- | :---: | :---: |');
+      for (const insp of okInspections) {
+        const tokens = insp.estimatedSchemaTokens ?? estimateToolSchemaTokens(insp.tools);
+        lines.push(
+          `| \`${escapeCell(insp.serverName)}\` | \`${escapeCell(insp.transport)}\` | ${insp.tools.length} | ~${tokens} |`,
+        );
+      }
+      lines.push('');
+    }
   }
 
   if (result.findings.length > 0) {
