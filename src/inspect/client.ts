@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { estimateToolSchemaTokens } from '../rules/dynamicRules.js';
 import type {
   McpPromptArgumentSchema,
   McpPromptSchema,
@@ -358,6 +359,7 @@ export async function inspectStdioServer(
       tools,
       resources,
       prompts,
+      estimatedSchemaTokens: estimateToolSchemaTokens(tools),
     };
   } catch (err) {
     return {
@@ -535,6 +537,7 @@ export async function inspectHttpServer(
       tools,
       resources,
       prompts,
+      estimatedSchemaTokens: estimateToolSchemaTokens(tools),
     };
   } catch (err) {
     return {

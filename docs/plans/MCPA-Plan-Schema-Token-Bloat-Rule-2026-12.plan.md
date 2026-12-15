@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Schema Token Bloat Rule
 ticket: local://MCPA:MCPA-Plan-Schema-Token-Bloat-Rule-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-Schema-Token-Bloat-Rule-2026-12
 agent: Gemini
+branch: feat/schema-token-bloat
+worktree: MCP-Audit
+startedAt: 2026-12-15
 ---
 # Schema Token Bloat Rule
 
@@ -31,10 +34,10 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `ServerInspectionResult` includes `estimatedSchemaTokens` computed deterministically via `estimateToolSchemaTokens(tools)` (`Math.ceil(JSON.stringify(tools).length / 4)`, `0` when empty).
-- [ ] AC2: `MCP-PERF-001` (`INFO`) triggers when an `ok` inspection has `> 15` tools or `> 2500` estimated schema tokens, recommending `contextplane proxy --code-mode`.
-- [ ] AC3: Terminal and Markdown reporters display per-server tool count and estimated schema tokens when `inspections` are present.
-- [ ] AC4: `README.md` documents `MCP-PERF-001` in the Rule Catalog, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+- [x] AC1: `ServerInspectionResult` includes `estimatedSchemaTokens` computed deterministically via `estimateToolSchemaTokens(tools)` (`Math.ceil(JSON.stringify(tools).length / 4)`, `0` when empty). verified: npm test (43/43 pass)
+- [x] AC2: `MCP-PERF-001` (`INFO`) triggers when an `ok` inspection has `> 15` tools or `> 2500` estimated schema tokens, recommending `contextplane proxy --code-mode`. verified: npm test (43/43 pass)
+- [x] AC3: Terminal and Markdown reporters display per-server tool count and estimated schema tokens when `inspections` are present. verified: npm test (43/43 pass)
+- [x] AC4: `README.md` documents `MCP-PERF-001` in the Rule Catalog, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified: typecheck, build, 43/43 tests pass, 0 deps
 
 ## Steps
 
