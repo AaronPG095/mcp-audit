@@ -1,0 +1,61 @@
+---
+title: Plan - Feature: Schema Token Bloat Rule
+ticket: local://MCPA:MCPA-Plan-Schema-Token-Bloat-Rule-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-Schema-Token-Bloat-Rule-2026-12
+agent: Gemini
+---
+# Schema Token Bloat Rule
+
+## Summary
+
+Add `MCP-PERF-001` (`INFO`) and `estimatedSchemaTokens` to `mcp-audit` dynamic inspection (`scan --inspect`) so bloated MCP servers (>15 tools or >2,500 estimated schema tokens) are flagged with remediation pointing to `contextplane proxy --code-mode`.
+
+## Context
+
+- `src/types.ts`: `ServerInspectionResult` holds inspected `tools`, `resources`, and `prompts`.
+- `src/rules/dynamicRules.ts`: exports `DYNAMIC_INSPECTION_RULES` evaluated during `scan --inspect`.
+- `src/inspect/client.ts`: builds `ServerInspectionResult` for stdio and HTTP/SSE servers.
+- `src/reporters/terminal.ts` & `src/reporters/markdown.ts`: format inspection summaries.
+- Zero runtime dependencies (`package.json` `dependencies` must remain `{}`).
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: `ServerInspectionResult` includes `estimatedSchemaTokens` computed deterministically via `estimateToolSchemaTokens(tools)` (`Math.ceil(JSON.stringify(tools).length / 4)`, `0` when empty).
+- [ ] AC2: `MCP-PERF-001` (`INFO`) triggers when an `ok` inspection has `> 15` tools or `> 2500` estimated schema tokens, recommending `contextplane proxy --code-mode`.
+- [ ] AC3: Terminal and Markdown reporters display per-server tool count and estimated schema tokens when `inspections` are present.
+- [ ] AC4: `README.md` documents `MCP-PERF-001` in the Rule Catalog, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+
+## Steps
+
+- [ ] Add `estimatedSchemaTokens?: number` to `ServerInspectionResult` in `src/types.ts` (AC1)
+- [ ] Implement `estimateToolSchemaTokens` and `ruleSchemaTokenBloat` (`MCP-PERF-001`) in `src/rules/dynamicRules.ts` and attach `estimatedSchemaTokens` in `src/inspect/client.ts` (AC1, AC2)
+- [ ] Render tool count and estimated schema tokens in `src/reporters/terminal.ts` and `src/reporters/markdown.ts` (AC3)
+- [ ] Update `README.md` Rule Catalog and add unit tests in `test/rules.test.ts`, `test/inspect.test.ts`, and `test/markdown.test.ts` (AC4)
+
+## Risks
+
+- Changing terminal/markdown output could break existing snapshot-like assertions in tests; mitigated by running `npm test` and keeping output additive.
+
+## Out of scope
+
+- Modifying user or repository MCP configs; `mcp-audit` remains strictly read-only.
+- Exact BPE tokenizer dependencies (`tiktoken`), which would violate the zero-dependency invariant.
+
+## Notes
+
+Approved plan: PR 1 of 4 (`MCP-Audit` Schema Token Bloat Rule `MCP-PERF-001`) as part of the Code Mode cross-repo rollout.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
