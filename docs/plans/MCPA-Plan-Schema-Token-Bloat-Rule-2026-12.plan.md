@@ -41,10 +41,10 @@ None
 
 ## Steps
 
-- [ ] Add `estimatedSchemaTokens?: number` to `ServerInspectionResult` in `src/types.ts` (AC1)
-- [ ] Implement `estimateToolSchemaTokens` and `ruleSchemaTokenBloat` (`MCP-PERF-001`) in `src/rules/dynamicRules.ts` and attach `estimatedSchemaTokens` in `src/inspect/client.ts` (AC1, AC2)
-- [ ] Render tool count and estimated schema tokens in `src/reporters/terminal.ts` and `src/reporters/markdown.ts` (AC3)
-- [ ] Update `README.md` Rule Catalog and add unit tests in `test/rules.test.ts`, `test/inspect.test.ts`, and `test/markdown.test.ts` (AC4)
+- [x] Add `estimatedSchemaTokens?: number` to `ServerInspectionResult` in `src/types.ts` (AC1) verified: src/types.ts updated
+- [x] Implement `estimateToolSchemaTokens` and `ruleSchemaTokenBloat` (`MCP-PERF-001`) in `src/rules/dynamicRules.ts` and attach `estimatedSchemaTokens` in `src/inspect/client.ts` (AC1, AC2) verified: dynamicRules.ts and client.ts updated
+- [x] Render tool count and estimated schema tokens in `src/reporters/terminal.ts` and `src/reporters/markdown.ts` (AC3) verified: terminal.ts and markdown.ts updated
+- [x] Update `README.md` Rule Catalog and add unit tests in `test/rules.test.ts`, `test/inspect.test.ts`, and `test/markdown.test.ts` (AC4) verified: README.md and tests updated
 
 ## Risks
 
