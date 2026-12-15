@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: Schema Token Bloat Rule
 ticket: local://MCPA:MCPA-Plan-Schema-Token-Bloat-Rule-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 05580876-ccc3-411c-8401-4d4c789fe0e0
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: ec2165ccb12c67062ed7700538898900d711abbfd7a195725b1857388722a0fe
+pr: https://github.com/AaronPG095/mcp-audit/pull/13
 ---
 # Schema Token Bloat Rule
 
