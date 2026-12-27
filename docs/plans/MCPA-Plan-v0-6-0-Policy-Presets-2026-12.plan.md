@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-27
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 032b4338cd67e74e0e03acdca7c60553522aee52
+reviewRevision: 07b0ac7fa491f1f4cf2a57ab1f1609fa83bc911b
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -23,8 +23,12 @@ reviewObservedReasoning: null
 reviewObservedStatus: unavailable
 reviewObservedSource: codex-exec
 reviewedBy: Codex
-reviewVerdict: block
+reviewVerdict: warn
 reviewModel: gpt-6.3-astra
+reviewSession: 01a2b858-e1ee-7a12-9e0c-6e3e4f9832d8
+reviewProvenance: codex-exec
+baseBranch: main
+reviewFingerprint: f1adb270ec319ce65f7794db1f82e10edb20e1ac121db21d64f21ae791e3d054
 ---
 # v0.6.0 Policy Presets
 
@@ -73,3 +77,4 @@ Era 2 (`0.6.0`) Phase 2.1 executed via `/adw-loop with codex` after the `GREEN` 
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
 - 2026-12-27 16:31 UTC, Codex (review: block): The Action silently overrides policy thresholds, and invalid preset names can bypass validation. Correct both issues and refresh verification evidence before merging. (model: gpt-6.3-astra)
+- 2026-12-27 16:33 UTC, Codex (review: warn): The core policy implementation satisfies the scan requirements. Address lock-command consistency, strengthen threshold coverage, and refresh verification evidence. [reviewer: 01a2b858-e1ee-7a12-9e0c-6e3e4f9832d8] (model: gpt-6.3-astra)

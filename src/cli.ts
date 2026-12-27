@@ -168,6 +168,7 @@ export async function runCli(
         includeGlobal: !parsed.values['no-global'],
         inspect: true,
         inspectTimeoutMs,
+        policy: policySpec,
       });
 
       const lockfile = buildLockfile(result.inspections ?? [], cwd, TOOL_VERSION);
