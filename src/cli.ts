@@ -5,6 +5,7 @@ import { runAudit, shouldFailAudit, TOOL_VERSION } from './engine.js';
 import { DEFAULT_INSPECT_TIMEOUT_MS } from './inspect/client.js';
 import { compareSnapshots, formatSnapshotComparison } from './lockfile/compare.js';
 import { buildLockfile, DEFAULT_LOCKFILE_NAME, writeLockfile } from './lockfile/lockfile.js';
+import { resolvePolicy } from './policy/policy.js';
 import { formatJsonReport } from './reporters/json.js';
 import { formatMarkdownReport } from './reporters/markdown.js';
 import { formatRemediationReport } from './reporters/remediation.js';
@@ -35,6 +36,7 @@ Options:
   --lockfile <path>      Path to lockfile (default: <cwd>/${DEFAULT_LOCKFILE_NAME})
   --ignore-file <path>   Path to suppression file (default: <cwd>/.mcp-audit-ignore.json)
   --no-ignore            Disable loading .mcp-audit-ignore.json suppressions
+  --policy <name|path>   Apply built-in preset (strict-ci | local-dev) or custom policy JSON
   --format <fmt>         Output format: terminal | json | sarif | markdown (default: terminal)
   --fail-on <sev>        Exit 1 if findings >= severity: CRITICAL | HIGH | MEDIUM | INFO | none (default: HIGH)
   --no-color             Disable ANSI color output
@@ -94,6 +96,7 @@ export async function runCli(
         lockfile: { type: 'string' },
         'ignore-file': { type: 'string' },
         'no-ignore': { type: 'boolean', default: false },
+        policy: { type: 'string' },
         format: { type: 'string' },
         'fail-on': { type: 'string' },
         'no-color': { type: 'boolean', default: false },
@@ -138,7 +141,7 @@ export async function runCli(
       }
       if (parsed.values.inspect || parsed.values.config || parsed.values.lockfile ||
         parsed.values.timeout || parsed.values['ignore-file'] || parsed.values['no-ignore'] ||
-        parsed.values['fail-on']) {
+        parsed.values.policy || parsed.values['fail-on']) {
         throw new Error('compare reads only the supplied lockfiles. Audit and inspection flags do not apply.');
       }
       const comparison = compareSnapshots(path.resolve(cwd, baseline), path.resolve(cwd, current));
@@ -148,7 +151,11 @@ export async function runCli(
         stderr: '',
       };
     }
-    const failOn = parseFailOn(parsed.values['fail-on']);
+    const policySpec = parsed.values.policy;
+    const resolvedPolicy = policySpec ? resolvePolicy(policySpec, cwd) : undefined;
+    const failOn = parsed.values['fail-on']
+      ? parseFailOn(parsed.values['fail-on'])
+      : (resolvedPolicy?.failOn ?? 'HIGH');
     const inspectTimeoutMs = parseTimeout(parsed.values.timeout);
     const resolvedLockfile = parsed.values.lockfile
       ? path.resolve(cwd, parsed.values.lockfile)
@@ -161,6 +168,7 @@ export async function runCli(
         includeGlobal: !parsed.values['no-global'],
         inspect: true,
         inspectTimeoutMs,
+        policy: policySpec,
       });
 
       const lockfile = buildLockfile(result.inspections ?? [], cwd, TOOL_VERSION);
@@ -195,6 +203,7 @@ export async function runCli(
       lockfilePath: command === 'diff' ? resolvedLockfile : parsed.values.lockfile ? resolvedLockfile : undefined,
       ignoreFilePath: parsed.values['ignore-file'],
       noIgnore: parsed.values['no-ignore'],
+      policy: policySpec,
     });
 
     const stdout = parsed.values.remediation

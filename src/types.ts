@@ -102,12 +102,31 @@ export interface AuditResult {
   suppressedFindings?: SuppressedFinding[];
   expiredSuppressions?: ExpiredSuppressionWarning[];
   inspections?: ServerInspectionResult[];
+  appliedPolicy?: string;
   summary: AuditSummary;
 }
 
 export type OutputFormat = 'terminal' | 'json' | 'sarif' | 'markdown';
 
 export type FailOnThreshold = Severity | 'none';
+
+export interface PolicyRuleOverride {
+  severity?: Severity;
+  disabled?: boolean;
+}
+
+export interface PolicySchemaBloatConfig {
+  maxTools?: number;
+  maxTokens?: number;
+}
+
+export interface PolicyConfig {
+  version: 1;
+  name?: string;
+  failOn?: FailOnThreshold;
+  rules?: Record<string, PolicyRuleOverride>;
+  schemaBloat?: PolicySchemaBloatConfig;
+}
 
 export interface ScanOptions {
   cwd?: string;
@@ -121,6 +140,7 @@ export interface ScanOptions {
   lockfilePath?: string;
   ignoreFilePath?: string;
   noIgnore?: boolean;
+  policy?: string;
   now?: Date;
 }
 

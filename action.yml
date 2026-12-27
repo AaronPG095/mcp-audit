@@ -18,9 +18,9 @@ inputs:
     required: false
     default: 'false'
   fail-on:
-    description: 'Severity threshold to fail on (CRITICAL | HIGH | MEDIUM | INFO | none)'
+    description: 'Severity threshold to fail on (CRITICAL | HIGH | MEDIUM | INFO | none; defaults to policy failOn or HIGH)'
     required: false
-    default: 'HIGH'
+    default: ''
   format:
     description: 'Output format (terminal | json | sarif | markdown)'
     required: false
@@ -57,6 +57,10 @@ inputs:
     description: 'Disable loading .mcp-audit-ignore.json suppressions'
     required: false
     default: 'false'
+  policy:
+    description: 'Optional policy preset (strict-ci | local-dev) or path to policy JSON'
+    required: false
+    default: ''
 
 outputs:
   exit-code:
@@ -105,6 +109,7 @@ runs:
         INPUT_REMEDIATION: ${{ inputs.remediation }}
         INPUT_IGNORE_FILE: ${{ inputs.ignore-file }}
         INPUT_NO_IGNORE: ${{ inputs.no-ignore }}
+        INPUT_POLICY: ${{ inputs.policy }}
       run: |
         set +e
         FORMAT="$INPUT_FORMAT"
@@ -115,7 +120,10 @@ runs:
           FORMAT="markdown"
         fi
 
-        ARGS=("scan" "--cwd" "$INPUT_CWD" "--fail-on" "$INPUT_FAIL_ON" "--format" "$FORMAT")
+        ARGS=("scan" "--cwd" "$INPUT_CWD" "--format" "$FORMAT")
+        if [ -n "$INPUT_FAIL_ON" ]; then
+          ARGS+=("--fail-on" "$INPUT_FAIL_ON")
+        fi
         if [ "$INPUT_NO_GLOBAL" = "true" ]; then
           ARGS+=("--no-global")
         fi
@@ -130,6 +138,9 @@ runs:
         fi
         if [ "$INPUT_NO_IGNORE" = "true" ]; then
           ARGS+=("--no-ignore")
+        fi
+        if [ -n "$INPUT_POLICY" ]; then
+          ARGS+=("--policy" "$INPUT_POLICY")
         fi
         if [ "$INPUT_INSPECT" = "true" ]; then
           ARGS+=("--inspect")
