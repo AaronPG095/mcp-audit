@@ -79,55 +79,75 @@ runs:
 
     - name: Build mcp-audit if needed
       shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
       run: |
-        if [ ! -f "${{ github.action_path }}/dist/cli.js" ]; then
-          npm --prefix "${{ github.action_path }}" ci
-          npm --prefix "${{ github.action_path }}" run build
+        if [ ! -f "$ACTION_PATH/dist/cli.js" ]; then
+          npm --prefix "$ACTION_PATH" ci
+          npm --prefix "$ACTION_PATH" run build
         fi
 
     - name: Run mcp-audit
       id: audit
       shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_CWD: ${{ inputs.cwd }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_INSPECT: ${{ inputs.inspect }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_MARKDOWN_FILE: ${{ inputs.markdown-file }}
+        INPUT_UPLOAD_SARIF: ${{ inputs.upload-sarif }}
+        INPUT_NO_GLOBAL: ${{ inputs.no-global }}
+        INPUT_REQUIRE_CONFIG: ${{ inputs.require-config }}
+        INPUT_REMEDIATION: ${{ inputs.remediation }}
+        INPUT_IGNORE_FILE: ${{ inputs.ignore-file }}
+        INPUT_NO_IGNORE: ${{ inputs.no-ignore }}
       run: |
         set +e
-        FORMAT="${{ inputs.format }}"
-        if [ "${{ inputs.upload-sarif }}" = "true" ] && [ "$FORMAT" != "sarif" ]; then
+        FORMAT="$INPUT_FORMAT"
+        if [ "$INPUT_UPLOAD_SARIF" = "true" ] && [ "$FORMAT" != "sarif" ]; then
           FORMAT="sarif"
         fi
+        if [ "$INPUT_REMEDIATION" = "true" ] && [ "$FORMAT" = "terminal" ]; then
+          FORMAT="markdown"
+        fi
 
-        ARGS=("scan" "--cwd" "${{ inputs.cwd }}" "--fail-on" "${{ inputs.fail-on }}" "--format" "$FORMAT")
-        if [ "${{ inputs.no-global }}" = "true" ]; then
+        ARGS=("scan" "--cwd" "$INPUT_CWD" "--fail-on" "$INPUT_FAIL_ON" "--format" "$FORMAT")
+        if [ "$INPUT_NO_GLOBAL" = "true" ]; then
           ARGS+=("--no-global")
         fi
-        if [ "${{ inputs.require-config }}" = "true" ]; then
+        if [ "$INPUT_REQUIRE_CONFIG" = "true" ]; then
           ARGS+=("--require-config")
         fi
-        if [ "${{ inputs.remediation }}" = "true" ]; then
+        if [ "$INPUT_REMEDIATION" = "true" ]; then
           ARGS+=("--remediation")
         fi
-        if [ -n "${{ inputs.ignore-file }}" ]; then
-          ARGS+=("--ignore-file" "${{ inputs.ignore-file }}")
+        if [ -n "$INPUT_IGNORE_FILE" ]; then
+          ARGS+=("--ignore-file" "$INPUT_IGNORE_FILE")
         fi
-        if [ "${{ inputs.no-ignore }}" = "true" ]; then
+        if [ "$INPUT_NO_IGNORE" = "true" ]; then
           ARGS+=("--no-ignore")
         fi
-        if [ "${{ inputs.inspect }}" = "true" ]; then
+        if [ "$INPUT_INSPECT" = "true" ]; then
           ARGS+=("--inspect")
         fi
-        if [ -n "${{ inputs.config }}" ]; then
-          ARGS+=("--config" "${{ inputs.config }}")
+        if [ -n "$INPUT_CONFIG" ]; then
+          ARGS+=("--config" "$INPUT_CONFIG")
         fi
 
         if [ "$FORMAT" = "sarif" ]; then
-          node "${{ github.action_path }}/dist/cli.js" "${ARGS[@]}" > "${{ inputs.sarif-file }}"
+          node "$ACTION_PATH/dist/cli.js" "${ARGS[@]}" > "$INPUT_SARIF_FILE"
           EXIT_CODE=$?
-          echo "sarif-file=${{ inputs.sarif-file }}" >> "$GITHUB_OUTPUT"
-        elif [ "$FORMAT" = "markdown" ] && [ -n "${{ inputs.markdown-file }}" ]; then
-          node "${{ github.action_path }}/dist/cli.js" "${ARGS[@]}" > "${{ inputs.markdown-file }}"
+          echo "sarif-file=$INPUT_SARIF_FILE" >> "$GITHUB_OUTPUT"
+        elif [ "$FORMAT" = "markdown" ] && [ -n "$INPUT_MARKDOWN_FILE" ]; then
+          node "$ACTION_PATH/dist/cli.js" "${ARGS[@]}" > "$INPUT_MARKDOWN_FILE"
           EXIT_CODE=$?
-          echo "markdown-file=${{ inputs.markdown-file }}" >> "$GITHUB_OUTPUT"
+          echo "markdown-file=$INPUT_MARKDOWN_FILE" >> "$GITHUB_OUTPUT"
         else
-          node "${{ github.action_path }}/dist/cli.js" "${ARGS[@]}"
+          node "$ACTION_PATH/dist/cli.js" "${ARGS[@]}"
           EXIT_CODE=$?
         fi
 
@@ -142,4 +162,6 @@ runs:
 
     - name: Enforce mcp-audit exit code
       shell: bash
-      run: exit "${{ steps.audit.outputs.exit-code }}"
+      env:
+        AUDIT_EXIT_CODE: ${{ steps.audit.outputs.exit-code }}
+      run: exit "$AUDIT_EXIT_CODE"
