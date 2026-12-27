@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.6.0 Extended Client Discovery
 ticket: local://MCPA:MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2b85d-9841-7201-86ba-05eac30b4020
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: 6e497677c23b72383684bb6945e5dc57879b67c3d767761a465f1b595ac86986
+pr: https://github.com/AaronPG095/mcp-audit/pull/19
 ---
 # v0.6.0 Extended Client Discovery
 
