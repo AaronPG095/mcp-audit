@@ -13,6 +13,22 @@ agent: Gemini
 branch: fix/v0.5.1-roadmap-and-action-parity
 worktree: MCP-Audit
 startedAt: 2026-12-27
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: 415d3c91e857f603dd27a237e3d110015a40d02e
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: pass
+reviewModel: gpt-6.3-astra
+reviewSession: 01a2b6f9-1f1c-77a1-bd62-0465af9ad4d7
+reviewProvenance: codex-exec
+baseBranch: main
+reviewFingerprint: 5b017e5832ec76b718a0122ed700bfe27dfff97ce401b47ad9caf9152cf8144e
 ---
 # v0.5.1 Roadmap And Action Parity
 
@@ -59,3 +75,5 @@ Approved Option A from `/adw-era` (`repo-health` verdict: `YELLOW`, `0 P0`, `2 P
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-27 10:07 UTC, Codex (review: block): AC2 is incomplete because default remediation fails and the new inputs introduce unsafe shell interpolation. (model: gpt-6.3-astra)
+- 2026-12-27 10:09 UTC, Codex (review: pass): All three acceptance criteria are satisfied by static inspection. Both prior blockers are resolved, with no new blocking findings. [reviewer: 01a2b6f9-1f1c-77a1-bd62-0465af9ad4d7] (model: gpt-6.3-astra)
