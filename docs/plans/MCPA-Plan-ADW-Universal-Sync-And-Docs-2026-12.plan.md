@@ -34,10 +34,10 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `node scripts/sync.mjs C:\Users\Aaron\Desktop\CODING\MCP-Audit-adw-sync --universal --check --ensure-invariants` reports 0 drifted/missing/vendored files.
-- [ ] AC2: `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md` exist and `adw roadmap` exits `0` displaying active milestone `0.5.0`.
-- [ ] AC3: `adw hook install` completes and `adw doctor` reports `Pre-push: installed`, `Workflow: universal`, and `Invariants: 1/1 passed`.
-- [ ] AC4: `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+- [x] AC1: `node scripts/sync.mjs C:\Users\Aaron\Desktop\CODING\MCP-Audit-adw-sync --universal --check --ensure-invariants` reports 0 drifted/missing/vendored files. verified: node scripts/sync.mjs --universal --check --ensure-invariants reported Workflow bundle is up to date.
+- [x] AC2: `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md` exist and `adw roadmap` exits `0` displaying active milestone `0.5.0`. verified(cmd): `adw roadmap` exit 0 @9b24a82
+- [x] AC3: `adw hook install` completes and `adw doctor` reports `Pre-push: installed`, `Workflow: universal`, and `Invariants: 1/1 passed`. verified(cmd): `adw doctor` exit 0 @9b24a82
+- [x] AC4: `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified(cmd): `npm test` exit 0 @9b24a82
 
 ## Steps
 
