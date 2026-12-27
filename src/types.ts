@@ -15,6 +15,10 @@ export type ClientKind =
   | 'antigravity'
   | 'gemini'
   | 'codex'
+  | 'windsurf'
+  | 'zed'
+  | 'cline'
+  | 'roo-code'
   | 'repo'
   | 'custom';
 

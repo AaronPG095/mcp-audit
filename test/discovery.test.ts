@@ -26,6 +26,19 @@ describe('Config path discovery', () => {
     assert.ok(rawPaths.includes('C:\\Users\\dev\\AppData\\Roaming\\Claude\\claude_desktop_config.json'));
     assert.ok(rawPaths.includes('C:\\Users\\dev\\.gemini\\antigravity\\mcp_config.json'));
     assert.ok(rawPaths.includes('C:\\Users\\dev\\.codex\\config.toml'));
+    assert.ok(rawPaths.includes('C:\\Users\\dev\\.codeium\\windsurf\\mcp_config.json'));
+    assert.ok(rawPaths.includes('C:\\Users\\dev\\AppData\\Roaming\\Zed\\settings.json'));
+    assert.ok(
+      rawPaths.includes(
+        'C:\\Users\\dev\\AppData\\Roaming\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json',
+      ),
+    );
+    assert.ok(
+      rawPaths.includes(
+        'C:\\Users\\dev\\AppData\\Roaming\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\settings\\mcp_settings.json',
+      ),
+    );
+    assert.equal(new Set(rawPaths.map((p) => p.toLowerCase())).size, rawPaths.length);
   });
 
   it('discovers macOS and Linux global paths', () => {
@@ -38,6 +51,19 @@ describe('Config path discovery', () => {
     }).map((p) => p.path);
     assert.ok(mac.includes('/Users/dev/Library/Application Support/Claude/claude_desktop_config.json'));
     assert.ok(mac.includes('/Users/dev/.codex/config.toml'));
+    assert.ok(mac.includes('/Users/dev/.codeium/windsurf/mcp_config.json'));
+    assert.ok(mac.includes('/Users/dev/.config/zed/settings.json'));
+    assert.ok(
+      mac.includes(
+        '/Users/dev/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json',
+      ),
+    );
+    assert.ok(
+      mac.includes(
+        '/Users/dev/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json',
+      ),
+    );
+    assert.equal(new Set(mac).size, mac.length);
 
     const linux = getCandidateConfigPaths({
       platform: 'linux',
@@ -48,6 +74,19 @@ describe('Config path discovery', () => {
     }).map((p) => p.path);
     assert.ok(linux.includes('/home/dev/.config/Claude/claude_desktop_config.json'));
     assert.ok(linux.includes('/home/dev/.claude.json'));
+    assert.ok(linux.includes('/home/dev/.codeium/windsurf/mcp_config.json'));
+    assert.ok(linux.includes('/home/dev/.config/zed/settings.json'));
+    assert.ok(
+      linux.includes(
+        '/home/dev/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json',
+      ),
+    );
+    assert.ok(
+      linux.includes(
+        '/home/dev/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json',
+      ),
+    );
+    assert.equal(new Set(linux).size, linux.length);
   });
 
   it('skips global paths when includeGlobal is false', () => {
@@ -69,6 +108,7 @@ describe('Config server extraction', () => {
       servers: { b: { type: 'http', url: 'https://b.example.com/mcp' } },
       mcp: { servers: { c: { command: 'uvx', args: ['c==1.0.0'] } } },
       mcp_servers: { d: { command: 'npx', args: ['d@1.0.0'] } },
+      context_servers: { z: { command: 'node', args: ['z.js'] } },
       projects: {
         '/proj': {
           mcpServers: { e: { command: 'node', args: ['e.js'] } },
@@ -78,7 +118,7 @@ describe('Config server extraction', () => {
     const servers = extractServersFromParsedConfig(parsed);
     assert.deepEqual(
       servers.map((s) => s.name),
-      ['a', 'b', 'c', 'd', 'e'],
+      ['a', 'b', 'c', 'd', 'z', 'e'],
     );
   });
 });

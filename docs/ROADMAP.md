@@ -17,7 +17,7 @@
 - [x] v0.6.0 Policy Presets — `docs/plans/MCPA-Plan-v0-6-0-Policy-Presets-2026-12.plan.md`
 
 #### Phase 2: Extended Client Discovery
-- [ ] v0.6.0 Extended Client Discovery — `docs/plans/MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12.plan.md`
+- [x] v0.6.0 Extended Client Discovery — `docs/plans/MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12.plan.md`
 
 #### Phase 3: Trusted Distribution & Release
 - [ ] v0.6.0 Trusted Publishing And Release — `docs/plans/MCPA-Plan-v0-6-0-Trusted-Publishing-And-Release-2026-12.plan.md`
