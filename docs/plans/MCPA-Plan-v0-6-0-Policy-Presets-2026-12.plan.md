@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.6.0 Policy Presets
 ticket: local://MCPA:MCPA-Plan-v0-6-0-Policy-Presets-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2b859-c5a7-7503-8db3-73e699a0d7fd
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: bdb29c7281788ae5be3d55ed31381ce90c41ade13f035c76ee4ef9ce553fd23d
+pr: https://github.com/AaronPG095/mcp-audit/pull/18
 ---
 # v0.6.0 Policy Presets
 
