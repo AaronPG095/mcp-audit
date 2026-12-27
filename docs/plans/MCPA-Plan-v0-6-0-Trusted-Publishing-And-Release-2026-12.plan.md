@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-27
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 9a08264026afe9ebc0c0ecd3b852308eea8aa920
+reviewRevision: 0a5fbd83b86bc985924baefe9c5f4f6f684c8fbe
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -74,3 +74,4 @@ Era 2 (`0.6.0`) Phase 2.3 executed via `/adw-loop with codex`.
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
 - 2026-12-27 16:41 UTC, Codex (review: block): The release workflow cannot authenticate through OIDC with the bundled npm version. Complete the missing documentation and upgrade npm before release. (model: gpt-6.3-astra)
 - 2026-12-27 16:42 UTC, Codex (review: block): The OIDC workflow correction resolves the previous authentication blocker. Complete the release documentation and update stale version references to satisfy AC3. (model: gpt-6.3-astra)
+- 2026-12-27 16:43 UTC, Codex (review: block): The OIDC workflow and package version bump satisfy AC1–AC2. Complete the release documentation and correct stale README versions to satisfy AC3. (model: gpt-6.3-astra)
