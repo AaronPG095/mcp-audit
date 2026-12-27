@@ -1,0 +1,58 @@
+---
+title: Plan - Feature: v0.5.1 Roadmap And Action Parity
+ticket: local://MCPA:MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12
+agent: Gemini
+---
+# v0.5.1 Roadmap And Action Parity
+
+## Summary
+
+Clear both `P1` findings from the `YELLOW` `repo-health` audit (`ab2eaf8`): restore canonical `## Upcoming Milestones` section order in `docs/ROADMAP.md` (seeding Stabilization Era 1 `0.5.1` and `GREEN`-gated Eras 2 & 3 so `adw roadmap lint --strict` exits `0`), and expose the missing CLI flags (`ignore-file`, `no-ignore`, `require-config`, `remediation`) in `action.yml`.
+
+## Context
+
+- `adw roadmap lint --strict` fails with `ERROR: Missing or out-of-order heading: ## Upcoming Milestones` on `docs/ROADMAP.md`.
+- `src/cli.ts` supports `--ignore-file`, `--no-ignore`, `--require-config`, and `--remediation`, while `action.yml` exposes none of them.
+- Era 2 (`0.6.0`) and Era 3 (`0.7.0`) remain behind an explicit `GREEN` `repo-health` re-audit exit gate.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: `docs/ROADMAP.md` follows `docs/_ROADMAP.template.md` heading order (seeding Era 1 `0.5.1` Stabilization and `GREEN`-gated Eras 2 & 3) and `adw roadmap lint --strict` exits `0`.
+- [ ] AC2: `action.yml` exposes `ignore-file`, `no-ignore`, `require-config`, and `remediation` inputs and wires each conditionally into the `mcp-audit` CLI invocation.
+- [ ] AC3: `.github/workflows/ci.yml` exercises `--require-config` and `--remediation` smoke tests, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+
+## Steps
+
+- [ ] Update `docs/ROADMAP.md` to canonical template order with Era 1 (`0.5.1`) and `GREEN`-gated Eras 2 & 3 (AC1)
+- [ ] Wire `ignore-file`, `no-ignore`, `require-config`, and `remediation` in `action.yml` and add CI smoke checks in `.github/workflows/ci.yml` (AC2, AC3)
+- [ ] Verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC1, AC3)
+
+## Risks
+
+- Bash quoting or empty-string handling in `action.yml` for optional `ignore-file`; mitigated by checking `[ -n "${{ inputs.ignore-file }}" ]` and passing array elements `"${ARGS[@]}"`.
+- Untracked `docs/plans/MCPA-Plan-Local-v0-3-Action-Smoke-Test-2026-11.plan.md` must never be deleted or staged; mitigated by explicit `git add` paths.
+
+## Out of scope
+
+- Doc sync for `THREAT_MODEL.md` / `ARCHITECTURE.md` and archiving the 8 merged plans (Phase 1.2).
+- Any Era 2 (`0.6.0`) or Era 3 (`0.7.0`) implementation.
+
+## Notes
+
+Approved Option A from `/adw-era` (`repo-health` verdict: `YELLOW`, `0 P0`, `2 P1`, `3 P2`), executing via `/adw-loop with codex`.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
