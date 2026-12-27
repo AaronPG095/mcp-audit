@@ -2,31 +2,24 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.4.0
-- **Active milestone:** 0.5.0
+- **Latest shipped:** 0.5.0
+- **Active milestone:** 0.6.0
 
 ## Active Milestone
-
-### 0.5.0 — Schema Token Bloat & Workflow Modernization
-- **Status:** In Progress
-- **Goal:** Add schema token-bloat detection (`MCP-PERF-001`) and bring `MCP-Audit` onto the latest universal `AI-Dev-Workflow` setup with canonical documentation.
-- **Done when:** `MCP-PERF-001` PR #13 merges, universal workflow drift is `0`, `adw roadmap` / `adw doctor` pass, and release closeout completes.
-- **Depends on:** 0.4.0
-
-#### Phase 1: Workflow & Schema Footprint
-- [x] ADW Universal Sync And Docs — `docs/plans/MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12.plan.md`
-- [ ] Schema Token Bloat Rule (`MCP-PERF-001`) — `docs/plans/MCPA-Plan-Schema-Token-Bloat-Rule-2026-12.plan.md`
-- [ ] Release closeout (`adw release closeout 0.5.0`)
-
-## Upcoming Milestones
 
 ### 0.6.0 — Policy Packs & Extended Client Coverage
 - **Status:** Planned
 - **Goal:** Add reusable policy/preset profiles and expand discovery for newly emerging MCP clients.
-- **Depends on:** 0.5.0
 - **Done when:** Preset profiles load from config/CLI flags with regression tests covering clean and malicious fixtures.
+- **Depends on:** 0.5.0
 
 ## Recently Shipped
+
+### 0.5.0 — Schema Token Bloat & Workflow Modernization
+- **Status:** Shipped
+- [x] ADW Universal Sync And Docs — `docs/plans/MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12.plan.md` (PR #14)
+- [x] Schema Token Bloat Rule (`MCP-PERF-001`) — `docs/plans/MCPA-Plan-Schema-Token-Bloat-Rule-2026-12.plan.md` (PR #13)
+- [x] Release closeout — `docs/plans/MCPA-Plan-v0-5-0-Release-Closeout-2026-12.plan.md`
 
 ### 0.4.0 — Local Audit, Remediation Reports & Offline Snapshot Comparison
 - **Status:** Shipped
