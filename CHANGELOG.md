@@ -4,11 +4,16 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
-### Changed
-- Synchronized universal `AI-Dev-Workflow` setup (removed legacy vendored `dev-workflow` skill directories).
-- Added canonical ADW documentation: `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md`.
+## [0.5.0] — 2026-12-27
 
-## [0.4.0] — 2026-11
+### Added
+- Schema token bloat rule (`MCP-PERF-001`) and inspection footprint reporting (PR #13).
+- Canonical ADW documentation: `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md` (PR #14).
+
+### Changed
+- Synchronized universal `AI-Dev-Workflow` setup and removed legacy vendored `dev-workflow` skill directories (PR #14).
+
+## [0.4.0] — 2026-11-29
 
 ### Added
 - Expanded local scan coverage across client configurations (PR #8).
