@@ -8,7 +8,12 @@ import {
 } from './ignore/ignore.js';
 import { DEFAULT_INSPECT_TIMEOUT_MS, inspectServer } from './inspect/client.js';
 import { diffLockfile, readLockfile } from './lockfile/lockfile.js';
-import { DYNAMIC_INSPECTION_RULES, evaluateDynamicToxicCombination } from './rules/dynamicRules.js';
+import { applyPolicyToFindings, resolvePolicy } from './policy/policy.js';
+import {
+  DYNAMIC_INSPECTION_RULES,
+  evaluateDynamicToxicCombination,
+  evaluateSchemaTokenBloat,
+} from './rules/dynamicRules.js';
 import { redactSecret } from './rules/redact.js';
 import { STATIC_CONFIG_RULES, STATIC_SERVER_RULES } from './rules/staticRules.js';
 import {
@@ -20,6 +25,7 @@ import {
   type ExpiredSuppressionWarning,
   type FailOnThreshold,
   type Finding,
+  type PolicyConfig,
   type ScanOptions,
   type ServerInspectionResult,
   type Severity,
@@ -153,8 +159,9 @@ function finalizeAuditResult(
   rawFindings: Finding[],
   inspections: ServerInspectionResult[] | undefined,
   options: ScanOptions,
+  policy?: PolicyConfig,
 ): AuditResult {
-  let activeFindings = rawFindings;
+  let activeFindings = policy ? applyPolicyToFindings(rawFindings, policy) : rawFindings;
   let suppressedFindings: SuppressedFinding[] | undefined;
   let expiredSuppressions: ExpiredSuppressionWarning[] | undefined;
 
@@ -165,7 +172,7 @@ function finalizeAuditResult(
       : path.join(stage.cwd, DEFAULT_IGNORE_FILE_NAME);
     const ignoreFile = loadIgnoreFile(ignorePath, required);
     if (ignoreFile) {
-      const applied = applySuppressions(rawFindings, ignoreFile, stage.cwd, options.now);
+      const applied = applySuppressions(activeFindings, ignoreFile, stage.cwd, options.now);
       activeFindings = applied.activeFindings;
       if (applied.suppressedFindings.length > 0) {
         suppressedFindings = applied.suppressedFindings;
@@ -190,6 +197,7 @@ function finalizeAuditResult(
     suppressedFindings,
     expiredSuppressions,
     inspections,
+    appliedPolicy: policy?.name,
     summary: buildSummary(
       sanitizedConfigs,
       stage.configsWithErrors,
@@ -203,11 +211,13 @@ function finalizeAuditResult(
 
 export function runStaticAudit(options: ScanOptions = {}): AuditResult {
   const stage = evaluateStaticStage(options);
-  return finalizeAuditResult(stage, stage.findings, undefined, options);
+  const policy = options.policy ? resolvePolicy(options.policy, stage.cwd) : undefined;
+  return finalizeAuditResult(stage, stage.findings, undefined, options, policy);
 }
 
 export async function runAudit(options: ScanOptions = {}): Promise<AuditResult> {
   const stage = evaluateStaticStage(options);
+  const policy = options.policy ? resolvePolicy(options.policy, stage.cwd) : undefined;
   let findings = [...stage.findings];
   let inspections: ServerInspectionResult[] | undefined;
 
@@ -235,7 +245,11 @@ export async function runAudit(options: ScanOptions = {}): Promise<AuditResult> 
       const cfg = configByPath.get(insp.configPath);
       if (!cfg) continue;
       for (const rule of DYNAMIC_INSPECTION_RULES) {
-        findings.push(...rule.evaluate(insp, cfg));
+        if (rule.id === 'MCP-PERF-001' && policy?.schemaBloat) {
+          findings.push(...evaluateSchemaTokenBloat(insp, cfg, policy.schemaBloat));
+        } else {
+          findings.push(...rule.evaluate(insp, cfg));
+        }
       }
     }
 
@@ -256,5 +270,5 @@ export async function runAudit(options: ScanOptions = {}): Promise<AuditResult> 
     }
   }
 
-  return finalizeAuditResult(stage, findings, inspections, options);
+  return finalizeAuditResult(stage, findings, inspections, options, policy);
 }

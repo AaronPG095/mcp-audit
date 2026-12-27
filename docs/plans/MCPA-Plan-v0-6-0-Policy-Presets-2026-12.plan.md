@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.6.0 Policy Presets
 ticket: local://MCPA:MCPA-Plan-v0-6-0-Policy-Presets-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-6-0-Policy-Presets-2026-12
 agent: Gemini
+branch: feat/v0.6.0-policy-presets
+worktree: MCP-Audit
+startedAt: 2026-12-27
 ---
 # v0.6.0 Policy Presets
 
@@ -30,16 +33,16 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `src/policy/policy.ts` resolves built-in `strict-ci` and `local-dev` presets plus custom JSON policy files, validating `version === 1`, `failOn`, `rules` severity/`disabled`, and positive numeric `schemaBloat` thresholds.
-- [ ] AC2: `src/engine.ts` and `src/cli.ts` wire `--policy <preset|path>` to apply rule overrides, disabled rules, `MCP-PERF-001` custom thresholds, and default `failOn` (explicit `--fail-on` still overrides policy `failOn`).
-- [ ] AC3: `action.yml` exposes optional `policy` input via `env:` and quotes safely; `docs/ROADMAP.md` promotes `0.5.1` to `Recently Shipped` and `0.6.0` to `Active Milestone` with `adw roadmap lint --strict` exiting `0`.
-- [ ] AC4: `test/policy.test.ts` covers presets, custom policy file, invalid policy exit code `2`, rule overrides, disabled rules, and `MCP-PERF-001` thresholds; `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+- [x] AC1: `src/policy/policy.ts` resolves built-in `strict-ci` and `local-dev` presets plus custom JSON policy files, validating `version === 1`, `failOn`, `rules` severity/`disabled`, and positive numeric `schemaBloat` thresholds. verified(cmd): `npm test` exit 0 @6c2c9ac
+- [x] AC2: `src/engine.ts` and `src/cli.ts` wire `--policy <preset|path>` to apply rule overrides, disabled rules, `MCP-PERF-001` custom thresholds, and default `failOn` (explicit `--fail-on` still overrides policy `failOn`). verified(cmd): `npm test` exit 0 @6c2c9ac
+- [x] AC3: `action.yml` exposes optional `policy` input via `env:` and quotes safely; `docs/ROADMAP.md` promotes `0.5.1` to `Recently Shipped` and `0.6.0` to `Active Milestone` with `adw roadmap lint --strict` exiting `0`. verified(cmd): `adw roadmap lint --strict` exit 0 @6c2c9ac
+- [x] AC4: `test/policy.test.ts` covers presets, custom policy file, invalid policy exit code `2`, rule overrides, disabled rules, and `MCP-PERF-001` thresholds; `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified(cmd): `npm test` exit 0 @6c2c9ac
 
 ## Steps
 
 - [ ] Promote `0.5.1` and `0.6.0` in `docs/ROADMAP.md` (AC3)
-- [ ] Implement `src/policy/policy.ts`, extend `src/types.ts`, and wire into `src/rules/dynamicRules.ts`, `src/engine.ts`, `src/cli.ts`, and `action.yml` (AC1, AC2, AC3)
-- [ ] Add `test/policy.test.ts` and verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC4)
+- [x] Implement `src/policy/policy.ts`, extend `src/types.ts`, and wire into `src/rules/dynamicRules.ts`, `src/engine.ts`, `src/cli.ts`, and `action.yml` (AC1, AC2, AC3)
+- [x] Add `test/policy.test.ts` and verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC4)
 
 ## Risks
 

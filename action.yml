@@ -57,6 +57,10 @@ inputs:
     description: 'Disable loading .mcp-audit-ignore.json suppressions'
     required: false
     default: 'false'
+  policy:
+    description: 'Optional policy preset (strict-ci | local-dev) or path to policy JSON'
+    required: false
+    default: ''
 
 outputs:
   exit-code:
@@ -105,6 +109,7 @@ runs:
         INPUT_REMEDIATION: ${{ inputs.remediation }}
         INPUT_IGNORE_FILE: ${{ inputs.ignore-file }}
         INPUT_NO_IGNORE: ${{ inputs.no-ignore }}
+        INPUT_POLICY: ${{ inputs.policy }}
       run: |
         set +e
         FORMAT="$INPUT_FORMAT"
@@ -130,6 +135,9 @@ runs:
         fi
         if [ "$INPUT_NO_IGNORE" = "true" ]; then
           ARGS+=("--no-ignore")
+        fi
+        if [ -n "$INPUT_POLICY" ]; then
+          ARGS+=("--policy" "$INPUT_POLICY")
         fi
         if [ "$INPUT_INSPECT" = "true" ]; then
           ARGS+=("--inspect")

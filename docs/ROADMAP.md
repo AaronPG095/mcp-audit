@@ -2,30 +2,27 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.5.0
-- **Active milestone:** 0.5.1
+- **Latest shipped:** 0.5.1
+- **Active milestone:** 0.6.0
 
 ## Active Milestone
 
-### 0.5.1 — Stabilization, CI Parity & Repo Hygiene (Era 1)
+### 0.6.0 — Policy Packs, Client Parity & Trusted Distribution (Era 2)
 - **Status:** In Progress
-- **Goal:** Clear both `P1` and the `P2` hygiene/doc-drift findings from the `YELLOW` `repo-health` audit (`ab2eaf8`) and pass a fresh `GREEN` re-audit exit gate before any Era 2 expansion.
-- **Done when:** `adw roadmap lint --strict` exits `0`, `action.yml` exposes all `scan` flags, `THREAT_MODEL.md` & `ARCHITECTURE.md` match v0.5.0, merged plans are archived, and a fresh `repo-health` re-audit returns `GREEN`.
-- **Depends on:** 0.5.0
+- **Goal:** Add reusable policy presets (`--policy strict-ci | local-dev | <file>`), extend client discovery (Windsurf, Zed, Cline/Roo Code, JetBrains AI), and add OIDC trusted npm publishing.
+- **Done when:** Policy presets and new client discovery paths pass regression tests, trusted publishing workflow validates on tag, and `0.6.0` is released.
+- **Depends on:** 0.5.1 (`GREEN` re-audit exit gate)
 
-#### Phase 1: Roadmap & GitHub Action Parity
-- [x] v0.5.1 Roadmap And Action Parity — `docs/plans/archive/2026-12/MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12.plan.md`
+#### Phase 1: Policy Packs
+- [x] v0.6.0 Policy Presets — `docs/plans/MCPA-Plan-v0-6-0-Policy-Presets-2026-12.plan.md`
 
-#### Phase 2: Doc Sync, Plan Archive & GREEN Exit Gate
-- [x] v0.5.1 Doc Sync, Plan Archive & GREEN Re-Audit Gate — `docs/plans/MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12.plan.md`
+#### Phase 2: Extended Client Discovery
+- [ ] v0.6.0 Extended Client Discovery — `docs/plans/MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12.plan.md`
+
+#### Phase 3: Trusted Distribution & Release
+- [ ] v0.6.0 Trusted Publishing And Release — `docs/plans/MCPA-Plan-v0-6-0-Trusted-Publishing-And-Release-2026-12.plan.md`
 
 ## Upcoming Milestones
-
-### 0.6.0 — Policy Packs, Client Parity & Trusted Distribution (Era 2)
-- **Status:** Planned
-- **Goal:** Add reusable policy presets (`--policy strict-ci | local-dev | <file>`), extend client discovery (Windsurf, Zed, Cline/Roo Code, JetBrains AI), and add OIDC trusted npm publishing.
-- **Depends on:** 0.5.1 (`GREEN` re-audit exit gate)
-- **Done when:** Policy presets and new client discovery paths pass regression tests and trusted publishing workflow validates on tag.
 
 ### 0.7.0 — Modular Rule Engine & Cross-Server Capability Graph (Era 3)
 - **Status:** Planned
@@ -34,6 +31,11 @@
 - **Done when:** Domain-split modules preserve full test coverage and cross-server capability graphs render deterministically.
 
 ## Recently Shipped
+
+### 0.5.1 — Stabilization, CI Parity & Repo Hygiene (Era 1)
+- **Status:** Shipped
+- [x] v0.5.1 Roadmap And Action Parity — `docs/plans/archive/2026-12/MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12.plan.md` (PR #16)
+- [x] v0.5.1 Doc Sync, Plan Archive & GREEN Re-Audit Gate — `docs/plans/MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12.plan.md` (PR #17)
 
 ### 0.5.0 — Schema Token Bloat & Workflow Modernization
 - **Status:** Shipped
