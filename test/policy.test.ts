@@ -102,10 +102,11 @@ describe('Policy presets (--policy)', () => {
       assert.equal(res.appliedPolicy, 'custom-team');
       assert.equal(res.findings.length, 0);
 
-      // Missing policy -> CLI exit 2
+      // Missing policy or inherited prototype property -> CLI exit 2 / throws
       const missing = await runCli(['scan', '--cwd', tmpDir, '--no-global', '--policy', 'nonexistent']);
       assert.equal(missing.exitCode, 2);
       assert.match(missing.stderr, /not found/);
+      assert.throws(() => resolvePolicy('constructor', tmpDir), /not found/);
 
       // Invalid policy version -> throws
       const badPath = path.join(tmpDir, 'bad.json');

@@ -127,9 +127,8 @@ function validatePolicy(raw: unknown, label: string): PolicyConfig {
 }
 
 export function resolvePolicy(spec: string, cwd: string): PolicyConfig {
-  const builtin = BUILTIN_POLICIES[spec];
-  if (builtin) {
-    return builtin;
+  if (Object.hasOwn(BUILTIN_POLICIES, spec)) {
+    return BUILTIN_POLICIES[spec]!;
   }
 
   const resolvedPath = path.resolve(cwd, spec);

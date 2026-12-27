@@ -18,9 +18,9 @@ inputs:
     required: false
     default: 'false'
   fail-on:
-    description: 'Severity threshold to fail on (CRITICAL | HIGH | MEDIUM | INFO | none)'
+    description: 'Severity threshold to fail on (CRITICAL | HIGH | MEDIUM | INFO | none; defaults to policy failOn or HIGH)'
     required: false
-    default: 'HIGH'
+    default: ''
   format:
     description: 'Output format (terminal | json | sarif | markdown)'
     required: false
@@ -120,7 +120,10 @@ runs:
           FORMAT="markdown"
         fi
 
-        ARGS=("scan" "--cwd" "$INPUT_CWD" "--fail-on" "$INPUT_FAIL_ON" "--format" "$FORMAT")
+        ARGS=("scan" "--cwd" "$INPUT_CWD" "--format" "$FORMAT")
+        if [ -n "$INPUT_FAIL_ON" ]; then
+          ARGS+=("--fail-on" "$INPUT_FAIL_ON")
+        fi
         if [ "$INPUT_NO_GLOBAL" = "true" ]; then
           ARGS+=("--no-global")
         fi

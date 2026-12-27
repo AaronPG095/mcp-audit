@@ -13,6 +13,18 @@ agent: Gemini
 branch: feat/v0.6.0-policy-presets
 worktree: MCP-Audit
 startedAt: 2026-12-27
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: 032b4338cd67e74e0e03acdca7c60553522aee52
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: block
+reviewModel: gpt-6.3-astra
 ---
 # v0.6.0 Policy Presets
 
@@ -40,7 +52,7 @@ None
 
 ## Steps
 
-- [ ] Promote `0.5.1` and `0.6.0` in `docs/ROADMAP.md` (AC3)
+- [x] Promote `0.5.1` and `0.6.0` in `docs/ROADMAP.md` (AC3)
 - [x] Implement `src/policy/policy.ts`, extend `src/types.ts`, and wire into `src/rules/dynamicRules.ts`, `src/engine.ts`, `src/cli.ts`, and `action.yml` (AC1, AC2, AC3)
 - [x] Add `test/policy.test.ts` and verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC4)
 
@@ -60,3 +72,4 @@ Era 2 (`0.6.0`) Phase 2.1 executed via `/adw-loop with codex` after the `GREEN` 
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-27 16:31 UTC, Codex (review: block): The Action silently overrides policy thresholds, and invalid preset names can bypass validation. Correct both issues and refresh verification evidence before merging. (model: gpt-6.3-astra)
