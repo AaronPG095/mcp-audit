@@ -39,7 +39,7 @@ None
 
 ## Steps
 
-- [ ] Bump `package.json` and `src/engine.ts` to `0.5.0` (AC1)
+- [x] Bump `package.json` and `src/engine.ts` to `0.5.0` (AC1)
 - [x] Update `CHANGELOG.md` and `docs/ROADMAP.md` and archive merged plans via `adw archive` (AC2, AC3)
 - [x] Verify `npm run typecheck`, `npm run build`, `npm test`, `npm pack --dry-run`, `adw doctor`, and `adw roadmap` (AC4)
 
