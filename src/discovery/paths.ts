@@ -34,7 +34,6 @@ function inferClientFromPath(filePath: string): ClientKind {
   if (lower.includes('rooveterinaryinc.roo-cline/')) return 'roo-code';
   if (lower.includes('.codeium/windsurf/')) return 'windsurf';
   if (lower.includes('/zed/settings.json')) return 'zed';
-  if (lower.includes('.jetbrains/')) return 'jetbrains';
   if (lower.includes('.vscode/') || lower.includes('/code/user/')) return 'vscode';
   if (lower.includes('.gemini/antigravity/')) return 'antigravity';
   if (lower.includes('.gemini/')) return 'gemini';
@@ -172,12 +171,6 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           format: 'json',
           scope: 'global',
         },
-        {
-          path: joinForPlatform(platform, homeDir, '.jetbrains', 'mcp.json'),
-          client: 'jetbrains',
-          format: 'json',
-          scope: 'global',
-        },
       );
     } else if (platform === 'darwin') {
       const appSupport = joinForPlatform(platform, homeDir, 'Library', 'Application Support');
@@ -274,12 +267,6 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           format: 'json',
           scope: 'global',
         },
-        {
-          path: joinForPlatform(platform, homeDir, '.jetbrains', 'mcp.json'),
-          client: 'jetbrains',
-          format: 'json',
-          scope: 'global',
-        },
       );
     } else {
       const xdgConfig = env.XDG_CONFIG_HOME || joinForPlatform(platform, homeDir, '.config');
@@ -373,12 +360,6 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
             'mcp_settings.json',
           ),
           client: 'roo-code',
-          format: 'json',
-          scope: 'global',
-        },
-        {
-          path: joinForPlatform(platform, homeDir, '.jetbrains', 'mcp.json'),
-          client: 'jetbrains',
           format: 'json',
           scope: 'global',
         },

@@ -19,7 +19,6 @@ export type ClientKind =
   | 'zed'
   | 'cline'
   | 'roo-code'
-  | 'jetbrains'
   | 'repo'
   | 'custom';
 
