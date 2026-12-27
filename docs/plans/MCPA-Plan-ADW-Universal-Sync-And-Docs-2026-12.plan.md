@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: ADW Universal Sync And Docs
 ticket: local://MCPA:MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: research-subagent
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 81574a7d8739909a65e8c04573f1fa35409d3f9ab4cfc2c5f1a7b042c25e42ea
+pr: https://github.com/AaronPG095/mcp-audit/pull/14
 ---
 # ADW Universal Sync And Docs
 
