@@ -1,3 +1,4 @@
+import { estimateToolSchemaTokens } from '../rules/dynamicRules.js';
 import type { AuditResult, Severity } from '../types.js';
 
 interface Palette {
@@ -84,7 +85,12 @@ export function formatTerminalReport(
       `Inspected ${result.inspections.length} server(s): ${okCount} ok, ${errCount} error/skipped.`,
     );
     for (const insp of result.inspections) {
-      if (insp.status !== 'ok') {
+      if (insp.status === 'ok') {
+        const tokens = insp.estimatedSchemaTokens ?? estimateToolSchemaTokens(insp.tools);
+        lines.push(
+          `  ${p.green}[ok]${p.reset} ${singleLine(insp.serverName)} (${insp.transport}): ${insp.tools.length} tool(s), ~${tokens} est. schema tokens`,
+        );
+      } else {
         lines.push(
           `${p.yellow}[WARN]${p.reset} Could not inspect ${insp.serverName} (${insp.transport}): ${insp.error ?? insp.status}`,
         );

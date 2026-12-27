@@ -2,8 +2,16 @@ import type {
   DiscoveredConfig,
   Finding,
   InspectionRule,
+  McpToolSchema,
   ServerInspectionResult,
 } from '../types.js';
+
+export const SCHEMA_BLOAT_TOOL_THRESHOLD = 15;
+export const SCHEMA_BLOAT_TOKEN_THRESHOLD = 2500;
+
+export function estimateToolSchemaTokens(tools: McpToolSchema[]): number {
+  return tools.length === 0 ? 0 : Math.ceil(JSON.stringify(tools).length / 4);
+}
 
 interface TextField {
   location: string;
@@ -355,9 +363,41 @@ export function evaluateDynamicToxicCombination(
   ];
 }
 
+// 15. MCP-PERF-001: High MCP tool schema token footprint (Code Mode candidate)
+export const ruleSchemaTokenBloat: InspectionRule = {
+  id: 'MCP-PERF-001',
+  severity: 'INFO',
+  title: 'High MCP tool schema token footprint (Code Mode candidate)',
+  evaluate(inspection, config) {
+    if (inspection.status !== 'ok') return [];
+    const toolCount = inspection.tools.length;
+    const estimatedTokens =
+      inspection.estimatedSchemaTokens ?? estimateToolSchemaTokens(inspection.tools);
+
+    if (
+      toolCount <= SCHEMA_BLOAT_TOOL_THRESHOLD &&
+      estimatedTokens <= SCHEMA_BLOAT_TOKEN_THRESHOLD
+    ) {
+      return [];
+    }
+
+    return [
+      makeDynamicFinding(
+        this,
+        config,
+        inspection.serverName,
+        `Server "${inspection.serverName}" exposes ${toolCount} tool(s) (~${estimatedTokens} estimated schema tokens), which inflates Turn-1 prompt context.`,
+        'Wrap this server with a Code Mode proxy (e.g. contextplane proxy --code-mode) or prune unused tools to collapse the schema footprint.',
+        `tools=${toolCount}, estimated_tokens=${estimatedTokens}`,
+      ),
+    ];
+  },
+};
+
 export const DYNAMIC_INSPECTION_RULES: InspectionRule[] = [
   rulePromptInjectionDirective,
   ruleExfiltrationDirective,
   ruleCrossToolShadowing,
   ruleHiddenUnicode,
+  ruleSchemaTokenBloat,
 ];

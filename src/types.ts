@@ -199,6 +199,7 @@ export interface ServerInspectionResult {
   tools: McpToolSchema[];
   resources: McpResourceSchema[];
   prompts: McpPromptSchema[];
+  estimatedSchemaTokens?: number;
   error?: string;
 }
 
