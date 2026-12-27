@@ -137,11 +137,14 @@ Summary: CRITICAL=3 HIGH=5 MEDIUM=3 INFO=0 (Total=11)
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: AaronPG095/mcp-audit@v0.4.0
+- uses: AaronPG095/mcp-audit@v0.6.0
   with:
-    fail-on: HIGH
+    policy: strict-ci
     upload-sarif: 'true'
 ```
+
+### Trusted Publishing (npm)
+Tag pushes matching `v*` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which upgrades `npm` to `>=11.5.1` and publishes with `--provenance` via OIDC (`id-token: write`, GitHub environment `npm`). Configure the matching Trusted Publisher entry on npmjs.com before pushing a release tag.
 
 ---
 
