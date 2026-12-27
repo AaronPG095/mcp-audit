@@ -1,0 +1,59 @@
+---
+title: Plan - Feature: v0.5.0 Release Closeout
+ticket: local://MCPA:MCPA-Plan-v0-5-0-Release-Closeout-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-5-0-Release-Closeout-2026-12
+agent: Gemini
+---
+# v0.5.0 Release Closeout
+
+## Summary
+
+Close out milestone `0.5.0` by bumping `package.json` and `TOOL_VERSION` to `0.5.0`, promoting `[Unreleased]` in `CHANGELOG.md` (and fixing the `0.4.0` release date to `2026-11-29`), updating `docs/ROADMAP.md` to ship `0.5.0` and promote `0.6.0`, and archiving merged plans.
+
+## Context
+
+- `MCP-PERF-001` Schema Token Bloat Rule (PR #13) and ADW Universal Sync & Canonical Docs (PR #14) are both merged into `main`.
+- `package.json` and `src/engine.ts` (`TOOL_VERSION`) are currently at `0.4.0`.
+- `docs/ROADMAP.md` already has PR #13 and PR #14 checked off under `0.5.0` (`[2/3]`).
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: `package.json` and `src/engine.ts` (`TOOL_VERSION`) are bumped to `0.5.0` with `dependencies: {}`.
+- [ ] AC2: `CHANGELOG.md` promotes `[Unreleased]` to `0.5.0` (`2026-12-27`) including PR #13 and PR #14, and corrects `0.4.0` date to `2026-11-29`.
+- [ ] AC3: `docs/ROADMAP.md` marks `0.5.0` as `Shipped` under `Recently Shipped` and promotes `0.6.0` to `Active Milestone`, and `adw roadmap` exits `0`.
+- [ ] AC4: `npm run typecheck`, `npm run build`, `npm test`, `npm pack --dry-run`, and `adw doctor` all pass.
+
+## Steps
+
+- [ ] Bump `package.json` and `src/engine.ts` to `0.5.0` (AC1)
+- [ ] Update `CHANGELOG.md` and `docs/ROADMAP.md` and archive merged plans via `adw archive` (AC2, AC3)
+- [ ] Verify `npm run typecheck`, `npm run build`, `npm test`, `npm pack --dry-run`, `adw doctor`, and `adw roadmap` (AC4)
+
+## Risks
+
+- A test could assert a hardcoded `0.4.0` version string; mitigated by running `npm test` after the version bump.
+- Untracked `docs/plans/MCPA-Plan-Local-v0-3-Action-Smoke-Test-2026-11.plan.md` must not be staged or deleted; mitigated by staging explicit paths only.
+
+## Out of scope
+
+- Running `npm publish` (only `npm pack --dry-run` is verified).
+- Implementing `0.6.0` features.
+
+## Notes
+
+Release closeout for milestone `0.5.0` following PR #13 (`MCP-PERF-001`) and PR #14 (ADW Universal Sync & Canonical Docs).
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
