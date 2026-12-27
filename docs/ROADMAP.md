@@ -14,7 +14,7 @@
 - **Depends on:** 0.5.0
 
 #### Phase 1: Roadmap & GitHub Action Parity
-- [x] v0.5.1 Roadmap And Action Parity — `docs/plans/MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12.plan.md`
+- [x] v0.5.1 Roadmap And Action Parity — `docs/plans/archive/2026-12/MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12.plan.md`
 
 #### Phase 2: Doc Sync, Plan Archive & GREEN Exit Gate
 - [x] v0.5.1 Doc Sync, Plan Archive & GREEN Re-Audit Gate — `docs/plans/MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12.plan.md`
@@ -37,9 +37,9 @@
 
 ### 0.5.0 — Schema Token Bloat & Workflow Modernization
 - **Status:** Shipped
-- [x] ADW Universal Sync And Docs — `docs/plans/MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12.plan.md` (PR #14)
-- [x] Schema Token Bloat Rule (`MCP-PERF-001`) — `docs/plans/MCPA-Plan-Schema-Token-Bloat-Rule-2026-12.plan.md` (PR #13)
-- [x] Release closeout — `docs/plans/MCPA-Plan-v0-5-0-Release-Closeout-2026-12.plan.md` (PR #15)
+- [x] ADW Universal Sync And Docs — `docs/plans/archive/2026-12/MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12.plan.md` (PR #14)
+- [x] Schema Token Bloat Rule (`MCP-PERF-001`) — `docs/plans/archive/2026-12/MCPA-Plan-Schema-Token-Bloat-Rule-2026-12.plan.md` (PR #13)
+- [x] Release closeout — `docs/plans/archive/2026-12/MCPA-Plan-v0-5-0-Release-Closeout-2026-12.plan.md` (PR #15)
 
 ### 0.4.0 — Local Audit, Remediation Reports & Offline Snapshot Comparison
 - **Status:** Shipped

@@ -13,6 +13,22 @@ agent: Gemini
 branch: chore/v0.5.1-doc-sync-and-archive
 worktree: MCP-Audit
 startedAt: 2026-12-27
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: ab33786e6adff112af782937874fe2b02f0d70af
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: warn
+reviewSession: 01a2b6fd-03f7-7081-8005-ae849b68203d
+reviewProvenance: codex-exec
+reviewModel: gpt-6.3-astra
+baseBranch: main
+reviewFingerprint: 4d470ad8bd3a2b570451355b088080c572ad14210137b007026812d4e2ec2ca3
 ---
 # v0.5.1 Doc Sync And Plan Archive
 
@@ -40,7 +56,7 @@ None
 ## Steps
 
 - [x] Update `THREAT_MODEL.md` and `ARCHITECTURE.md` to match v0.5.0 capabilities (AC1)
-- [ ] Archive merged plans in `docs/plans/` via `adw archive` and commit `docs/lessons.md` auto-lessons (AC2)
+- [x] Archive merged plans in `docs/plans/` via `adw archive` and commit `docs/lessons.md` auto-lessons (AC2)
 - [x] Verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC3)
 
 ## Risks
@@ -59,3 +75,4 @@ Phase 1.2 of Stabilization Era 1 (`0.5.1`) via `/adw-loop with codex`.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-27 10:13 UTC, Codex (review: warn): All three acceptance criteria are supported by static inspection. Stale roadmap references and an unchecked implementation step remain non-blocking documentation issues. [reviewer: 01a2b6fd-03f7-7081-8005-ae849b68203d] (model: gpt-6.3-astra)
