@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: ADW Universal Sync And Docs
 ticket: local://MCPA:MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12
 agent: Gemini
+branch: chore/adw-v8-workflow-and-docs
+worktree: MCP-Audit-adw-sync
+startedAt: 2026-12-27
 ---
 # ADW Universal Sync And Docs
 
@@ -38,7 +41,7 @@ None
 
 ## Steps
 
-- [ ] Run universal ADW sync (`--universal --ensure-invariants`), verify 0 drift, and run `adw archive` (AC1)
+- [x] Run universal ADW sync (`--universal --ensure-invariants`), verify 0 drift, and run `adw archive` (AC1)
 - [ ] Create `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md`, and verify `adw roadmap` (AC2)
 - [ ] Install pre-push hook (`adw hook install`), run `npm ci`, `npm run typecheck`, `npm run build`, `npm test`, and verify `adw doctor` (AC3, AC4)
 
