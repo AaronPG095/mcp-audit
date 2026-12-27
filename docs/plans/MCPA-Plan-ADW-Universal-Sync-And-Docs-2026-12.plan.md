@@ -42,7 +42,7 @@ None
 ## Steps
 
 - [x] Run universal ADW sync (`--universal --ensure-invariants`), verify 0 drift, and run `adw archive` (AC1)
-- [ ] Create `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md`, and verify `adw roadmap` (AC2)
+- [x] Create `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md`, and verify `adw roadmap` (AC2)
 - [ ] Install pre-push hook (`adw hook install`), run `npm ci`, `npm run typecheck`, `npm run build`, `npm test`, and verify `adw doctor` (AC3, AC4)
 
 ## Risks
