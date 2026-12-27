@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-27
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 0a5fbd83b86bc985924baefe9c5f4f6f684c8fbe
+reviewRevision: 02d0b1540ef74516275ff3f570953f26a8e20a5d
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -23,8 +23,12 @@ reviewObservedReasoning: null
 reviewObservedStatus: unavailable
 reviewObservedSource: codex-exec
 reviewedBy: Codex
-reviewVerdict: block
+reviewVerdict: pass
 reviewModel: gpt-6.3-astra
+reviewSession: 01a2b863-68a8-7391-87ce-95b37b49cefb
+reviewProvenance: codex-exec
+baseBranch: main
+reviewFingerprint: 52ea8523d6edcde2aed5a8c17d01316b0a0e680306a63dbcdf907c569eb249c7
 ---
 # v0.6.0 Trusted Publishing And Release
 
@@ -75,3 +79,4 @@ Era 2 (`0.6.0`) Phase 2.3 executed via `/adw-loop with codex`.
 - 2026-12-27 16:41 UTC, Codex (review: block): The release workflow cannot authenticate through OIDC with the bundled npm version. Complete the missing documentation and upgrade npm before release. (model: gpt-6.3-astra)
 - 2026-12-27 16:42 UTC, Codex (review: block): The OIDC workflow correction resolves the previous authentication blocker. Complete the release documentation and update stale version references to satisfy AC3. (model: gpt-6.3-astra)
 - 2026-12-27 16:43 UTC, Codex (review: block): The OIDC workflow and package version bump satisfy AC1–AC2. Complete the release documentation and correct stale README versions to satisfy AC3. (model: gpt-6.3-astra)
+- 2026-12-27 16:44 UTC, Codex (review: pass): AC1–AC3 are satisfied by static inspection, including the previous OIDC and documentation blockers. AC4 is consistent with the changes, with execution verification left to the caller. [reviewer: 01a2b863-68a8-7391-87ce-95b37b49cefb] (model: gpt-6.3-astra)
