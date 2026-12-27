@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-27
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 78178bea0c8601d5e57f2bbebae9490a8f0a0044
+reviewRevision: 516cc9011244f8500081e13c794a6b1ccdf5661a
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -23,8 +23,12 @@ reviewObservedReasoning: null
 reviewObservedStatus: unavailable
 reviewObservedSource: codex-exec
 reviewedBy: Codex
-reviewVerdict: block
+reviewVerdict: pass
 reviewModel: gpt-6.3-astra
+reviewSession: 01a2b85d-9841-7201-86ba-05eac30b4020
+reviewProvenance: codex-exec
+baseBranch: main
+reviewFingerprint: 6e497677c23b72383684bb6945e5dc57879b67c3d767761a465f1b595ac86986
 ---
 # v0.6.0 Extended Client Discovery
 
@@ -71,3 +75,4 @@ Era 2 (`0.6.0`) Phase 2.2 executed via `/adw-loop with codex`.
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
 - 2026-12-27 16:37 UTC, Codex (review: block): JetBrains discovery requires correction, and four client/platform test combinations are missing. AC2 is satisfied. (model: gpt-6.3-astra)
+- 2026-12-27 16:38 UTC, Codex (review: pass): AC1–AC3 are satisfied by static inspection. All 12 client/platform combinations, deduplication assertions, and Zed extraction are covered, with zero runtime dependencies. Build and test execution remain with the caller. [reviewer: 01a2b85d-9841-7201-86ba-05eac30b4020] (model: gpt-6.3-astra)
