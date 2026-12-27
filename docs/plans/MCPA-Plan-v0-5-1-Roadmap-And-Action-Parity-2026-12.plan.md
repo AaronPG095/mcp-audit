@@ -39,7 +39,7 @@ None
 ## Steps
 
 - [x] Update `docs/ROADMAP.md` to canonical template order with Era 1 (`0.5.1`) and `GREEN`-gated Eras 2 & 3 (AC1)
-- [ ] Wire `ignore-file`, `no-ignore`, `require-config`, and `remediation` in `action.yml` and add CI smoke checks in `.github/workflows/ci.yml` (AC2, AC3)
+- [x] Wire `ignore-file`, `no-ignore`, `require-config`, and `remediation` in `action.yml` and add CI smoke checks in `.github/workflows/ci.yml` (AC2, AC3)
 - [x] Verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC1, AC3)
 
 ## Risks
