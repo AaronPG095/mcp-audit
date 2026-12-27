@@ -8,9 +8,9 @@
 CLI (src/cli.ts)
   └─> Engine (src/engine.ts)
         ├─> Discovery (src/discovery/paths.ts)
-        │     Resolves repo-local & OS-specific global client paths (Windows/macOS/Linux)
+        │     Resolves repo-local & OS-specific global client paths (Windows/macOS/Linux, incl. Windsurf, Zed, Cline, Roo Code)
         ├─> Loader & Parsers (src/discovery/loader.ts, src/parsers/jsonc.ts, src/parsers/toml.ts)
-        │     Reads JSON, JSONC, and TOML read-only and normalizes into McpServerConfig[]
+        │     Reads JSON, JSONC, and TOML read-only (incl. Zed context_servers) and normalizes into McpServerConfig[]
         ├─> Static Rule Engine (src/rules/staticRules.ts, src/rules/redact.ts)
         │     Evaluates ServerRule[] and ConfigRule[] (MCP-SEC-001, MCP-SC-001..003,
         │     MCP-NET-001, MCP-PRIV-001..004) with mandatory secret redaction
@@ -33,6 +33,8 @@ CLI (scan --inspect | lock | diff)
         │     Dynamic upgrade of MCP-PRIV-004 when live schemas confirm read + outbound/exec
         ├─> Baseline Suppressions (src/ignore/ignore.ts)
         │     Scoped, justified, optionally expiring waivers via .mcp-audit-ignore.json
+        ├─> Policy Presets (src/policy/policy.ts)
+        │     Built-in strict-ci / local-dev presets or custom policy JSON (--policy)
         └─> Schema Lockfile, Drift & Offline Comparison (src/lockfile/lockfile.ts, src/lockfile/compare.ts)
               Canonical SHA-256 hashes in mcp-audit.lock.json; MCP-DRIFT-001 on rug-pull/schema drift; offline snapshot compare
 ```
@@ -47,8 +49,9 @@ AuditResult
   ├─> src/reporters/markdown.ts     GitHub-flavored Markdown report for PR comments
   └─> src/reporters/remediation.ts  Findings-only remediation report (Markdown or JSON via --remediation)
 
-CI & Packaging
-  ├─> action.yml                  Composite GitHub Action with optional upload-sarif
+CI & Packaging (v0.6.0)
+  ├─> action.yml                  Composite GitHub Action with optional upload-sarif & policy
   ├─> .github/workflows/ci.yml    Cross-OS (ubuntu-latest, windows-latest) typecheck, build, test
+  ├─> .github/workflows/release.yml OIDC trusted npm publishing on v* tags (npm >= 11.5.1, --provenance)
   └─> THREAT_MODEL.md             Trust boundaries, 15-rule coverage, and explicit non-goals
 ```

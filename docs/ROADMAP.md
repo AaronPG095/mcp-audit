@@ -2,27 +2,10 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.5.1
-- **Active milestone:** 0.6.0
+- **Latest shipped:** 0.6.0
+- **Active milestone:** 0.7.0
 
 ## Active Milestone
-
-### 0.6.0 — Policy Packs, Client Parity & Trusted Distribution (Era 2)
-- **Status:** In Progress
-- **Goal:** Add reusable policy presets (`--policy strict-ci | local-dev | <file>`), extend client discovery (Windsurf, Zed, Cline/Roo Code, JetBrains AI), and add OIDC trusted npm publishing.
-- **Done when:** Policy presets and new client discovery paths pass regression tests, trusted publishing workflow validates on tag, and `0.6.0` is released.
-- **Depends on:** 0.5.1 (`GREEN` re-audit exit gate)
-
-#### Phase 1: Policy Packs
-- [x] v0.6.0 Policy Presets — `docs/plans/MCPA-Plan-v0-6-0-Policy-Presets-2026-12.plan.md`
-
-#### Phase 2: Extended Client Discovery
-- [x] v0.6.0 Extended Client Discovery — `docs/plans/MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12.plan.md`
-
-#### Phase 3: Trusted Distribution & Release
-- [ ] v0.6.0 Trusted Publishing And Release — `docs/plans/MCPA-Plan-v0-6-0-Trusted-Publishing-And-Release-2026-12.plan.md`
-
-## Upcoming Milestones
 
 ### 0.7.0 — Modular Rule Engine & Cross-Server Capability Graph (Era 3)
 - **Status:** Planned
@@ -30,7 +13,21 @@
 - **Depends on:** 0.6.0
 - **Done when:** Domain-split modules preserve full test coverage and cross-server capability graphs render deterministically.
 
+## Upcoming Milestones
+
+### 0.8.0 — Ecosystem Integrations & Policy Governance
+- **Status:** Planned
+- **Goal:** Expand preset policy library and explore JetBrains AI Assistant XML config support once requested.
+- **Depends on:** 0.7.0
+- **Done when:** Additional integrations pass clean and malicious fixture suites with zero runtime dependencies.
+
 ## Recently Shipped
+
+### 0.6.0 — Policy Packs, Client Parity & Trusted Distribution (Era 2)
+- **Status:** Shipped
+- [x] v0.6.0 Policy Presets — `docs/plans/MCPA-Plan-v0-6-0-Policy-Presets-2026-12.plan.md` (PR #18)
+- [x] v0.6.0 Extended Client Discovery — `docs/plans/MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12.plan.md` (PR #19)
+- [x] v0.6.0 Trusted Publishing And Release — `docs/plans/MCPA-Plan-v0-6-0-Trusted-Publishing-And-Release-2026-12.plan.md`
 
 ### 0.5.1 — Stabilization, CI Parity & Repo Hygiene (Era 1)
 - **Status:** Shipped
@@ -57,8 +54,8 @@
 
 ## Backlog (Unassigned)
 
-- [ ] Evaluate optional `npm publish` automation via GitHub Releases trusted publishing.
-- [ ] Add preset policy profiles (strict CI vs. local dev).
+- [ ] Evaluate JetBrains AI Assistant `options/llm.mcpServers.xml` discovery (XML parser).
+- [ ] Prune stale merged Codex worktree `codex/universal-v5-workflow-sync` and superseded PR #7.
 
 ## Standing Principles
 

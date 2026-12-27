@@ -10,7 +10,7 @@
 
 - **Strictly Read-Only:** Never modifies user or repository MCP configs. Dynamic inspection (`--inspect`, `lock`, `diff`) is opt-in and structurally restricted via `assertReadOnlyMethod()` to `initialize`, `notifications/initialized`, `tools/list`, `resources/list`, and `prompts/list` — **`tools/call` and `prompts/get` are never invoked**.
 - **Zero Runtime Dependencies:** Built solely on Node.js 20+ built-ins (`node:fs`, `node:path`, `node:os`, `node:util`, `node:crypto`, `node:child_process`, `fetch`).
-- **Windows-First & Cross-Platform:** Auto-discovers repo-local (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`) and global configs on **Windows**, **macOS**, and **Linux** (Claude Desktop, Claude Code, Cursor, VS Code, Antigravity/Gemini, Codex CLI).
+- **Windows-First & Cross-Platform:** Auto-discovers repo-local (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`) and global configs on **Windows**, **macOS**, and **Linux** (Claude Desktop, Claude Code, Cursor, VS Code, Antigravity/Gemini, Codex CLI, Windsurf, Zed, Cline, and Roo Code).
 - **Secret-Safe Output:** Hardcoded credentials are always redacted (`ghp_...01`) before leaving the rule engine across terminal, JSON, SARIF, and Markdown outputs.
 
 ---
@@ -20,7 +20,7 @@
 Build the tagged release with Node.js 20 or later:
 
 ```bash
-git clone --branch v0.4.0 --depth 1 https://github.com/AaronPG095/mcp-audit.git
+git clone --branch v0.6.0 --depth 1 https://github.com/AaronPG095/mcp-audit.git
 cd mcp-audit
 npm ci
 npm run build
@@ -53,6 +53,10 @@ node dist/cli.js scan --cwd "/path/to/project" --no-global --format markdown
 
 # Apply scoped, expiring baseline suppressions (.mcp-audit-ignore.json)
 node dist/cli.js scan --cwd "/path/to/project" --ignore-file .mcp-audit-ignore.json
+
+# Apply a policy preset (strict-ci | local-dev) or custom policy JSON
+node dist/cli.js scan --cwd "/path/to/project" --policy strict-ci
+node dist/cli.js scan --cwd "/path/to/project" --policy local-dev
 ```
 
 ### Exit Codes
@@ -114,7 +118,7 @@ Labels can retain hosts and paths. Review them before sharing comparison output.
 ## Sample Terminal Output
 
 ```text
-mcp-audit v0.2.0 (read-only static scan)
+mcp-audit v0.6.0 (read-only static scan)
 Scanned 1 config(s), 4 enabled server(s).
 
 [CRITICAL] MCP-SEC-001 Hardcoded secret or credential in MCP config
@@ -133,11 +137,14 @@ Summary: CRITICAL=3 HIGH=5 MEDIUM=3 INFO=0 (Total=11)
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: AaronPG095/mcp-audit@v0.4.0
+- uses: AaronPG095/mcp-audit@v0.6.0
   with:
-    fail-on: HIGH
+    policy: strict-ci
     upload-sarif: 'true'
 ```
+
+### Trusted Publishing (npm)
+Tag pushes matching `v*` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which upgrades `npm` to `>=11.5.1` and publishes with `--provenance` via OIDC (`id-token: write`, GitHub environment `npm`). Configure the matching Trusted Publisher entry on npmjs.com before pushing a release tag.
 
 ---
 
