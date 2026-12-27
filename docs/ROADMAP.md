@@ -14,7 +14,7 @@
 - **Depends on:** 0.4.0
 
 #### Phase 1: Workflow & Schema Footprint
-- [ ] ADW Universal Sync And Docs — `docs/plans/MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12.plan.md`
+- [x] ADW Universal Sync And Docs — `docs/plans/MCPA-Plan-ADW-Universal-Sync-And-Docs-2026-12.plan.md`
 - [ ] Schema Token Bloat Rule (`MCP-PERF-001`) — `docs/plans/MCPA-Plan-Schema-Token-Bloat-Rule-2026-12.plan.md`
 - [ ] Release closeout (`adw release closeout 0.5.0`)
 
