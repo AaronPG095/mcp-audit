@@ -49,8 +49,9 @@ AuditResult
   ├─> src/reporters/markdown.ts     GitHub-flavored Markdown report for PR comments
   └─> src/reporters/remediation.ts  Findings-only remediation report (Markdown or JSON via --remediation)
 
-CI & Packaging
-  ├─> action.yml                  Composite GitHub Action with optional upload-sarif
+CI & Packaging (v0.6.0)
+  ├─> action.yml                  Composite GitHub Action with optional upload-sarif & policy
   ├─> .github/workflows/ci.yml    Cross-OS (ubuntu-latest, windows-latest) typecheck, build, test
+  ├─> .github/workflows/release.yml OIDC trusted npm publishing on v* tags (npm >= 11.5.1, --provenance)
   └─> THREAT_MODEL.md             Trust boundaries, 15-rule coverage, and explicit non-goals
 ```
