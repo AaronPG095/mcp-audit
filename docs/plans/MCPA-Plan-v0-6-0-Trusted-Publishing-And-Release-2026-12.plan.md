@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.6.0 Trusted Publishing And Release
 ticket: local://MCPA:MCPA-Plan-v0-6-0-Trusted-Publishing-And-Release-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2b863-68a8-7391-87ce-95b37b49cefb
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: 52ea8523d6edcde2aed5a8c17d01316b0a0e680306a63dbcdf907c569eb249c7
+pr: https://github.com/AaronPG095/mcp-audit/pull/20
 ---
 # v0.6.0 Trusted Publishing And Release
 
