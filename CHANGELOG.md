@@ -4,6 +4,19 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-27
+
+### Added
+- Policy presets (`--policy strict-ci | local-dev | <file>`) supporting `failOn` defaults, rule severity overrides/disables, and configurable `MCP-PERF-001` schema-bloat thresholds across CLI, engine, and `action.yml` (PR #18).
+- Extended cross-platform client discovery for Windsurf, Zed (`context_servers`), Cline, and Roo Code (PR #19).
+- OIDC trusted npm publishing workflow (`.github/workflows/release.yml`, triggered on `v*` tags).
+
+## [0.5.1] — 2026-12-27
+
+### Fixed
+- Restored canonical `docs/ROADMAP.md` heading order (`adw roadmap lint --strict` exit `0`) and wired `require-config`, `remediation`, `ignore-file`, and `no-ignore` safely via `env:` in `action.yml` (PR #16).
+- Synced `THREAT_MODEL.md` and `ARCHITECTURE.md` with v0.5.0 capabilities and archived 9 merged plans (PR #17).
+
 ## [0.5.0] — 2026-12-27
 
 ### Added

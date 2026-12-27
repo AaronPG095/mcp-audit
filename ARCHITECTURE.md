@@ -33,6 +33,8 @@ CLI (scan --inspect | lock | diff)
         │     Dynamic upgrade of MCP-PRIV-004 when live schemas confirm read + outbound/exec
         ├─> Baseline Suppressions (src/ignore/ignore.ts)
         │     Scoped, justified, optionally expiring waivers via .mcp-audit-ignore.json
+        ├─> Policy Presets (src/policy/policy.ts)
+        │     Built-in strict-ci / local-dev presets or custom policy JSON (--policy)
         └─> Schema Lockfile, Drift & Offline Comparison (src/lockfile/lockfile.ts, src/lockfile/compare.ts)
               Canonical SHA-256 hashes in mcp-audit.lock.json; MCP-DRIFT-001 on rug-pull/schema drift; offline snapshot compare
 ```

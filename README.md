@@ -10,7 +10,7 @@
 
 - **Strictly Read-Only:** Never modifies user or repository MCP configs. Dynamic inspection (`--inspect`, `lock`, `diff`) is opt-in and structurally restricted via `assertReadOnlyMethod()` to `initialize`, `notifications/initialized`, `tools/list`, `resources/list`, and `prompts/list` — **`tools/call` and `prompts/get` are never invoked**.
 - **Zero Runtime Dependencies:** Built solely on Node.js 20+ built-ins (`node:fs`, `node:path`, `node:os`, `node:util`, `node:crypto`, `node:child_process`, `fetch`).
-- **Windows-First & Cross-Platform:** Auto-discovers repo-local (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`) and global configs on **Windows**, **macOS**, and **Linux** (Claude Desktop, Claude Code, Cursor, VS Code, Antigravity/Gemini, Codex CLI).
+- **Windows-First & Cross-Platform:** Auto-discovers repo-local (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`) and global configs on **Windows**, **macOS**, and **Linux** (Claude Desktop, Claude Code, Cursor, VS Code, Antigravity/Gemini, Codex CLI, Windsurf, Zed, Cline, and Roo Code).
 - **Secret-Safe Output:** Hardcoded credentials are always redacted (`ghp_...01`) before leaving the rule engine across terminal, JSON, SARIF, and Markdown outputs.
 
 ---
@@ -53,6 +53,10 @@ node dist/cli.js scan --cwd "/path/to/project" --no-global --format markdown
 
 # Apply scoped, expiring baseline suppressions (.mcp-audit-ignore.json)
 node dist/cli.js scan --cwd "/path/to/project" --ignore-file .mcp-audit-ignore.json
+
+# Apply a policy preset (strict-ci | local-dev) or custom policy JSON
+node dist/cli.js scan --cwd "/path/to/project" --policy strict-ci
+node dist/cli.js scan --cwd "/path/to/project" --policy local-dev
 ```
 
 ### Exit Codes
