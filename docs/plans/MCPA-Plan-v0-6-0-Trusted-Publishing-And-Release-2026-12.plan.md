@@ -13,6 +13,18 @@ agent: Gemini
 branch: feat/v0.6.0-trusted-publishing-release
 worktree: MCP-Audit
 startedAt: 2026-12-27
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: b073e8ad8656d83d0655fa160a735c96bd1dd90f
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: block
+reviewModel: gpt-6.3-astra
 ---
 # v0.6.0 Trusted Publishing And Release
 
@@ -40,7 +52,7 @@ None
 ## Steps
 
 - [x] Create `.github/workflows/release.yml` for OIDC trusted npm publishing (AC1)
-- [ ] Bump `package.json` and `src/engine.ts` to `0.6.0` and sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2, AC3)
+- [x] Bump `package.json` and `src/engine.ts` to `0.6.0` and sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2, AC3)
 - [x] Verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` (AC4)
 
 ## Risks
@@ -60,3 +72,4 @@ Era 2 (`0.6.0`) Phase 2.3 executed via `/adw-loop with codex`.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-27 16:41 UTC, Codex (review: block): The release workflow cannot authenticate through OIDC with the bundled npm version. Complete the missing documentation and upgrade npm before release. (model: gpt-6.3-astra)

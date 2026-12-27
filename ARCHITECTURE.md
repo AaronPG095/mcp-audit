@@ -8,9 +8,9 @@
 CLI (src/cli.ts)
   └─> Engine (src/engine.ts)
         ├─> Discovery (src/discovery/paths.ts)
-        │     Resolves repo-local & OS-specific global client paths (Windows/macOS/Linux)
+        │     Resolves repo-local & OS-specific global client paths (Windows/macOS/Linux, incl. Windsurf, Zed, Cline, Roo Code)
         ├─> Loader & Parsers (src/discovery/loader.ts, src/parsers/jsonc.ts, src/parsers/toml.ts)
-        │     Reads JSON, JSONC, and TOML read-only and normalizes into McpServerConfig[]
+        │     Reads JSON, JSONC, and TOML read-only (incl. Zed context_servers) and normalizes into McpServerConfig[]
         ├─> Static Rule Engine (src/rules/staticRules.ts, src/rules/redact.ts)
         │     Evaluates ServerRule[] and ConfigRule[] (MCP-SEC-001, MCP-SC-001..003,
         │     MCP-NET-001, MCP-PRIV-001..004) with mandatory secret redaction
