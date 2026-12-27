@@ -30,6 +30,11 @@ function inferClientFromPath(filePath: string): ClientKind {
   if (lower.includes('claude_desktop_config')) return 'claude-desktop';
   if (lower.endsWith('/.claude.json')) return 'claude-code';
   if (lower.includes('.cursor/')) return 'cursor';
+  if (lower.includes('saoudrizwan.claude-dev/') || lower.endsWith('/cline_mcp_settings.json')) return 'cline';
+  if (lower.includes('rooveterinaryinc.roo-cline/')) return 'roo-code';
+  if (lower.includes('.codeium/windsurf/')) return 'windsurf';
+  if (lower.includes('/zed/settings.json')) return 'zed';
+  if (lower.includes('.jetbrains/')) return 'jetbrains';
   if (lower.includes('.vscode/') || lower.includes('/code/user/')) return 'vscode';
   if (lower.includes('.gemini/antigravity/')) return 'antigravity';
   if (lower.includes('.gemini/')) return 'gemini';
@@ -124,6 +129,55 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           format: 'toml',
           scope: 'global',
         },
+        {
+          path: joinForPlatform(platform, homeDir, '.codeium', 'windsurf', 'mcp_config.json'),
+          client: 'windsurf',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(platform, appData, 'Zed', 'settings.json'),
+          client: 'zed',
+          format: 'jsonc',
+          scope: 'global',
+          label: 'context_servers',
+        },
+        {
+          path: joinForPlatform(
+            platform,
+            appData,
+            'Code',
+            'User',
+            'globalStorage',
+            'saoudrizwan.claude-dev',
+            'settings',
+            'cline_mcp_settings.json',
+          ),
+          client: 'cline',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(
+            platform,
+            appData,
+            'Code',
+            'User',
+            'globalStorage',
+            'rooveterinaryinc.roo-cline',
+            'settings',
+            'mcp_settings.json',
+          ),
+          client: 'roo-code',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(platform, homeDir, '.jetbrains', 'mcp.json'),
+          client: 'jetbrains',
+          format: 'json',
+          scope: 'global',
+        },
       );
     } else if (platform === 'darwin') {
       const appSupport = joinForPlatform(platform, homeDir, 'Library', 'Application Support');
@@ -177,6 +231,55 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           format: 'toml',
           scope: 'global',
         },
+        {
+          path: joinForPlatform(platform, homeDir, '.codeium', 'windsurf', 'mcp_config.json'),
+          client: 'windsurf',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(platform, homeDir, '.config', 'zed', 'settings.json'),
+          client: 'zed',
+          format: 'jsonc',
+          scope: 'global',
+          label: 'context_servers',
+        },
+        {
+          path: joinForPlatform(
+            platform,
+            appSupport,
+            'Code',
+            'User',
+            'globalStorage',
+            'saoudrizwan.claude-dev',
+            'settings',
+            'cline_mcp_settings.json',
+          ),
+          client: 'cline',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(
+            platform,
+            appSupport,
+            'Code',
+            'User',
+            'globalStorage',
+            'rooveterinaryinc.roo-cline',
+            'settings',
+            'mcp_settings.json',
+          ),
+          client: 'roo-code',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(platform, homeDir, '.jetbrains', 'mcp.json'),
+          client: 'jetbrains',
+          format: 'json',
+          scope: 'global',
+        },
       );
     } else {
       const xdgConfig = env.XDG_CONFIG_HOME || joinForPlatform(platform, homeDir, '.config');
@@ -228,6 +331,55 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           path: joinForPlatform(platform, homeDir, '.codex', 'config.toml'),
           client: 'codex',
           format: 'toml',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(platform, homeDir, '.codeium', 'windsurf', 'mcp_config.json'),
+          client: 'windsurf',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(platform, xdgConfig, 'zed', 'settings.json'),
+          client: 'zed',
+          format: 'jsonc',
+          scope: 'global',
+          label: 'context_servers',
+        },
+        {
+          path: joinForPlatform(
+            platform,
+            xdgConfig,
+            'Code',
+            'User',
+            'globalStorage',
+            'saoudrizwan.claude-dev',
+            'settings',
+            'cline_mcp_settings.json',
+          ),
+          client: 'cline',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(
+            platform,
+            xdgConfig,
+            'Code',
+            'User',
+            'globalStorage',
+            'rooveterinaryinc.roo-cline',
+            'settings',
+            'mcp_settings.json',
+          ),
+          client: 'roo-code',
+          format: 'json',
+          scope: 'global',
+        },
+        {
+          path: joinForPlatform(platform, homeDir, '.jetbrains', 'mcp.json'),
+          client: 'jetbrains',
+          format: 'json',
           scope: 'global',
         },
       );

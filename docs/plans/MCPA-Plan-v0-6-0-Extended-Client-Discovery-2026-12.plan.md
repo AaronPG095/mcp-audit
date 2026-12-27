@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.6.0 Extended Client Discovery
 ticket: local://MCPA:MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12
 agent: Gemini
+branch: feat/v0.6.0-extended-clients
+worktree: MCP-Audit
+startedAt: 2026-12-27
 ---
 # v0.6.0 Extended Client Discovery
 
@@ -29,15 +32,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `ClientKind` includes `'windsurf' | 'zed' | 'cline' | 'roo-code' | 'jetbrains'`, and `getCandidateConfigPaths` discovers standard Windows, macOS, and Linux paths for each without duplicates.
-- [ ] AC2: `extractServersFromParsedConfig` extracts Zed's `context_servers` map cleanly alongside existing maps.
-- [ ] AC3: `test/discovery.test.ts` covers Windows/macOS/Linux discovery for Windsurf, Zed, Cline, Roo Code, and JetBrains AI plus `context_servers` extraction; `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+- [x] AC1: `ClientKind` includes `'windsurf' | 'zed' | 'cline' | 'roo-code' | 'jetbrains'`, and `getCandidateConfigPaths` discovers standard Windows, macOS, and Linux paths for each without duplicates. verified(cmd): `npm test` exit 0 @67cc134
+- [x] AC2: `extractServersFromParsedConfig` extracts Zed's `context_servers` map cleanly alongside existing maps. verified(cmd): `npm test` exit 0 @67cc134
+- [x] AC3: `test/discovery.test.ts` covers Windows/macOS/Linux discovery for Windsurf, Zed, Cline, Roo Code, and JetBrains AI plus `context_servers` extraction; `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified(cmd): `npm test` exit 0 @67cc134
 
 ## Steps
 
-- [ ] Extend `ClientKind` in `src/types.ts` and add cross-platform paths + format/client inference in `src/discovery/paths.ts` (AC1)
-- [ ] Support `context_servers` extraction in `src/discovery/loader.ts` (AC2)
-- [ ] Add unit tests in `test/discovery.test.ts` and verify `typecheck`, `build`, and `test` (AC3)
+- [x] Extend `ClientKind` in `src/types.ts` and add cross-platform paths + format/client inference in `src/discovery/paths.ts` (AC1)
+- [x] Support `context_servers` extraction in `src/discovery/loader.ts` (AC2)
+- [x] Add unit tests in `test/discovery.test.ts` and verify `typecheck`, `build`, and `test` (AC3)
 
 ## Risks
 

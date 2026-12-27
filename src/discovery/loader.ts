@@ -117,6 +117,9 @@ export function extractServersFromParsedConfig(parsed: unknown): McpServerConfig
   // Codex config.toml uses `mcp_servers`
   extractServersFromMap(parsed.mcp_servers, servers);
 
+  // Zed settings.json uses `context_servers`
+  extractServersFromMap(parsed.context_servers, servers);
+
   // Claude Code ~/.claude.json uses `projects.<path>.mcpServers`
   if (isRecord(parsed.projects)) {
     for (const [projectPath, projectEntry] of Object.entries(parsed.projects)) {
