@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.5.1 Roadmap And Action Parity
 ticket: local://MCPA:MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2b6fa-5776-7ff3-bea1-a56ca7d454b1
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: fbaa1097241353d48c8c833f03db68d1c7442ae1803d2846ef5504264514e5a0
+pr: https://github.com/AaronPG095/mcp-audit/pull/16
 ---
 # v0.5.1 Roadmap And Action Parity
 
