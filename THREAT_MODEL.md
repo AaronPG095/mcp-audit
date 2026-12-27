@@ -16,7 +16,7 @@
 ### Trust Boundaries
 1. **Config Files → `mcp-audit`:** Parsed read-only via built-in JSON, JSONC, and TOML parsers. Configs are never modified.
 2. **`mcp-audit` → MCP Servers (`--inspect`, `lock`, `diff`):** Opt-in only. Stdio servers are spawned with a minimal sanitized environment and strict per-server timeout. `assertReadOnlyMethod()` structurally restricts RPC calls to `initialize`, `notifications/initialized`, `tools/list`, `resources/list`, and `prompts/list` — **`tools/call`, `resources/read`, and `prompts/get` are never invoked**.
-3. **Output Boundary (Terminal / JSON / SARIF / Markdown):** Secrets matched by `MCP-SEC-001` or secret-named `env`/`headers` keys are redacted via `redactSecret()` before leaving the engine.
+3. **Output Boundary (Terminal / JSON / SARIF / Markdown / Remediation):** Secrets matched by `MCP-SEC-001` or secret-named `env`/`headers` keys are redacted via `redactSecret()` before leaving the engine.
 4. **Baseline Suppressions (`.mcp-audit-ignore.json`):** Every suppression requires a non-empty `reason` and at least one scope (`serverName` or `filePath`) — blanket `ruleId`-only silencing is rejected. Expired entries (`expiresAt`) stop suppressing and emit warnings.
 
 ---
@@ -30,7 +30,8 @@
 | **Insecure Transport** | `MCP-NET-001` (`HIGH`) | Non-localhost `http://` endpoints, `NODE_TLS_REJECT_UNAUTHORIZED=0`, `PYTHONHTTPSVERIFY=0`, `--insecure` |
 | **Over-Privileged Access** | `MCP-PRIV-001` (`CRITICAL`), `MCP-PRIV-002` (`HIGH`), `MCP-PRIV-003` (`MEDIUM`), `MCP-PRIV-004` (`MEDIUM`→`HIGH`) | Root/home/sensitive host paths, sandbox bypass flags (`--yolo`, `--no-sandbox`), cross-domain env forwarding, toxic read + outbound/exec combinations |
 | **Tool Poisoning / Prompt Injection** | `MCP-INJ-001` (`CRITICAL`), `MCP-INJ-002` (`CRITICAL`), `MCP-INJ-003` (`HIGH`), `MCP-INJ-004` (`MEDIUM`) | Instruction overrides (`<IMPORTANT>`, `ignore previous instructions`), credential/file exfiltration directives, cross-tool shadowing, hidden Unicode (zero-width, BiDi, Tag chars `U+E0000`–`U+E007F`) |
-| **Schema / Description Rug-Pull** | `MCP-DRIFT-001` (`HIGH`) | Canonical SHA-256 diff of tool descriptions, `inputSchema`, and resources against `mcp-audit.lock.json` |
+| **Schema / Description Rug-Pull** | `MCP-DRIFT-001` (`HIGH`) | Canonical SHA-256 diff of tool descriptions, `inputSchema`, resources, and prompt metadata against `mcp-audit.lock.json` (plus offline `compare`) |
+| **Schema Context Bloat** | `MCP-PERF-001` (`INFO`) | Estimates Turn-1 prompt token footprint of exposed tool schemas to flag oversized tool catalogs (Code Mode candidates) |
 
 ---
 

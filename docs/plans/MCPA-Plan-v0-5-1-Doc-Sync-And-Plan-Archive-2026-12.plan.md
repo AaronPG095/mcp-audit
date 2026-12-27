@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.5.1 Doc Sync And Plan Archive
 ticket: local://MCPA:MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12
 agent: Gemini
+branch: chore/v0.5.1-doc-sync-and-archive
+worktree: MCP-Audit
+startedAt: 2026-12-27
 ---
 # v0.5.1 Doc Sync And Plan Archive
 
@@ -30,15 +33,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `THREAT_MODEL.md` lists all 15 rules including `MCP-PERF-001` (`INFO`) and `ARCHITECTURE.md` documents `src/reporters/remediation.ts` and `src/lockfile/compare.ts`.
-- [ ] AC2: Merged plans in `docs/plans/` are archived into `docs/plans/archive/` using `adw archive <plan>`.
-- [ ] AC3: `docs/ROADMAP.md` marks Phase 1.2 complete, `adw roadmap lint --strict` exits `0`, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+- [x] AC1: `THREAT_MODEL.md` lists all 15 rules including `MCP-PERF-001` (`INFO`) and `ARCHITECTURE.md` documents `src/reporters/remediation.ts` and `src/lockfile/compare.ts`. verified: THREAT_MODEL.md lists all 15 rules including MCP-PERF-001; ARCHITECTURE.md documents remediation.ts and compare.ts
+- [x] AC2: Merged plans in `docs/plans/` are archived into `docs/plans/archive/` using `adw archive <plan>`. verified: Archived 9 merged plans to docs/plans/archive/2026-12/
+- [x] AC3: `docs/ROADMAP.md` marks Phase 1.2 complete, `adw roadmap lint --strict` exits `0`, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified(cmd): `adw roadmap lint --strict` exit 0 @e68cc26
 
 ## Steps
 
-- [ ] Update `THREAT_MODEL.md` and `ARCHITECTURE.md` to match v0.5.0 capabilities (AC1)
+- [x] Update `THREAT_MODEL.md` and `ARCHITECTURE.md` to match v0.5.0 capabilities (AC1)
 - [ ] Archive merged plans in `docs/plans/` via `adw archive` and commit `docs/lessons.md` auto-lessons (AC2)
-- [ ] Verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC3)
+- [x] Verify `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, and `npm test` (AC3)
 
 ## Risks
 
