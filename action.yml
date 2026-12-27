@@ -41,6 +41,22 @@ inputs:
     description: 'Skip global user client configs (recommended in CI)'
     required: false
     default: 'true'
+  require-config:
+    description: 'Exit 1 unless at least one MCP config is successfully parsed'
+    required: false
+    default: 'false'
+  remediation:
+    description: 'Emit a findings-only remediation report (Markdown by default, or JSON)'
+    required: false
+    default: 'false'
+  ignore-file:
+    description: 'Optional path to suppression file (.mcp-audit-ignore.json)'
+    required: false
+    default: ''
+  no-ignore:
+    description: 'Disable loading .mcp-audit-ignore.json suppressions'
+    required: false
+    default: 'false'
 
 outputs:
   exit-code:
@@ -82,6 +98,18 @@ runs:
         ARGS=("scan" "--cwd" "${{ inputs.cwd }}" "--fail-on" "${{ inputs.fail-on }}" "--format" "$FORMAT")
         if [ "${{ inputs.no-global }}" = "true" ]; then
           ARGS+=("--no-global")
+        fi
+        if [ "${{ inputs.require-config }}" = "true" ]; then
+          ARGS+=("--require-config")
+        fi
+        if [ "${{ inputs.remediation }}" = "true" ]; then
+          ARGS+=("--remediation")
+        fi
+        if [ -n "${{ inputs.ignore-file }}" ]; then
+          ARGS+=("--ignore-file" "${{ inputs.ignore-file }}")
+        fi
+        if [ "${{ inputs.no-ignore }}" = "true" ]; then
+          ARGS+=("--no-ignore")
         fi
         if [ "${{ inputs.inspect }}" = "true" ]; then
           ARGS+=("--inspect")

@@ -26,4 +26,7 @@ jobs:
       - run: npm test
 
       - name: Smoke test SARIF output on clean fixture
-        run: node dist/cli.js scan --no-global --config fixtures/clean-mcp/clean_mcp.json --format sarif
+        run: node dist/cli.js scan --no-global --require-config --config fixtures/clean-mcp/clean_mcp.json --format sarif
+
+      - name: Smoke test remediation report on clean fixture
+        run: node dist/cli.js scan --no-global --require-config --remediation --config fixtures/clean-mcp/clean_mcp.json
