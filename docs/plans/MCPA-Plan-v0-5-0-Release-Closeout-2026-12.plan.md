@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.5.0 Release Closeout
 ticket: local://MCPA:MCPA-Plan-v0-5-0-Release-Closeout-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: research-subagent
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 496fd7e5cd32906c7929ffb06e34c0dbe7acd3c0cefb134b602b061e7c18528b
+pr: https://github.com/AaronPG095/mcp-audit/pull/15
 ---
 # v0.5.0 Release Closeout
 
