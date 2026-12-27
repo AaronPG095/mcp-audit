@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.5.1 Doc Sync And Plan Archive
 ticket: local://MCPA:MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: 57c46f64181d740e4540bd027ae641d498eec96e46bc9faaf3101d23139dece5
+pr: https://github.com/AaronPG095/mcp-audit/pull/17
 ---
 # v0.5.1 Doc Sync And Plan Archive
 
