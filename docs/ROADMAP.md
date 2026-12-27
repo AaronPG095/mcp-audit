@@ -14,7 +14,7 @@
 - **Depends on:** 0.5.0
 
 #### Phase 1: Roadmap & GitHub Action Parity
-- [ ] v0.5.1 Roadmap And Action Parity — `docs/plans/MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12.plan.md`
+- [x] v0.5.1 Roadmap And Action Parity — `docs/plans/MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12.plan.md`
 
 #### Phase 2: Doc Sync, Plan Archive & GREEN Exit Gate
 - [ ] v0.5.1 Doc Sync, Plan Archive & GREEN Re-Audit Gate — `docs/plans/MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12.plan.md`
