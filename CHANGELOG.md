@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to `mcp-audit` are documented in this file.
+
+## [Unreleased]
+
+### Changed
+- Synchronized universal `AI-Dev-Workflow` setup (removed legacy vendored `dev-workflow` skill directories).
+- Added canonical ADW documentation: `docs/ROADMAP.md`, `docs/lessons.md`, `docs/decisions/README.md`, and `CHANGELOG.md`.
+
+## [0.4.0] — 2026-11
+
+### Added
+- Expanded local scan coverage across client configurations (PR #8).
+- Local remediation reports (PR #9).
+- Offline snapshot comparison (PR #10).
+
+## [0.3.0] — 2026-11-27
+
+### Added
+- Baseline & suppression file (`.mcp-audit-ignore.json`, `--ignore-file`, `--no-ignore`) with mandatory `reason`, scoping (`serverName` or `filePath`), and `expiresAt` expiry warnings (PR #4).
+- Read-only `prompts/list` inspection and prompt metadata drift detection (`MCP-DRIFT-001`) while keeping `prompts/get` and `tools/call` blocked (PR #5).
+- GitHub-flavored Markdown reporter (`--format markdown`) and `markdown-file` output in `action.yml` (PR #6).
+
+## [0.2.0] — 2026-11-26
+
+### Added
+- Read-only stdio and Streamable HTTP/SSE dynamic inspector (`--inspect`, `lock`, `diff`).
+- Prompt-injection & capability rules (`MCP-INJ-001..004`) and dynamic `MCP-PRIV-004` upgrade (PR #2).
+- SARIF v2.1.0 reporter (`--format sarif`), composite GitHub Action (`action.yml`), cross-OS CI, `THREAT_MODEL.md`, `README.md`, and MIT `LICENSE` (PR #3).
+
+## [0.1.0] — 2026-11-24
+
+### Added
+- Zero-dependency static MCP security auditor with JSONC/TOML parsers, cross-platform discovery, 9 static rules (`MCP-SEC-001`, `MCP-SC-001..003`, `MCP-NET-001`, `MCP-PRIV-001..004`), terminal/JSON reporters, and red-team fixture suite (PR #1).
