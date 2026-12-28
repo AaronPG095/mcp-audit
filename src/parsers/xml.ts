@@ -93,12 +93,17 @@ function parseXmlDocument(xml: string): XmlNode {
     const start = pos;
     const end = xml.indexOf(quote, start);
     if (end === -1) throw new Error(`Unclosed attribute value at position ${start}`);
+    const rawValue = xml.slice(start, end);
+    if (rawValue.includes('<')) {
+      throw new Error(`Unescaped '<' in attribute value at position ${start}`);
+    }
     pos = end + 1;
-    return decodeXmlEntities(xml.slice(start, end));
+    return decodeXmlEntities(rawValue);
   }
 
   function parseAttributes(): { attrs: Record<string, string>; selfClosing: boolean } {
     const attrs: Record<string, string> = Object.create(null);
+    const seenNames = new Set<string>();
     let selfClosing = false;
 
     while (pos < len) {
@@ -115,6 +120,10 @@ function parseXmlDocument(xml: string): XmlNode {
       }
 
       const name = readName();
+      if (seenNames.has(name)) {
+        throw new Error(`Duplicate XML attribute '${name}'`);
+      }
+      seenNames.add(name);
       skipWhitespace();
       if (xml[pos] !== '=') {
         throw new Error(`Expected '=' after attribute '${name}' at position ${pos}`);

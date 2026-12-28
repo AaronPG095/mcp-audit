@@ -13,6 +13,13 @@
 - **Depends on:** 0.8.0
 - **Done when:** All integration tests pass on Windows and Linux and release documentation is current.
 
+#### Phase 1: XML & Policy Hardening
+- [x] v0.9.0 XML And Policy Hardening — `docs/plans/MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12.plan.md`
+
+#### Phase 2: Governance Docs & Release
+- [ ] v0.9.0 Governance Docs And Release — `docs/plans/MCPA-Plan-v0-9-0-Governance-Docs-And-Release-2026-12.plan.md`
+- [ ] v0.9.0 XML And Policy Hardening *(in progress)* — `docs/plans/MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12.plan.md`
+
 ## Upcoming Milestones
 
 None yet.
@@ -60,7 +67,7 @@ None yet.
 
 ## Backlog (Unassigned)
 
-- [ ] Prune stale merged Codex worktree `codex/universal-v5-workflow-sync` and superseded PR #7.
+- [x] Prune stale merged Codex worktree `codex/universal-v5-workflow-sync` and superseded PR #7.
 
 ## Standing Principles
 

@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { runCli } from '../src/cli.js';
-import { runStaticAudit } from '../src/engine.js';
+import { runStaticAudit, shouldFailAudit } from '../src/engine.js';
 import { applyPolicyToFindings, resolvePolicy } from '../src/policy/policy.js';
 import { evaluateSchemaTokenBloat } from '../src/rules/dynamicRules.js';
 import type { DiscoveredConfig, ServerInspectionResult } from '../src/types.js';
@@ -169,36 +169,45 @@ describe('Policy presets (--policy)', () => {
     assert.equal(evaluateSchemaTokenBloat(insp, cfg, { maxTools: 3 }).length, 1);
   });
 
-  it('zero-trust fails on INFO/MEDIUM findings while readonly-audit exits 0', async () => {
+  it('zero-trust fails on INFO findings while readonly-audit exits 0 on HIGH findings', async () => {
     const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'mcp-audit-policy-zt-'));
     try {
+      // Pure threshold verification: INFO fails under zero-trust (failOn: INFO) but not under strict-ci (failOn: MEDIUM)
+      const zeroTrust = resolvePolicy('zero-trust', tmpDir);
+      const strict = resolvePolicy('strict-ci', tmpDir);
+      const infoFinding = {
+        ruleId: 'MCP-PERF-001',
+        severity: 'INFO' as const,
+        title: 'Schema token bloat',
+        message: 'Large schema',
+        remediation: 'Trim descriptions',
+        filePath: '.mcp.json',
+        client: 'repo' as const,
+        serverName: 's',
+      };
+      assert.equal(shouldFailAudit([infoFinding], zeroTrust.failOn!), true);
+      assert.equal(shouldFailAudit([infoFinding], strict.failOn!), false);
+
+      // HIGH finding (MCP-NET-001 unencrypted remote HTTP): default exits 1, readonly-audit exits 0
       writeFileSync(
         path.join(tmpDir, '.mcp.json'),
         JSON.stringify({
           mcpServers: {
-            wrapper: { command: 'bash', args: ['-c', 'node server.js'] },
+            insecure: { url: 'http://example.com/mcp' },
           },
         }),
         'utf8',
       );
 
-      const zt = await runCli([
+      const defaultRun = await runCli([
         'scan',
         '--cwd',
         tmpDir,
         '--no-global',
-        '--policy',
-        'zero-trust',
         '--format',
         'json',
       ]);
-      assert.equal(zt.exitCode, 1);
-      const ztParsed = JSON.parse(zt.stdout) as {
-        appliedPolicy: string;
-        findings: Array<{ ruleId: string; severity: string }>;
-      };
-      assert.equal(ztParsed.appliedPolicy, 'zero-trust');
-      assert.equal(ztParsed.findings[0]?.severity, 'HIGH');
+      assert.equal(defaultRun.exitCode, 1);
 
       const ro = await runCli([
         'scan',
@@ -211,8 +220,12 @@ describe('Policy presets (--policy)', () => {
         'json',
       ]);
       assert.equal(ro.exitCode, 0);
-      const roParsed = JSON.parse(ro.stdout) as { appliedPolicy: string };
+      const roParsed = JSON.parse(ro.stdout) as {
+        appliedPolicy: string;
+        findings: Array<{ ruleId: string; severity: string }>;
+      };
       assert.equal(roParsed.appliedPolicy, 'readonly-audit');
+      assert.ok(roParsed.findings.some((f) => f.ruleId === 'MCP-NET-001' && f.severity === 'HIGH'));
     } finally {
       rmSync(tmpDir, { recursive: true, force: true });
     }
