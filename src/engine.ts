@@ -32,7 +32,7 @@ import {
   type SuppressedFinding,
 } from './types.js';
 
-export const TOOL_VERSION = '0.8.0';
+export const TOOL_VERSION = '0.9.0';
 
 export function sortFindings(findings: Finding[]): Finding[] {
   return [...findings].sort((a, b) => {

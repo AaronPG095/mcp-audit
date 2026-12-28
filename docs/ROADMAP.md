@@ -2,28 +2,23 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.8.0
-- **Active milestone:** 0.9.0
+- **Latest shipped:** 0.9.0
+- **Active milestone:** None
 
 ## Active Milestone
 
-### 0.9.0 — Community Readiness & Extended Governance
-- **Status:** In Progress
-- **Goal:** Stabilize ecosystem integrations and harden CI/CD publishing guidance with zero runtime dependencies.
-- **Depends on:** 0.8.0
-- **Done when:** All integration tests pass on Windows and Linux and release documentation is current.
-
-#### Phase 1: XML & Policy Hardening
-- [x] v0.9.0 XML And Policy Hardening — `docs/plans/MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12.plan.md`
-
-#### Phase 2: Governance Docs & Release
-- [ ] v0.9.0 Governance Docs And Release — `docs/plans/MCPA-Plan-v0-9-0-Governance-Docs-And-Release-2026-12.plan.md`
+- None currently active.
 
 ## Upcoming Milestones
 
 None yet.
 
 ## Recently Shipped
+
+### 0.9.0 — Community Readiness & Extended Governance
+- **Status:** Shipped
+- [x] v0.9.0 XML And Policy Hardening — `docs/plans/MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12.plan.md` (PR #25)
+- [x] v0.9.0 Governance Docs And Release — `docs/plans/MCPA-Plan-v0-9-0-Governance-Docs-And-Release-2026-12.plan.md`
 
 ### 0.8.0 — Ecosystem Integrations & Policy Governance
 - **Status:** Shipped
