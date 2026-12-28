@@ -20,7 +20,7 @@
 Build the tagged release with Node.js 20 or later:
 
 ```bash
-git clone --branch v0.8.0 --depth 1 https://github.com/AaronPG095/mcp-audit.git
+git clone --branch v0.9.0 --depth 1 https://github.com/AaronPG095/mcp-audit.git
 cd mcp-audit
 npm ci
 npm run build
@@ -120,7 +120,7 @@ Labels can retain hosts and paths. Review them before sharing comparison output.
 ## Sample Terminal Output
 
 ```text
-mcp-audit v0.6.0 (read-only static scan)
+mcp-audit v0.9.0 (read-only static scan)
 Scanned 1 config(s), 4 enabled server(s).
 
 [CRITICAL] MCP-SEC-001 Hardcoded secret or credential in MCP config
@@ -139,14 +139,19 @@ Summary: CRITICAL=3 HIGH=5 MEDIUM=3 INFO=0 (Total=11)
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: AaronPG095/mcp-audit@v0.6.0
+- uses: AaronPG095/mcp-audit@v0.9.0
   with:
     policy: strict-ci
     upload-sarif: 'true'
 ```
 
 ### Trusted Publishing (npm)
-Tag pushes matching `v*` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which upgrades `npm` to `>=11.5.1` and publishes with `--provenance` via OIDC (`id-token: write`, GitHub environment `npm`). Configure the matching Trusted Publisher entry on npmjs.com before pushing a release tag.
+Tag pushes matching `v*` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which verifies `typecheck`/`build`/`test`/`npm pack --dry-run`, upgrades `npm` to `>=11.5.1`, and publishes with `--provenance` via OIDC (`id-token: write`). Before pushing a release tag, configure the Trusted Publisher entry on npmjs.com (**Package Settings → Trusted publishing → GitHub Actions**):
+
+- **Organization / user:** `AaronPG095`
+- **Repository:** `mcp-audit`
+- **Workflow filename:** `release.yml`
+- **Environment name:** `npm` (must match `environment: npm` in GitHub repository settings)
 
 ---
 

@@ -4,6 +4,15 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-28
+
+### Fixed
+- Hardened JetBrains XML attribute parsing in `src/parsers/xml.ts` to reject unescaped `<` and duplicate attributes with regression tests in `test/xml.test.ts` (PR #25).
+- Added end-to-end `INFO`-only CLI threshold coverage for `zero-trust` and `HIGH` finding coverage for `readonly-audit` in `test/policy.test.ts`, and updated preset help text in `src/cli.ts` and `action.yml` (PR #25).
+
+### Changed
+- Documented exact npmjs.com Trusted Publisher configuration fields for `.github/workflows/release.yml`, updated stale version snippets in `README.md` to `v0.9.0`, and closed out the stale worktree / PR #7 backlog item.
+
 ## [0.8.0] — 2026-12-28
 
 ### Added
