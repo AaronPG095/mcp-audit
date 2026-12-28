@@ -2,32 +2,37 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.6.0
-- **Active milestone:** 0.7.0
+- **Latest shipped:** 0.7.0
+- **Active milestone:** 0.8.0
 
 ## Active Milestone
 
-### 0.7.0 — Modular Rule Engine & Cross-Server Capability Graph (Era 3)
+### 0.8.0 — Ecosystem Integrations & Policy Governance
 - **Status:** In Progress
-- **Goal:** Split `src/rules/staticRules.ts` by rule domain and `src/inspect/client.ts` by transport, and upgrade `MCP-PRIV-004` to model multi-server read → transform → exfil chains with optional Mermaid export.
-- **Depends on:** 0.6.0
-- **Done when:** Domain-split modules preserve full test coverage and cross-server capability graphs render deterministically.
+- **Goal:** Add JetBrains AI Assistant XML discovery (`options/llm.mcpServers.xml`) and expand the built-in policy preset library (`zero-trust`, `readonly-audit`).
+- **Depends on:** 0.7.0
+- **Done when:** JetBrains XML parser + discovery and new policy presets pass clean and malicious fixture suites with zero runtime dependencies and `0.8.0` is released.
 
-#### Phase 1: Modular Rule Engine & Transport Split
+#### Phase 1: JetBrains AI Assistant XML Discovery
+- [ ] v0.8.0 JetBrains XML Discovery — `docs/plans/MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12.plan.md`
 
-#### Phase 2: Cross-Server Capability Graph & Release
-- [ ] v0.7.0 Capability Graph And Release — `docs/plans/MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12.plan.md`
-- [x] v0.7.0 Modular Rules And Inspector — `docs/plans/MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12.plan.md`
+#### Phase 2: Policy Library & Release
+- [ ] v0.8.0 Policy Library And Release — `docs/plans/MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12.plan.md`
 
 ## Upcoming Milestones
 
-### 0.8.0 — Ecosystem Integrations & Policy Governance
+### 0.9.0 — Community Readiness & Extended Governance
 - **Status:** Planned
-- **Goal:** Expand preset policy library and explore JetBrains AI Assistant XML config support once requested.
-- **Depends on:** 0.7.0
-- **Done when:** Additional integrations pass clean and malicious fixture suites with zero runtime dependencies.
+- **Goal:** Stabilize ecosystem integrations and harden CI/CD publishing guidance with zero runtime dependencies.
+- **Depends on:** 0.8.0
+- **Done when:** All integration tests pass on Windows and Linux and release documentation is current.
 
 ## Recently Shipped
+
+### 0.7.0 — Modular Rule Engine & Cross-Server Capability Graph (Era 3)
+- **Status:** Shipped
+- [x] v0.7.0 Modular Rules And Inspector — `docs/plans/MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12.plan.md` (PR #21)
+- [x] v0.7.0 Capability Graph And Release — `docs/plans/MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12.plan.md`
 
 ### 0.6.0 — Policy Packs, Client Parity & Trusted Distribution (Era 2)
 - **Status:** Shipped
@@ -60,7 +65,6 @@
 
 ## Backlog (Unassigned)
 
-- [ ] Evaluate JetBrains AI Assistant `options/llm.mcpServers.xml` discovery (XML parser).
 - [ ] Prune stale merged Codex worktree `codex/universal-v5-workflow-sync` and superseded PR #7.
 
 ## Standing Principles

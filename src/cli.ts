@@ -2,6 +2,7 @@
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { runAudit, shouldFailAudit, TOOL_VERSION } from './engine.js';
+import { buildCapabilityGraph, renderCapabilityGraphMermaid } from './graph/capabilityGraph.js';
 import { DEFAULT_INSPECT_TIMEOUT_MS } from './inspect/client.js';
 import { compareSnapshots, formatSnapshotComparison } from './lockfile/compare.js';
 import { buildLockfile, DEFAULT_LOCKFILE_NAME, writeLockfile } from './lockfile/lockfile.js';
@@ -16,13 +17,14 @@ import type { FailOnThreshold, OutputFormat } from './types.js';
 const HELP_TEXT = `mcp-audit v${TOOL_VERSION} — Read-only MCP Security & Permission Auditor
 
 Usage:
-  mcp-audit [scan|lock|diff] [options]
+  mcp-audit [scan|lock|diff|graph] [options]
   mcp-audit compare <baseline> <current> [--format terminal|json]
 
 Commands:
   scan                   Audit MCP configs (default). Add --inspect for live tools/list checks
   lock                   Inspect configured servers (read-only) and write mcp-audit.lock.json
   diff                   Inspect configured servers and fail on schema/description drift vs lockfile
+  graph                  Export cross-server capability graph (--format mermaid|json)
   compare                Compare two saved lockfiles without inspecting any servers
 
 Options:
@@ -113,7 +115,13 @@ export async function runCli(
     }
 
     const command = parsed.positionals[0] ?? 'scan';
-    if (command !== 'scan' && command !== 'lock' && command !== 'diff' && command !== 'compare') {
+    if (
+      command !== 'scan' &&
+      command !== 'lock' &&
+      command !== 'diff' &&
+      command !== 'compare' &&
+      command !== 'graph'
+    ) {
       return {
         exitCode: 2,
         stdout: '',
@@ -125,7 +133,50 @@ export async function runCli(
     if (parsed.values['require-config'] && command !== 'scan') {
       throw new Error('--require-config is supported only by scan.');
     }
-    const format = parseFormat(parsed.values.format);
+    const rawFormat = parsed.values.format;
+    if (command === 'graph') {
+      const graphFormat = rawFormat ?? 'mermaid';
+      if (graphFormat !== 'mermaid' && graphFormat !== 'json') {
+        throw new Error(`Invalid --format value "${graphFormat}" for graph. Expected mermaid or json.`);
+      }
+      const result = await runAudit({
+        cwd,
+        extraConfigs: parsed.values.config,
+        includeGlobal: !parsed.values['no-global'],
+        inspect: parsed.values.inspect,
+        inspectTimeoutMs: parseTimeout(parsed.values.timeout),
+        noIgnore: true,
+      });
+      const graph = buildCapabilityGraph(result.configs, result.inspections);
+      const stdout =
+        graphFormat === 'json'
+          ? `${JSON.stringify(graph, null, 2)}\n`
+          : `${renderCapabilityGraphMermaid(graph)}\n`;
+      const failedInspections = (result.inspections ?? []).filter((i) => i.status !== 'ok');
+      if (result.summary.configsWithErrors > 0 || failedInspections.length > 0) {
+        const parts: string[] = [];
+        if (result.summary.configsWithErrors > 0) {
+          const failed = result.configs
+            .filter((c) => c.parseError)
+            .map((c) => `${c.path}: ${c.parseError}`)
+            .join('; ');
+          parts.push(`${result.summary.configsWithErrors} config(s) failed to parse (${failed})`);
+        }
+        if (failedInspections.length > 0) {
+          const failed = failedInspections
+            .map((i) => `${i.serverName}: ${i.error ?? i.status}`)
+            .join('; ');
+          parts.push(`${failedInspections.length} server inspection(s) failed (${failed})`);
+        }
+        return {
+          exitCode: 2,
+          stdout,
+          stderr: `Error: incomplete capability graph: ${parts.join('; ')}\n`,
+        };
+      }
+      return { exitCode: 0, stdout, stderr: '' };
+    }
+    const format = parseFormat(rawFormat);
     if (parsed.values.remediation && (
       command !== 'scan' || (parsed.values.format && format !== 'json' && format !== 'markdown')
     )) {
