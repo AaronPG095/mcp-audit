@@ -18,7 +18,6 @@
 
 #### Phase 2: Governance Docs & Release
 - [ ] v0.9.0 Governance Docs And Release — `docs/plans/MCPA-Plan-v0-9-0-Governance-Docs-And-Release-2026-12.plan.md`
-- [ ] v0.9.0 XML And Policy Hardening *(in progress)* — `docs/plans/MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12.plan.md`
 
 ## Upcoming Milestones
 

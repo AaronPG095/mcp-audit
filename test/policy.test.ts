@@ -169,24 +169,78 @@ describe('Policy presets (--policy)', () => {
     assert.equal(evaluateSchemaTokenBloat(insp, cfg, { maxTools: 3 }).length, 1);
   });
 
-  it('zero-trust fails on INFO findings while readonly-audit exits 0 on HIGH findings', async () => {
+  it('zero-trust fails via CLI on INFO-only finding while readonly-audit exits 0 on HIGH findings', async () => {
     const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'mcp-audit-policy-zt-'));
     try {
-      // Pure threshold verification: INFO fails under zero-trust (failOn: INFO) but not under strict-ci (failOn: MEDIUM)
+      // Mock stdio MCP server returning 9 tools (> zero-trust maxTools: 8, <= default 20) -> INFO-only MCP-PERF-001
+      const mockServerPath = path.join(tmpDir, 'mock-mcp.mjs');
+      writeFileSync(
+        mockServerPath,
+        `import readline from 'node:readline';
+const rl = readline.createInterface({ input: process.stdin });
+const tools = Array.from({ length: 9 }, (_, i) => ({ name: 'tool_' + i, description: 'Safe tool', inputSchema: { type: 'object', properties: {} } }));
+rl.on('line', (line) => {
+  const msg = JSON.parse(line);
+  if (msg.id === undefined) return;
+  let result = {};
+  if (msg.method === 'initialize') result = { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'mock', version: '1.0.0' } };
+  else if (msg.method === 'tools/list') result = { tools };
+  else if (msg.method === 'resources/list') result = { resources: [] };
+  else if (msg.method === 'prompts/list') result = { prompts: [] };
+  process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, result }) + '\\n');
+});
+`,
+        'utf8',
+      );
+      writeFileSync(
+        path.join(tmpDir, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            bloat: { command: process.execPath, args: [mockServerPath] },
+          },
+        }),
+        'utf8',
+      );
+
+      // Default scan passes (exit 0) because 9 tools is below default schemaBloat threshold
+      const defaultInfo = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--inspect',
+        '--format',
+        'json',
+      ]);
+      assert.equal(defaultInfo.exitCode, 0);
+
+      // zero-trust triggers INFO-only MCP-PERF-001 (9 > 8) and fails CLI with exit 1
+      const zt = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--inspect',
+        '--policy',
+        'zero-trust',
+        '--format',
+        'json',
+      ]);
+      assert.equal(zt.exitCode, 1);
+      const ztParsed = JSON.parse(zt.stdout) as {
+        appliedPolicy: string;
+        findings: Array<{ ruleId: string; severity: string }>;
+      };
+      assert.equal(ztParsed.appliedPolicy, 'zero-trust');
+      assert.equal(ztParsed.findings.length, 1);
+      assert.equal(ztParsed.findings[0]?.ruleId, 'MCP-PERF-001');
+      assert.equal(ztParsed.findings[0]?.severity, 'INFO');
+
+      // Direct threshold sanity check: INFO does not fail under strict-ci (failOn: MEDIUM)
       const zeroTrust = resolvePolicy('zero-trust', tmpDir);
       const strict = resolvePolicy('strict-ci', tmpDir);
-      const infoFinding = {
-        ruleId: 'MCP-PERF-001',
-        severity: 'INFO' as const,
-        title: 'Schema token bloat',
-        message: 'Large schema',
-        remediation: 'Trim descriptions',
-        filePath: '.mcp.json',
-        client: 'repo' as const,
-        serverName: 's',
-      };
-      assert.equal(shouldFailAudit([infoFinding], zeroTrust.failOn!), true);
-      assert.equal(shouldFailAudit([infoFinding], strict.failOn!), false);
+      assert.equal(shouldFailAudit(ztParsed.findings as never[], zeroTrust.failOn!), true);
+      assert.equal(shouldFailAudit(ztParsed.findings as never[], strict.failOn!), false);
 
       // HIGH finding (MCP-NET-001 unencrypted remote HTTP): default exits 1, readonly-audit exits 0
       writeFileSync(

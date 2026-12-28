@@ -13,6 +13,18 @@ agent: Gemini
 branch: fix/v0.9.0-xml-and-policy-hardening
 worktree: MCP-Audit
 startedAt: 2026-12-28
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: 3c94a03030020c33ae53920fd251db0b20e5cad5
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: block
+reviewModel: gpt-6.3-astra
 ---
 # v0.9.0 XML And Policy Hardening
 
@@ -58,3 +70,4 @@ Milestone `0.9.0` Phase 1 executed via `/adw-loop with codex`.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-28 14:47 UTC, Codex (review: block): AC2 lacks the required zero-trust CLI exit-code regression test. The roadmap also contains contradictory completion states. (model: gpt-6.3-astra)
