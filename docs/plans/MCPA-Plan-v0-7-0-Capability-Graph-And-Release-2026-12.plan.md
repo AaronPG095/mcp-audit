@@ -44,9 +44,9 @@ None
 
 ## Acceptance criteria
 
-- [x] AC1: `src/graph/capabilityGraph.ts` builds a deterministic sorted `CapabilityGraph` (`nodes`, `edges`, `chains`) from `DiscoveredConfig[]` and optional `ServerInspectionResult[]`, detecting multi-server `read` → `exfil`/`exec` chains (and `read` → `transform` → `exfil`/`exec` when transform servers exist). verified(cmd): `npm test` exit 0 @bd42d88
-- [x] AC2: `renderCapabilityGraphMermaid` outputs valid deterministic Mermaid `flowchart LR` markup with sanitized node IDs and labels, and `mcp-audit graph [--format mermaid|json]` emits the graph cleanly. verified(cmd): `npm test` exit 0 @bd42d88
-- [x] AC3: `test/capabilityGraph.test.ts` verifies deterministic ordering, chain detection, clean single-capability configs (0 chains), Mermaid output, and CLI `graph` command; `package.json`, `package-lock.json`, `TOOL_VERSION`, `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md` reflect `0.7.0`, and `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` pass with zero runtime dependencies. verified(cmd): `npm test` exit 0 @bd42d88
+- [x] AC1: `src/graph/capabilityGraph.ts` builds a deterministic sorted `CapabilityGraph` (`nodes`, `edges`, `chains`) from `DiscoveredConfig[]` and optional `ServerInspectionResult[]`, detecting multi-server `read` → `exfil`/`exec` chains (and `read` → `transform` → `exfil`/`exec` when transform servers exist). verified(cmd): `npm test` exit 0 @716d93e
+- [x] AC2: `renderCapabilityGraphMermaid` outputs valid deterministic Mermaid `flowchart LR` markup with sanitized node IDs and labels, and `mcp-audit graph [--format mermaid|json]` emits the graph cleanly. verified(cmd): `npm test` exit 0 @716d93e
+- [x] AC3: `test/capabilityGraph.test.ts` verifies deterministic ordering, chain detection, clean single-capability configs (0 chains), Mermaid output, and CLI `graph` command; `package.json`, `package-lock.json`, `TOOL_VERSION`, `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md` reflect `0.7.0`, and `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` pass with zero runtime dependencies. verified(cmd): `npm test` exit 0 @716d93e
 
 ## Steps
 
