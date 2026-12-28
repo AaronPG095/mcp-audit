@@ -152,15 +152,26 @@ export async function runCli(
         graphFormat === 'json'
           ? `${JSON.stringify(graph, null, 2)}\n`
           : `${renderCapabilityGraphMermaid(graph)}\n`;
-      if (result.summary.configsWithErrors > 0) {
-        const failed = result.configs
-          .filter((c) => c.parseError)
-          .map((c) => `${c.path}: ${c.parseError}`)
-          .join('; ');
+      const failedInspections = (result.inspections ?? []).filter((i) => i.status !== 'ok');
+      if (result.summary.configsWithErrors > 0 || failedInspections.length > 0) {
+        const parts: string[] = [];
+        if (result.summary.configsWithErrors > 0) {
+          const failed = result.configs
+            .filter((c) => c.parseError)
+            .map((c) => `${c.path}: ${c.parseError}`)
+            .join('; ');
+          parts.push(`${result.summary.configsWithErrors} config(s) failed to parse (${failed})`);
+        }
+        if (failedInspections.length > 0) {
+          const failed = failedInspections
+            .map((i) => `${i.serverName}: ${i.error ?? i.status}`)
+            .join('; ');
+          parts.push(`${failedInspections.length} server inspection(s) failed (${failed})`);
+        }
         return {
           exitCode: 2,
           stdout,
-          stderr: `Error: incomplete capability graph (${result.summary.configsWithErrors} config(s) failed to parse): ${failed}\n`,
+          stderr: `Error: incomplete capability graph: ${parts.join('; ')}\n`,
         };
       }
       return { exitCode: 0, stdout, stderr: '' };
