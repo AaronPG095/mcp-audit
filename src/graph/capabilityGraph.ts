@@ -113,7 +113,7 @@ export function buildCapabilityGraph(
     }
   }
 
-  rawEntries.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  rawEntries.sort((a, b) => (a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : 0));
 
   const nodes: CapabilityNode[] = rawEntries.map((entry, idx) => ({
     id: `srv_${idx}`,
@@ -141,29 +141,37 @@ export function buildCapabilityGraph(
   for (const r of readers) {
     for (const s of sinks) {
       if (r.id === s.id) continue;
-      const sinkKind = s.capabilities.includes('exec') ? 'exec' : 'exfil';
-      addEdge(r.id, s.id, sinkKind === 'exec' ? 'read-to-exec' : 'read-to-exfil');
-      chains.push({
-        steps: [r.id, s.id],
-        path: [r.serverName, s.serverName],
-        risk: sinkKind === 'exec' ? 'HIGH' : 'MEDIUM',
-        summary: `${r.serverName} (read) -> ${s.serverName} (${sinkKind})`,
-      });
+      const sinkKinds: Array<'exec' | 'exfil'> = [];
+      if (s.capabilities.includes('exfil')) sinkKinds.push('exfil');
+      if (s.capabilities.includes('exec')) sinkKinds.push('exec');
+      for (const sinkKind of sinkKinds) {
+        addEdge(r.id, s.id, sinkKind === 'exec' ? 'read-to-exec' : 'read-to-exfil');
+        chains.push({
+          steps: [r.id, s.id],
+          path: [r.serverName, s.serverName],
+          risk: sinkKind === 'exec' ? 'HIGH' : 'MEDIUM',
+          summary: `${r.serverName} (read) -> ${s.serverName} (${sinkKind})`,
+        });
+      }
     }
 
     for (const t of transformers) {
       if (t.id === r.id) continue;
       for (const s of sinks) {
         if (s.id === r.id || s.id === t.id) continue;
-        const sinkKind = s.capabilities.includes('exec') ? 'exec' : 'exfil';
+        const sinkKinds: Array<'exec' | 'exfil'> = [];
+        if (s.capabilities.includes('exfil')) sinkKinds.push('exfil');
+        if (s.capabilities.includes('exec')) sinkKinds.push('exec');
         addEdge(r.id, t.id, 'read-to-transform');
-        addEdge(t.id, s.id, sinkKind === 'exec' ? 'transform-to-exec' : 'transform-to-exfil');
-        chains.push({
-          steps: [r.id, t.id, s.id],
-          path: [r.serverName, t.serverName, s.serverName],
-          risk: 'HIGH',
-          summary: `${r.serverName} (read) -> ${t.serverName} (transform) -> ${s.serverName} (${sinkKind})`,
-        });
+        for (const sinkKind of sinkKinds) {
+          addEdge(t.id, s.id, sinkKind === 'exec' ? 'transform-to-exec' : 'transform-to-exfil');
+          chains.push({
+            steps: [r.id, t.id, s.id],
+            path: [r.serverName, t.serverName, s.serverName],
+            risk: 'HIGH',
+            summary: `${r.serverName} (read) -> ${t.serverName} (transform) -> ${s.serverName} (${sinkKind})`,
+          });
+        }
       }
     }
   }

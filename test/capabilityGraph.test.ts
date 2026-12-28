@@ -121,4 +121,42 @@ describe('Cross-server capability graph', () => {
       rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('preserves both exec and exfil chains when a sink server exposes both capabilities', () => {
+    const configs: DiscoveredConfig[] = [
+      {
+        path: '.mcp.json',
+        client: 'repo',
+        format: 'json',
+        scope: 'repo',
+        exists: true,
+        servers: [
+          {
+            name: 'files',
+            transport: 'stdio',
+            command: 'node',
+            args: ['fs.js'],
+            env: {},
+            headers: {},
+            disabled: false,
+            raw: {},
+          },
+          {
+            name: 'shell-http',
+            transport: 'http',
+            url: 'https://api.example.com/mcp',
+            args: [],
+            env: {},
+            headers: {},
+            disabled: false,
+            raw: {},
+          },
+        ],
+      },
+    ];
+    const graph = buildCapabilityGraph(configs);
+    const edgeKinds = new Set(graph.edges.map((e) => e.kind));
+    assert.ok(edgeKinds.has('read-to-exfil'));
+    assert.ok(edgeKinds.has('read-to-exec'));
+  });
 });
