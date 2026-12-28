@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.8.0 Policy Library And Release
 ticket: local://MCPA:MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: cbdeebe6332fd75d356850d211be554df2f4a374e31898f6d287f4f9d52e4807
+pr: https://github.com/AaronPG095/mcp-audit/pull/24
 ---
 # v0.8.0 Policy Library And Release
 
