@@ -12,7 +12,10 @@ interface XmlNode {
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 function decodeXmlEntities(input: string): string {
-  return input.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);/g, (_match, entity: string) => {
+  return input.replace(/&([^;\s]*)(;?)/g, (_match, entity: string, semi: string) => {
+    if (!semi) {
+      throw new Error(`Unterminated XML entity reference: &${entity}`);
+    }
     switch (entity) {
       case 'amp':
         return '&';
@@ -25,6 +28,9 @@ function decodeXmlEntities(input: string): string {
       case 'apos':
         return "'";
       default: {
+        if (!/^#(?:x[0-9a-fA-F]+|[0-9]+)$/.test(entity)) {
+          throw new Error(`Invalid or undeclared XML entity: &${entity};`);
+        }
         const isHex = entity.startsWith('#x');
         const codePoint = Number.parseInt(isHex ? entity.slice(2) : entity.slice(1), isHex ? 16 : 10);
         const isValidXmlChar =
