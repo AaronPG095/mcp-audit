@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.0 XML And Policy Hardening
 ticket: local://MCPA:MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2bd20-1857-71f0-b47e-192dc05defb3
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: b480cc5f814c64d2f803ebcd7996f176f1cdb5d323adf6b8373fc8f4f7e41eae
+pr: https://github.com/AaronPG095/mcp-audit/pull/25
 ---
 # v0.9.0 XML And Policy Hardening
 
