@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { runCli } from '../src/cli.js';
-import { runStaticAudit } from '../src/engine.js';
+import { runStaticAudit, shouldFailAudit } from '../src/engine.js';
 import { applyPolicyToFindings, resolvePolicy } from '../src/policy/policy.js';
 import { evaluateSchemaTokenBloat } from '../src/rules/dynamicRules.js';
 import type { DiscoveredConfig, ServerInspectionResult } from '../src/types.js';
@@ -169,24 +169,58 @@ describe('Policy presets (--policy)', () => {
     assert.equal(evaluateSchemaTokenBloat(insp, cfg, { maxTools: 3 }).length, 1);
   });
 
-  it('zero-trust fails on INFO/MEDIUM findings while readonly-audit exits 0', async () => {
+  it('zero-trust fails via CLI on INFO-only finding while readonly-audit exits 0 on HIGH findings', async () => {
     const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'mcp-audit-policy-zt-'));
     try {
+      // Mock stdio MCP server returning 9 tools (> zero-trust maxTools: 8, <= default 20) -> INFO-only MCP-PERF-001
+      const mockServerPath = path.join(tmpDir, 'mock-mcp.mjs');
+      writeFileSync(
+        mockServerPath,
+        `import readline from 'node:readline';
+const rl = readline.createInterface({ input: process.stdin });
+const tools = Array.from({ length: 9 }, (_, i) => ({ name: 'tool_' + i, description: 'Safe tool', inputSchema: { type: 'object', properties: {} } }));
+rl.on('line', (line) => {
+  const msg = JSON.parse(line);
+  if (msg.id === undefined) return;
+  let result = {};
+  if (msg.method === 'initialize') result = { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'mock', version: '1.0.0' } };
+  else if (msg.method === 'tools/list') result = { tools };
+  else if (msg.method === 'resources/list') result = { resources: [] };
+  else if (msg.method === 'prompts/list') result = { prompts: [] };
+  process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, result }) + '\\n');
+});
+`,
+        'utf8',
+      );
       writeFileSync(
         path.join(tmpDir, '.mcp.json'),
         JSON.stringify({
           mcpServers: {
-            wrapper: { command: 'bash', args: ['-c', 'node server.js'] },
+            bloat: { command: process.execPath, args: [mockServerPath] },
           },
         }),
         'utf8',
       );
 
+      // Default scan passes (exit 0) because 9 tools is below default schemaBloat threshold
+      const defaultInfo = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--inspect',
+        '--format',
+        'json',
+      ]);
+      assert.equal(defaultInfo.exitCode, 0);
+
+      // zero-trust triggers INFO-only MCP-PERF-001 (9 > 8) and fails CLI with exit 1
       const zt = await runCli([
         'scan',
         '--cwd',
         tmpDir,
         '--no-global',
+        '--inspect',
         '--policy',
         'zero-trust',
         '--format',
@@ -198,7 +232,36 @@ describe('Policy presets (--policy)', () => {
         findings: Array<{ ruleId: string; severity: string }>;
       };
       assert.equal(ztParsed.appliedPolicy, 'zero-trust');
-      assert.equal(ztParsed.findings[0]?.severity, 'HIGH');
+      assert.equal(ztParsed.findings.length, 1);
+      assert.equal(ztParsed.findings[0]?.ruleId, 'MCP-PERF-001');
+      assert.equal(ztParsed.findings[0]?.severity, 'INFO');
+
+      // Direct threshold sanity check: INFO does not fail under strict-ci (failOn: MEDIUM)
+      const zeroTrust = resolvePolicy('zero-trust', tmpDir);
+      const strict = resolvePolicy('strict-ci', tmpDir);
+      assert.equal(shouldFailAudit(ztParsed.findings as never[], zeroTrust.failOn!), true);
+      assert.equal(shouldFailAudit(ztParsed.findings as never[], strict.failOn!), false);
+
+      // HIGH finding (MCP-NET-001 unencrypted remote HTTP): default exits 1, readonly-audit exits 0
+      writeFileSync(
+        path.join(tmpDir, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            insecure: { url: 'http://example.com/mcp' },
+          },
+        }),
+        'utf8',
+      );
+
+      const defaultRun = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--format',
+        'json',
+      ]);
+      assert.equal(defaultRun.exitCode, 1);
 
       const ro = await runCli([
         'scan',
@@ -211,8 +274,12 @@ describe('Policy presets (--policy)', () => {
         'json',
       ]);
       assert.equal(ro.exitCode, 0);
-      const roParsed = JSON.parse(ro.stdout) as { appliedPolicy: string };
+      const roParsed = JSON.parse(ro.stdout) as {
+        appliedPolicy: string;
+        findings: Array<{ ruleId: string; severity: string }>;
+      };
       assert.equal(roParsed.appliedPolicy, 'readonly-audit');
+      assert.ok(roParsed.findings.some((f) => f.ruleId === 'MCP-NET-001' && f.severity === 'HIGH'));
     } finally {
       rmSync(tmpDir, { recursive: true, force: true });
     }

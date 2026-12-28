@@ -58,7 +58,7 @@ inputs:
     required: false
     default: 'false'
   policy:
-    description: 'Optional policy preset (strict-ci | local-dev) or path to policy JSON'
+    description: 'Optional policy preset (strict-ci | local-dev | zero-trust | readonly-audit) or path to policy JSON'
     required: false
     default: ''
 

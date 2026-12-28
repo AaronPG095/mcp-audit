@@ -38,7 +38,7 @@ Options:
   --lockfile <path>      Path to lockfile (default: <cwd>/${DEFAULT_LOCKFILE_NAME})
   --ignore-file <path>   Path to suppression file (default: <cwd>/.mcp-audit-ignore.json)
   --no-ignore            Disable loading .mcp-audit-ignore.json suppressions
-  --policy <name|path>   Apply built-in preset (strict-ci | local-dev) or custom policy JSON
+  --policy <name|path>   Apply built-in preset (strict-ci | local-dev | zero-trust | readonly-audit) or custom policy JSON
   --format <fmt>         Output format: terminal | json | sarif | markdown (default: terminal)
   --fail-on <sev>        Exit 1 if findings >= severity: CRITICAL | HIGH | MEDIUM | INFO | none (default: HIGH)
   --no-color             Disable ANSI color output

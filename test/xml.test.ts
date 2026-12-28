@@ -108,6 +108,8 @@ test('parseJetBrainsMcpXml supports list-based server definitions and rejects DO
   assert.throws(() => parseJetBrainsMcpXml('<application><component name="&#x110000;"/></application>'));
   assert.throws(() => parseJetBrainsMcpXml('<application><component name="&#xZZ;"/></application>'));
   assert.throws(() => parseJetBrainsMcpXml('<application><component name="&undeclared;"/></application>'));
+  assert.throws(() => parseJetBrainsMcpXml('<application><component name="a<b"/></application>'));
+  assert.throws(() => parseJetBrainsMcpXml('<application><component name="a" name="b"/></application>'));
 });
 
 test('parseJetBrainsMcpXml ignores double-unescaping entities', () => {
