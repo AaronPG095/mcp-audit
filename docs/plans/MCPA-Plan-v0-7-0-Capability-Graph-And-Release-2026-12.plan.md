@@ -1,0 +1,56 @@
+---
+title: Plan - Feature: v0.7.0 Capability Graph And Release
+ticket: local://MCPA:MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12
+agent: Gemini
+---
+# v0.7.0 Capability Graph And Release
+
+## Summary
+
+Implement Era 3 Phase 2 (`0.7.0`): build a deterministic cross-server capability graph (`src/graph/capabilityGraph.ts`) modeling `read` → `transform` → `exfil`/`exec` chains across enabled MCP servers (with optional live inspection data), expose `mcp-audit graph [--format mermaid|json]`, add `test/capabilityGraph.test.ts`, sync docs/roadmap, and bump to `0.7.0`.
+
+## Context
+
+- `src/rules/static/privilege.ts` exports `SENSITIVE_READ_HINT` and `OUTBOUND_OR_EXEC_HINT` for `MCP-PRIV-004`.
+- `src/cli.ts` supports `scan`, `lock`, `diff`, and `compare`.
+- `package.json`, `package-lock.json`, and `src/engine.ts` (`TOOL_VERSION`) are at `0.6.0`.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: `src/graph/capabilityGraph.ts` builds a deterministic sorted `CapabilityGraph` (`nodes`, `edges`, `chains`) from `DiscoveredConfig[]` and optional `ServerInspectionResult[]`, detecting multi-server `read` → `exfil`/`exec` chains (and `read` → `transform` → `exfil`/`exec` when transform servers exist).
+- [ ] AC2: `renderCapabilityGraphMermaid` outputs valid deterministic Mermaid `flowchart LR` markup with sanitized node IDs and labels, and `mcp-audit graph [--format mermaid|json]` emits the graph cleanly.
+- [ ] AC3: `test/capabilityGraph.test.ts` verifies deterministic ordering, chain detection, clean single-capability configs (0 chains), Mermaid output, and CLI `graph` command; `package.json`, `package-lock.json`, `TOOL_VERSION`, `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md` reflect `0.7.0`, and `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` pass with zero runtime dependencies.
+
+## Steps
+
+- [ ] Create `src/graph/capabilityGraph.ts` with deterministic graph builder and Mermaid renderer (AC1, AC2)
+- [ ] Add `graph` command to `src/cli.ts` and add `test/capabilityGraph.test.ts` (AC2, AC3)
+- [ ] Bump to `0.7.0`, sync `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md`, and verify `typecheck`, `build`, `test`, and `npm pack --dry-run` (AC3)
+
+## Risks
+
+- Server names with spaces, quotes, or punctuation could break Mermaid syntax; mitigated by deterministic alphanumeric node IDs (`srv_0`, `srv_1`, ...) and escaping quotes/brackets in labels.
+
+## Out of scope
+
+- JetBrains AI Assistant XML discovery and `0.8.0` policy presets (next milestone `0.8.0`).
+
+## Notes
+
+Era 3 (`0.7.0`) Phase 2 executed via `/adw-loop with codex`.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
