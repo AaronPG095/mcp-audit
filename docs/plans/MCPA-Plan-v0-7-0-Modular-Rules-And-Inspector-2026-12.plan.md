@@ -1,0 +1,57 @@
+---
+title: Plan - Feature: v0.7.0 Modular Rules And Inspector
+ticket: local://MCPA:MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12
+agent: Gemini
+---
+# v0.7.0 Modular Rules And Inspector
+
+## Summary
+
+Split the two largest modules in `src/` into cohesive domain/transport modules while preserving 100% backward-compatible exports: `src/rules/staticRules.ts` (641L) into `src/rules/static/{helpers,secrets,supplyChain,network,privilege}.ts`, and `src/inspect/client.ts` (578L) into `src/inspect/{shared,stdio,http}.ts`.
+
+## Context
+
+- `src/rules/staticRules.ts` is 641 lines and mixes secrets, supply-chain, network, and privilege rules.
+- `src/inspect/client.ts` is 578 lines and mixes shared JSON-RPC/read-only helpers, stdio spawning, and Streamable HTTP/SSE inspection.
+- Existing tests and `src/engine.ts` import directly from `src/rules/staticRules.js` and `src/inspect/client.js`.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: `src/rules/static/{helpers,secrets,supplyChain,network,privilege}.ts` hold the domain-split static rules and `src/rules/staticRules.ts` is a thin re-export barrel preserving all existing exports.
+- [ ] AC2: `src/inspect/{shared,stdio,http}.ts` hold the transport-split inspector logic and `src/inspect/client.ts` is a thin barrel preserving `ALLOWED_READ_ONLY_METHODS`, `assertReadOnlyMethod`, `inspectStdioServer`, `inspectHttpServer`, and `inspectServer`.
+- [ ] AC3: `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies and zero behavior changes.
+
+## Steps
+
+- [ ] Split `src/rules/staticRules.ts` into `src/rules/static/{helpers,secrets,supplyChain,network,privilege}.ts` (AC1)
+- [ ] Split `src/inspect/client.ts` into `src/inspect/{shared,stdio,http}.ts` (AC2)
+- [ ] Verify `npm run typecheck`, `npm run build`, and `npm test` (AC3)
+
+## Risks
+
+- Relative `.js` import paths under ESM `NodeNext` could break if wrong; mitigated by `npm run typecheck` and `npm test`.
+- Secret redaction or `assertReadOnlyMethod` guard could accidentally be bypassed during extraction; mitigated by keeping them enforced in every module and running full Codex review.
+
+## Out of scope
+
+- Changing rule behavior or adding new rules (handled in PR #22: Capability Graph).
+
+## Notes
+
+Era 3 (`0.7.0`) Phase 3.1 executed via `/adw-loop with codex`.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
