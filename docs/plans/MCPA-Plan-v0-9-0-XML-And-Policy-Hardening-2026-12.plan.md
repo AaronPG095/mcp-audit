@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-28
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 3c94a03030020c33ae53920fd251db0b20e5cad5
+reviewRevision: 6e354effeae5f5ec1efe092d5cc26f493ac62628
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -23,8 +23,12 @@ reviewObservedReasoning: null
 reviewObservedStatus: unavailable
 reviewObservedSource: codex-exec
 reviewedBy: Codex
-reviewVerdict: block
+reviewVerdict: pass
 reviewModel: gpt-6.3-astra
+reviewSession: 01a2bd20-1857-71f0-b47e-192dc05defb3
+reviewProvenance: codex-exec
+baseBranch: main
+reviewFingerprint: b480cc5f814c64d2f803ebcd7996f176f1cdb5d323adf6b8373fc8f4f7e41eae
 ---
 # v0.9.0 XML And Policy Hardening
 
@@ -71,3 +75,4 @@ Milestone `0.9.0` Phase 1 executed via `/adw-loop with codex`.
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
 - 2026-12-28 14:47 UTC, Codex (review: block): AC2 lacks the required zero-trust CLI exit-code regression test. The roadmap also contains contradictory completion states. (model: gpt-6.3-astra)
+- 2026-12-28 14:49 UTC, Codex (review: pass): All three acceptance criteria are satisfied by static inspection. The previous AC2 and roadmap blockers are resolved, runtime dependencies remain empty, and the reported 59/59 test results were not independently rerun. [reviewer: 01a2bd20-1857-71f0-b47e-192dc05defb3] (model: gpt-6.3-astra)
