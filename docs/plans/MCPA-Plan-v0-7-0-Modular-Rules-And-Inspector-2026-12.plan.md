@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.7.0 Modular Rules And Inspector
 ticket: local://MCPA:MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: 4503fa03074877bb732e2c64231a20dda68fa69adc438e9c40f94908fdb6a645
+pr: https://github.com/AaronPG095/mcp-audit/pull/21
 ---
 # v0.7.0 Modular Rules And Inspector
 
