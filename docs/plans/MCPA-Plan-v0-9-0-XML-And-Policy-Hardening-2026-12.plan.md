@@ -45,9 +45,9 @@ None
 
 ## Acceptance criteria
 
-- [x] AC1: `src/parsers/xml.ts` rejects unescaped `<` inside attribute values and duplicate attributes on the same element, with regression tests in `test/xml.test.ts`. verified: verified(cmd): npm run typecheck && npm run build && npm test (59/59 pass) @684cb2b
-- [x] AC2: `test/policy.test.ts` verifies `zero-trust` fails (exit `1`) on a finding below `HIGH` (`INFO`/`MEDIUM` without severity upgrade) and `readonly-audit` exits `0` on a `HIGH` finding. verified: verified(cmd): npm run typecheck && npm run build && npm test (59/59 pass) @684cb2b
-- [x] AC3: `src/cli.ts` and `action.yml` advertise `strict-ci | local-dev | zero-trust | readonly-audit`, `docs/ROADMAP.md` marks the backlog cleanup item done, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test (59/59 pass) @684cb2b
+- [x] AC1: `src/parsers/xml.ts` rejects unescaped `<` inside attribute values and duplicate attributes on the same element, with regression tests in `test/xml.test.ts`. verified: verified(cmd): npm run typecheck && npm run build && npm test (59/59 pass) @1754a88
+- [x] AC2: `test/policy.test.ts` verifies `zero-trust` fails (exit `1`) on a finding below `HIGH` (`INFO`/`MEDIUM` without severity upgrade) and `readonly-audit` exits `0` on a `HIGH` finding. verified: verified(cmd): npm run typecheck && npm run build && npm test (59/59 pass) @1754a88
+- [x] AC3: `src/cli.ts` and `action.yml` advertise `strict-ci | local-dev | zero-trust | readonly-audit`, `docs/ROADMAP.md` marks the backlog cleanup item done, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test (59/59 pass) @1754a88
 
 ## Steps
 
