@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-28
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 64262d3e8f14e18293f958c42fd62fab20891a45
+reviewRevision: 716d93e2170cd1d6db0ea0a5d072931d1c524132
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -70,3 +70,4 @@ Era 3 (`0.7.0`) Phase 2 executed via `/adw-loop with codex`.
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
 - 2026-12-28 12:13 UTC, Codex (review: block): Preserve both sink capabilities, add regression coverage, and refresh verification evidence against the implemented revision. (model: gpt-6.3-astra)
+- 2026-12-28 12:15 UTC, Codex (review: block): The dual-capability fix is correct, but verification evidence still predates the implementation. (model: gpt-6.3-astra)
