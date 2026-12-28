@@ -41,7 +41,7 @@ None
 
 - [x] Add `zero-trust` and `readonly-audit` presets to `src/policy/policy.ts` and tests in `test/policy.test.ts` (AC1, AC2)
 - [x] Bump version to `0.8.0` in `package.json`, `package-lock.json`, and `src/engine.ts` (AC3)
-- [ ] Sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` and verify release checks (AC3)
+- [x] Sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` and verify release checks (AC3) verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (exit 0) @1eba9c8
 
 ## Risks
 
