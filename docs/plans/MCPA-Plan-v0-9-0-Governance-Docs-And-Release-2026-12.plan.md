@@ -39,7 +39,7 @@ None
 ## Steps
 
 - [x] Bump version to `0.9.0` in `package.json`, `package-lock.json`, and `src/engine.ts` (AC1)
-- [ ] Sync `README.md` (including Trusted Publishing setup guide and version references), `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2)
+- [x] Sync `README.md` (including Trusted Publishing setup guide and version references), `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2) verified: verified(cmd): adw roadmap lint --strict (72 lines, 0 warnings) @e8f7743
 - [x] Verify `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` (AC3)
 
 ## Risks
