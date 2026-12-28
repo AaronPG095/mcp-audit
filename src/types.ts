@@ -19,12 +19,13 @@ export type ClientKind =
   | 'zed'
   | 'cline'
   | 'roo-code'
+  | 'jetbrains'
   | 'repo'
   | 'custom';
 
 export type TransportKind = 'stdio' | 'http' | 'sse' | 'unknown';
 
-export type ConfigFormat = 'json' | 'jsonc' | 'toml';
+export type ConfigFormat = 'json' | 'jsonc' | 'toml' | 'xml';
 
 export type ConfigScope = 'repo' | 'global' | 'custom';
 
