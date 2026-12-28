@@ -54,8 +54,11 @@ describe('Cross-server capability graph', () => {
       },
     ];
 
+    const reversedConfigs: DiscoveredConfig[] = [
+      { ...configs[0]!, servers: [...configs[0]!.servers].reverse() },
+    ];
     const graphA = buildCapabilityGraph(configs);
-    const graphB = buildCapabilityGraph(configs);
+    const graphB = buildCapabilityGraph(reversedConfigs);
     assert.deepEqual(graphA, graphB);
     assert.equal(graphA.nodes.length, 3);
     assert.ok(graphA.chains.some((c) => c.path.length === 2));
@@ -158,5 +161,17 @@ describe('Cross-server capability graph', () => {
     const edgeKinds = new Set(graph.edges.map((e) => e.kind));
     assert.ok(edgeKinds.has('read-to-exfil'));
     assert.ok(edgeKinds.has('read-to-exec'));
+  });
+
+  it('CLI graph command exits 2 when a config fails to parse', async () => {
+    const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'mcp-audit-graph-err-'));
+    try {
+      writeFileSync(path.join(tmpDir, '.mcp.json'), '{ invalid json', 'utf8');
+      const res = await runCli(['graph', '--cwd', tmpDir, '--no-global']);
+      assert.equal(res.exitCode, 2);
+      assert.match(res.stderr, /incomplete capability graph/);
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

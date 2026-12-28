@@ -152,6 +152,17 @@ export async function runCli(
         graphFormat === 'json'
           ? `${JSON.stringify(graph, null, 2)}\n`
           : `${renderCapabilityGraphMermaid(graph)}\n`;
+      if (result.summary.configsWithErrors > 0) {
+        const failed = result.configs
+          .filter((c) => c.parseError)
+          .map((c) => `${c.path}: ${c.parseError}`)
+          .join('; ');
+        return {
+          exitCode: 2,
+          stdout,
+          stderr: `Error: incomplete capability graph (${result.summary.configsWithErrors} config(s) failed to parse): ${failed}\n`,
+        };
+      }
       return { exitCode: 0, stdout, stderr: '' };
     }
     const format = parseFormat(rawFormat);
