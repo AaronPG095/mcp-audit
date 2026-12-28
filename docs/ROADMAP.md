@@ -14,7 +14,7 @@
 - **Done when:** JetBrains XML parser + discovery and new policy presets pass clean and malicious fixture suites with zero runtime dependencies and `0.8.0` is released.
 
 #### Phase 1: JetBrains AI Assistant XML Discovery
-- [ ] v0.8.0 JetBrains XML Discovery — `docs/plans/MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12.plan.md`
+- [x] v0.8.0 JetBrains XML Discovery — `docs/plans/MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12.plan.md`
 
 #### Phase 2: Policy Library & Release
 - [ ] v0.8.0 Policy Library And Release — `docs/plans/MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12.plan.md`

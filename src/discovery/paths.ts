@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { CandidateConfigPath, ClientKind, ConfigFormat, ScanOptions } from '../types.js';
@@ -12,6 +13,7 @@ function resolveForPlatform(platform: NodeJS.Platform, base: string, target: str
 
 function inferFormatFromPath(filePath: string): ConfigFormat {
   const lower = filePath.toLowerCase();
+  if (lower.endsWith('.xml')) return 'xml';
   if (lower.endsWith('.toml')) return 'toml';
   if (lower.endsWith('.jsonc')) return 'jsonc';
   if (
@@ -34,11 +36,43 @@ function inferClientFromPath(filePath: string): ClientKind {
   if (lower.includes('rooveterinaryinc.roo-cline/')) return 'roo-code';
   if (lower.includes('.codeium/windsurf/')) return 'windsurf';
   if (lower.includes('/zed/settings.json')) return 'zed';
+  if (lower.includes('/jetbrains/') || lower.endsWith('/llm.mcpservers.xml')) return 'jetbrains';
   if (lower.includes('.vscode/') || lower.includes('/code/user/')) return 'vscode';
   if (lower.includes('.gemini/antigravity/')) return 'antigravity';
   if (lower.includes('.gemini/')) return 'gemini';
   if (lower.includes('.codex/')) return 'codex';
   return 'custom';
+}
+
+function discoverJetBrainsConfigPaths(
+  platform: NodeJS.Platform,
+  jetBrainsRoot: string,
+): CandidateConfigPath[] {
+  let entries;
+  try {
+    entries = readdirSync(jetBrainsRoot, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+
+  const dirs = entries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+  const found: CandidateConfigPath[] = [];
+  for (const dir of dirs) {
+    const candidatePath = joinForPlatform(platform, jetBrainsRoot, dir, 'options', 'llm.mcpServers.xml');
+    if (existsSync(candidatePath)) {
+      found.push({
+        path: candidatePath,
+        client: 'jetbrains',
+        format: 'xml',
+        scope: 'global',
+      });
+    }
+  }
+  return found;
 }
 
 export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateConfigPath[] {
@@ -171,6 +205,7 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           format: 'json',
           scope: 'global',
         },
+        ...discoverJetBrainsConfigPaths(platform, joinForPlatform(platform, appData, 'JetBrains')),
       );
     } else if (platform === 'darwin') {
       const appSupport = joinForPlatform(platform, homeDir, 'Library', 'Application Support');
@@ -267,6 +302,7 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           format: 'json',
           scope: 'global',
         },
+        ...discoverJetBrainsConfigPaths(platform, joinForPlatform(platform, appSupport, 'JetBrains')),
       );
     } else {
       const xdgConfig = env.XDG_CONFIG_HOME || joinForPlatform(platform, homeDir, '.config');
@@ -363,6 +399,7 @@ export function getCandidateConfigPaths(options: ScanOptions = {}): CandidateCon
           format: 'json',
           scope: 'global',
         },
+        ...discoverJetBrainsConfigPaths(platform, joinForPlatform(platform, xdgConfig, 'JetBrains')),
       );
     }
   }

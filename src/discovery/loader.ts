@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { parseJsonc } from '../parsers/jsonc.js';
 import { parseToml } from '../parsers/toml.js';
+import { parseJetBrainsMcpXml } from '../parsers/xml.js';
 import type {
   CandidateConfigPath,
   ConfigCoverage,
@@ -175,6 +176,8 @@ function loadConfigFile(candidate: CandidateConfigPath): {
       parsed = parseToml(cleanText);
     } else if (candidate.format === 'jsonc') {
       parsed = parseJsonc(cleanText);
+    } else if (candidate.format === 'xml') {
+      parsed = parseJetBrainsMcpXml(cleanText);
     } else {
       parsed = JSON.parse(cleanText);
     }
