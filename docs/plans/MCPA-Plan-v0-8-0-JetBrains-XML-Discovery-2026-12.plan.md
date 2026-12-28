@@ -32,9 +32,9 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `src/parsers/xml.ts` parses JetBrains `llm.mcpServers.xml` `<component>`/`<option>`/`<entry>`/`<map>`/`<list>` structures into normalized `{ mcpServers: { ... } }` records with zero runtime dependencies and safe XML entity unescaping.
-- [ ] AC2: `ConfigFormat` includes `'xml'`, `ClientKind` includes `'jetbrains'`, `src/discovery/paths.ts` discovers existing JetBrains `<base>/options/llm.mcpServers.xml` files across Windows/macOS/Linux (and infers `xml` / `jetbrains` for `--config`), and `src/discovery/loader.ts` loads them read-only.
-- [ ] AC3: `test/xml.test.ts` tests clean & malicious JetBrains XML fixtures (including secret redaction) and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+- [x] AC1: `src/parsers/xml.ts` parses JetBrains `llm.mcpServers.xml` `<component>`/`<option>`/`<entry>`/`<map>`/`<list>` structures into normalized `{ mcpServers: { ... } }` records with zero runtime dependencies and safe XML entity unescaping. verified: verified(cmd): npm run typecheck && npm run build && npm test (58/58 pass) @0087780
+- [x] AC2: `ConfigFormat` includes `'xml'`, `ClientKind` includes `'jetbrains'`, `src/discovery/paths.ts` discovers existing JetBrains `<base>/options/llm.mcpServers.xml` files across Windows/macOS/Linux (and infers `xml` / `jetbrains` for `--config`), and `src/discovery/loader.ts` loads them read-only. verified: verified(cmd): npm run typecheck && npm run build && npm test (58/58 pass) @0087780
+- [x] AC3: `test/xml.test.ts` tests clean & malicious JetBrains XML fixtures (including secret redaction) and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified: verified(cmd): npm run typecheck && npm run build && npm test (58/58 pass) @0087780
 
 ## Steps
 
