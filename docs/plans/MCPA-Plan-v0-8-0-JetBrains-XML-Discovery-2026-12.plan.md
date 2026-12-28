@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.8.0 JetBrains XML Discovery
 ticket: local://MCPA:MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12
 agent: Gemini
+branch: feat/v0.8.0-jetbrains-xml-discovery
+worktree: MCP-Audit
+startedAt: 2026-12-28
 ---
 # v0.8.0 JetBrains XML Discovery
 
@@ -35,9 +38,9 @@ None
 
 ## Steps
 
-- [ ] Create `src/parsers/xml.ts` and extend `src/types.ts` with `'xml'` and `'jetbrains'` (AC1, AC2)
-- [ ] Wire JetBrains XML discovery and loading in `src/discovery/paths.ts` and `src/discovery/loader.ts` (AC2)
-- [ ] Add `test/xml.test.ts` and verify `typecheck`, `build`, and `test` (AC3)
+- [x] Create `src/parsers/xml.ts` and extend `src/types.ts` with `'xml'` and `'jetbrains'` (AC1, AC2)
+- [x] Wire JetBrains XML discovery and loading in `src/discovery/paths.ts` and `src/discovery/loader.ts` (AC2)
+- [x] Add `test/xml.test.ts` and verify `typecheck`, `build`, and `test` (AC3)
 
 ## Risks
 
