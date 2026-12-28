@@ -1,0 +1,57 @@
+---
+title: Plan - Feature: v0.8.0 JetBrains XML Discovery
+ticket: local://MCPA:MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12
+agent: Gemini
+---
+# v0.8.0 JetBrains XML Discovery
+
+## Summary
+
+Implement `0.8.0` Phase 1: add a minimal, zero-dependency XML reader (`src/parsers/xml.ts`) tailored for JetBrains AI Assistant `options/llm.mcpServers.xml` files, add `'jetbrains'` to `ClientKind` and `'xml'` to `ConfigFormat`, discover JetBrains IDE config directories across Windows, macOS, and Linux in `src/discovery/paths.ts`, and support XML loading in `src/discovery/loader.ts`.
+
+## Context
+
+- `src/types.ts`: `ConfigFormat = 'json' | 'jsonc' | 'toml'`.
+- `src/discovery/paths.ts`: discovers JSON/JSONC/TOML configs; JetBrains AI Assistant stores MCP configs in versioned `JetBrains/<Product><Version>/options/llm.mcpServers.xml`.
+- `src/discovery/loader.ts`: dispatches parsing by `candidate.format`.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: `src/parsers/xml.ts` parses JetBrains `llm.mcpServers.xml` `<component>`/`<option>`/`<entry>`/`<map>`/`<list>` structures into normalized `{ mcpServers: { ... } }` records with zero runtime dependencies and safe XML entity unescaping.
+- [ ] AC2: `ConfigFormat` includes `'xml'`, `ClientKind` includes `'jetbrains'`, `src/discovery/paths.ts` discovers existing JetBrains `<base>/options/llm.mcpServers.xml` files across Windows/macOS/Linux (and infers `xml` / `jetbrains` for `--config`), and `src/discovery/loader.ts` loads them read-only.
+- [ ] AC3: `test/xml.test.ts` tests clean & malicious JetBrains XML fixtures (including secret redaction) and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+
+## Steps
+
+- [ ] Create `src/parsers/xml.ts` and extend `src/types.ts` with `'xml'` and `'jetbrains'` (AC1, AC2)
+- [ ] Wire JetBrains XML discovery and loading in `src/discovery/paths.ts` and `src/discovery/loader.ts` (AC2)
+- [ ] Add `test/xml.test.ts` and verify `typecheck`, `build`, and `test` (AC3)
+
+## Risks
+
+- Malformed XML or unescaped entities (`&amp;`, `&lt;`, `&quot;`, `&apos;`) could corrupt arguments or crash; handled by safe entity decoding and returning `parseError` in `loader.ts`.
+- Avoid literal secret prefixes in `test/xml.test.ts`; construct synthetic tokens via `.join('_')`.
+
+## Out of scope
+
+- Expanding policy presets and `0.8.0` release closeout (Phase 2).
+
+## Notes
+
+Milestone `0.8.0` Phase 1 executed via `/adw-loop with codex`.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
