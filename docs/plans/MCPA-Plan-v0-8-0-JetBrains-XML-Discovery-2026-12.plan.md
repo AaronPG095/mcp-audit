@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.8.0 JetBrains XML Discovery
 ticket: local://MCPA:MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2bc9f-f2fd-7960-83c1-0a157f4aef29
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: 15c906f653c1b6b1b999a1adba8e6af5d796ffb52fb97fa07ea90638554e715d
+pr: https://github.com/AaronPG095/mcp-audit/pull/23
 ---
 # v0.8.0 JetBrains XML Discovery
 
