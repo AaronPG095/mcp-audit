@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-28
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 21701c6352ad18c85dc0bfdc13ce75c9f64ba977
+reviewRevision: a90d1e3a610899f090dc20f18bc22f312506cfbf
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -25,10 +25,10 @@ reviewObservedSource: codex-exec
 reviewedBy: Codex
 reviewVerdict: warn
 reviewModel: gpt-6.3-astra
-reviewSession: 01a2bc9e-0743-74d3-93ee-f8e5dc94b3ef
+reviewSession: 01a2bc9f-f2fd-7960-83c1-0a157f4aef29
 reviewProvenance: codex-exec
 baseBranch: main
-reviewFingerprint: 4d7ec064432e2f56b001f59f37d614dd4e5b3ab915731d640b9ad7a054203954
+reviewFingerprint: 15c906f653c1b6b1b999a1adba8e6af5d796ffb52fb97fa07ea90638554e715d
 ---
 # v0.8.0 JetBrains XML Discovery
 
@@ -76,3 +76,4 @@ Milestone `0.8.0` Phase 1 executed via `/adw-loop with codex`.
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
 - 2026-12-28 12:25 UTC, Codex (review: block): Cross-platform discovery tests will fail on Ubuntu CI. XML character-reference validation also needs tightening. (model: gpt-6.3-astra)
 - 2026-12-28 12:27 UTC, Codex (review: warn): The previous blocking findings are addressed. Malformed entity handling remains a non-blocking parser correctness issue. [reviewer: 01a2bc9e-0743-74d3-93ee-f8e5dc94b3ef] (model: gpt-6.3-astra)
+- 2026-12-28 12:29 UTC, Codex (review: warn): The implementation substantially satisfies all three acceptance criteria. Malformed XML attribute validation remains a non-blocking correctness issue. [reviewer: 01a2bc9f-f2fd-7960-83c1-0a157f4aef29] (model: gpt-6.3-astra)
