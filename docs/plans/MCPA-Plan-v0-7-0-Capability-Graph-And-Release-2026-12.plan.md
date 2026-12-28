@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.7.0 Capability Graph And Release
 ticket: local://MCPA:MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2bc97-9487-71b2-9910-1fa03a46d469
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: d20c3d8edb0c13401e194df18152220610a9167b952538f75f3c8ccc78452adf
+pr: https://github.com/AaronPG095/mcp-audit/pull/22
 ---
 # v0.7.0 Capability Graph And Release
 
