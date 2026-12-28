@@ -1,0 +1,57 @@
+---
+title: Plan - Feature: v0.9.0 XML And Policy Hardening
+ticket: local://MCPA:MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12
+agent: Gemini
+---
+# v0.9.0 XML And Policy Hardening
+
+## Summary
+
+Resolve the remaining non-blocking review items from `v0.8.0`: harden JetBrains XML attribute parsing in `src/parsers/xml.ts` (reject unescaped `<` and duplicate attributes), strengthen policy threshold test coverage in `test/policy.test.ts` (INFO-only fixture under `zero-trust`, HIGH fixture under `readonly-audit`), advertise `zero-trust` and `readonly-audit` in `src/cli.ts` and `action.yml`, and mark the stale worktree/PR #7 backlog cleanup done in `docs/ROADMAP.md`.
+
+## Context
+
+- `src/parsers/xml.ts`: `readQuotedValue()` currently accepts unescaped `<`, and `parseAttributes()` silently overwrites duplicate attributes.
+- `test/policy.test.ts`: existing `zero-trust` / `readonly-audit` test upgrades `MCP-SC-003` to `HIGH`, which does not isolate the `INFO` vs `none` thresholds.
+- `src/cli.ts:41` and `action.yml:61`: still list only `strict-ci | local-dev`.
+- Stale worktree `codex/universal-v5-workflow-sync` and superseded PR #7 are already pruned/closed.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: `src/parsers/xml.ts` rejects unescaped `<` inside attribute values and duplicate attributes on the same element, with regression tests in `test/xml.test.ts`.
+- [ ] AC2: `test/policy.test.ts` verifies `zero-trust` fails (exit `1`) on a finding below `HIGH` (`INFO`/`MEDIUM` without severity upgrade) and `readonly-audit` exits `0` on a `HIGH` finding.
+- [ ] AC3: `src/cli.ts` and `action.yml` advertise `strict-ci | local-dev | zero-trust | readonly-audit`, `docs/ROADMAP.md` marks the backlog cleanup item done, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+
+## Steps
+
+- [ ] Harden XML attribute validation in `src/parsers/xml.ts` and add regression tests in `test/xml.test.ts` (AC1)
+- [ ] Strengthen threshold tests in `test/policy.test.ts` and update preset help text in `src/cli.ts` and `action.yml` (AC2, AC3)
+- [ ] Update `docs/ROADMAP.md` backlog item and verify `typecheck`, `build`, and `test` (AC3)
+
+## Risks
+
+- Existing valid XML configs with escaped `&lt;` must continue to decode properly; check `<` on the raw attribute slice before entity decoding.
+
+## Out of scope
+
+- Version bump to `0.9.0`, CI/CD trusted publishing documentation, and GitHub Release creation (Phase 2).
+
+## Notes
+
+Milestone `0.9.0` Phase 1 executed via `/adw-loop with codex`.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
