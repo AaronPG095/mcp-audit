@@ -13,6 +13,22 @@ agent: Gemini
 branch: feat/v0.8.0-policy-library-release
 worktree: MCP-Audit
 startedAt: 2026-12-28
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: 11fc44647b5421e025d0a9a037c2725ad3f73904
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: warn
+reviewSession: 01a2bca3-abf3-7fe3-9221-22bc1e1ae750
+reviewProvenance: codex-exec
+reviewModel: gpt-6.3-astra
+baseBranch: main
+reviewFingerprint: cbdeebe6332fd75d356850d211be554df2f4a374e31898f6d287f4f9d52e4807
 ---
 # v0.8.0 Policy Library And Release
 
@@ -59,3 +75,4 @@ Milestone `0.8.0` Phase 2 executed via `/adw-loop with codex`.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-28 12:33 UTC, Codex (review: warn): All three acceptance criteria are structurally satisfied. CLI threshold coverage and preset discoverability need minor improvements. [reviewer: 01a2bca3-abf3-7fe3-9221-22bc1e1ae750] (model: gpt-6.3-astra)
