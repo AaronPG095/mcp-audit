@@ -14,11 +14,10 @@
 - **Done when:** Domain-split modules preserve full test coverage and cross-server capability graphs render deterministically.
 
 #### Phase 1: Modular Rule Engine & Transport Split
-- [x] v0.7.0 Modular Rules And Inspector — `docs/plans/MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12.plan.md`
 
 #### Phase 2: Cross-Server Capability Graph & Release
 - [ ] v0.7.0 Capability Graph And Release — `docs/plans/MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12.plan.md`
-- [ ] v0.7.0 Modular Rules And Inspector *(in progress)* — `docs/plans/MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12.plan.md`
+- [x] v0.7.0 Modular Rules And Inspector — `docs/plans/MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12.plan.md`
 
 ## Upcoming Milestones
 

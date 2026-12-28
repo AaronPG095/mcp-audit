@@ -54,8 +54,8 @@ None
 
 ## Steps
 
-- [ ] Split `src/rules/staticRules.ts` into `src/rules/static/{helpers,secrets,supplyChain,network,privilege}.ts` (AC1)
-- [ ] Split `src/inspect/client.ts` into `src/inspect/{shared,stdio,http}.ts` (AC2)
+- [x] Split `src/rules/staticRules.ts` into `src/rules/static/{helpers,secrets,supplyChain,network,privilege}.ts` (AC1)
+- [x] Split `src/inspect/client.ts` into `src/inspect/{shared,stdio,http}.ts` (AC2)
 - [x] Verify `npm run typecheck`, `npm run build`, and `npm test` (AC3)
 
 ## Risks
