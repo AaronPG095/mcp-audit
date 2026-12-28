@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.7.0 Capability Graph And Release
 ticket: local://MCPA:MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12
 agent: Gemini
+branch: feat/v0.7.0-capability-graph
+worktree: MCP-Audit
+startedAt: 2026-12-28
 ---
 # v0.7.0 Capability Graph And Release
 
@@ -29,15 +32,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `src/graph/capabilityGraph.ts` builds a deterministic sorted `CapabilityGraph` (`nodes`, `edges`, `chains`) from `DiscoveredConfig[]` and optional `ServerInspectionResult[]`, detecting multi-server `read` → `exfil`/`exec` chains (and `read` → `transform` → `exfil`/`exec` when transform servers exist).
-- [ ] AC2: `renderCapabilityGraphMermaid` outputs valid deterministic Mermaid `flowchart LR` markup with sanitized node IDs and labels, and `mcp-audit graph [--format mermaid|json]` emits the graph cleanly.
-- [ ] AC3: `test/capabilityGraph.test.ts` verifies deterministic ordering, chain detection, clean single-capability configs (0 chains), Mermaid output, and CLI `graph` command; `package.json`, `package-lock.json`, `TOOL_VERSION`, `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md` reflect `0.7.0`, and `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` pass with zero runtime dependencies.
+- [x] AC1: `src/graph/capabilityGraph.ts` builds a deterministic sorted `CapabilityGraph` (`nodes`, `edges`, `chains`) from `DiscoveredConfig[]` and optional `ServerInspectionResult[]`, detecting multi-server `read` → `exfil`/`exec` chains (and `read` → `transform` → `exfil`/`exec` when transform servers exist). verified(cmd): `npm test` exit 0 @bd42d88
+- [x] AC2: `renderCapabilityGraphMermaid` outputs valid deterministic Mermaid `flowchart LR` markup with sanitized node IDs and labels, and `mcp-audit graph [--format mermaid|json]` emits the graph cleanly. verified(cmd): `npm test` exit 0 @bd42d88
+- [x] AC3: `test/capabilityGraph.test.ts` verifies deterministic ordering, chain detection, clean single-capability configs (0 chains), Mermaid output, and CLI `graph` command; `package.json`, `package-lock.json`, `TOOL_VERSION`, `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md` reflect `0.7.0`, and `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` pass with zero runtime dependencies. verified(cmd): `npm test` exit 0 @bd42d88
 
 ## Steps
 
-- [ ] Create `src/graph/capabilityGraph.ts` with deterministic graph builder and Mermaid renderer (AC1, AC2)
-- [ ] Add `graph` command to `src/cli.ts` and add `test/capabilityGraph.test.ts` (AC2, AC3)
-- [ ] Bump to `0.7.0`, sync `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md`, and verify `typecheck`, `build`, `test`, and `npm pack --dry-run` (AC3)
+- [x] Create `src/graph/capabilityGraph.ts` with deterministic graph builder and Mermaid renderer (AC1, AC2)
+- [x] Add `graph` command to `src/cli.ts` and add `test/capabilityGraph.test.ts` (AC2, AC3)
+- [x] Bump to `0.7.0`, sync `CHANGELOG.md`, `ARCHITECTURE.md`, and `docs/ROADMAP.md`, and verify `typecheck`, `build`, `test`, and `npm pack --dry-run` (AC3)
 
 ## Risks
 

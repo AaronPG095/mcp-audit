@@ -4,6 +4,14 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-28
+
+### Added
+- Cross-server capability graph (`src/graph/capabilityGraph.ts`) detecting `read` → `transform` → `exfil`/`exec` chains with `mcp-audit graph [--format mermaid|json]`.
+
+### Changed
+- Modularized `src/rules/staticRules.ts` into `src/rules/static/{helpers,secrets,supplyChain,network,privilege}.ts` and `src/inspect/client.ts` into `src/inspect/{shared,stdio,http}.ts` (PR #21).
+
 ## [0.6.0] — 2026-12-27
 
 ### Added

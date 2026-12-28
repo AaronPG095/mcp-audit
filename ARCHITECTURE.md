@@ -11,9 +11,8 @@ CLI (src/cli.ts)
         │     Resolves repo-local & OS-specific global client paths (Windows/macOS/Linux, incl. Windsurf, Zed, Cline, Roo Code)
         ├─> Loader & Parsers (src/discovery/loader.ts, src/parsers/jsonc.ts, src/parsers/toml.ts)
         │     Reads JSON, JSONC, and TOML read-only (incl. Zed context_servers) and normalizes into McpServerConfig[]
-        ├─> Static Rule Engine (src/rules/staticRules.ts, src/rules/redact.ts)
-        │     Evaluates ServerRule[] and ConfigRule[] (MCP-SEC-001, MCP-SC-001..003,
-        │     MCP-NET-001, MCP-PRIV-001..004) with mandatory secret redaction
+        ├─> Static Rule Engine (src/rules/staticRules.ts -> src/rules/static/*, src/rules/redact.ts)
+        │     Domain-split helpers, secrets, supplyChain, network, privilege rules with mandatory secret redaction
         └─> Reporters (src/reporters/terminal.ts, src/reporters/json.ts)
               Formats deterministic terminal or JSON output and computes CI exit code
 ```
@@ -24,7 +23,7 @@ CLI (src/cli.ts)
 CLI (scan --inspect | lock | diff)
   └─> Engine (src/engine.ts: runAudit)
         ├─> Static Pipeline (same as Milestone 1)
-        ├─> Read-Only Inspector (src/inspect/client.ts)
+        ├─> Read-Only Inspector (src/inspect/client.ts -> src/inspect/{shared,stdio,http}.ts)
         │     Stdio (child_process) & Streamable HTTP/SSE (fetch)
         │     Structurally restricted to: initialize, notifications/initialized, tools/list, resources/list, prompts/list
         ├─> Dynamic Rule Engine (src/rules/dynamicRules.ts)
@@ -35,6 +34,8 @@ CLI (scan --inspect | lock | diff)
         │     Scoped, justified, optionally expiring waivers via .mcp-audit-ignore.json
         ├─> Policy Presets (src/policy/policy.ts)
         │     Built-in strict-ci / local-dev presets or custom policy JSON (--policy)
+        ├─> Capability Graph (src/graph/capabilityGraph.ts)
+        │     Deterministic cross-server read -> transform -> exfil/exec chains & Mermaid export (mcp-audit graph)
         └─> Schema Lockfile, Drift & Offline Comparison (src/lockfile/lockfile.ts, src/lockfile/compare.ts)
               Canonical SHA-256 hashes in mcp-audit.lock.json; MCP-DRIFT-001 on rug-pull/schema drift; offline snapshot compare
 ```
