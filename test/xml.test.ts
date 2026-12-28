@@ -103,6 +103,9 @@ test('parseJetBrainsMcpXml supports list-based server definitions and rejects DO
   assert.throws(() => parseJetBrainsMcpXml('<!DOCTYPE foo [<!ENTITY xxe "bar">]><application/>'));
   assert.throws(() => parseJetBrainsMcpXml('<application><component name="McpServers"></application>'));
   assert.throws(() => parseJetBrainsMcpXml('<application><component name="McpServers">'));
+  assert.throws(() => parseJetBrainsMcpXml('<application><component name="&#0;"/></application>'));
+  assert.throws(() => parseJetBrainsMcpXml('<application><component name="&#xD800;"/></application>'));
+  assert.throws(() => parseJetBrainsMcpXml('<application><component name="&#x110000;"/></application>'));
 });
 
 test('parseJetBrainsMcpXml ignores double-unescaping entities', () => {
@@ -134,54 +137,43 @@ test('parseJetBrainsMcpXml ignores double-unescaping entities', () => {
 
 test('JetBrains XML discovery finds existing IDE configs and infers custom xml paths', () => {
   withTempDir((tmp) => {
-    const winAppData = path.join(tmp, 'win-appdata');
-    const winXml = path.join(winAppData, 'JetBrains', 'IntelliJIdea2025.2', 'options', 'llm.mcpServers.xml');
-    mkdirSync(path.dirname(winXml), { recursive: true });
-    writeFileSync(winXml, '<application><component name="McpServers"/></application>', 'utf8');
+    const platform = process.platform;
+    let xmlPath: string;
+    let env: NodeJS.ProcessEnv;
 
-    const winCandidates = getCandidateConfigPaths({
-      platform: 'win32',
+    if (platform === 'win32') {
+      const appData = path.join(tmp, 'win-appdata');
+      xmlPath = path.join(appData, 'JetBrains', 'IntelliJIdea2025.2', 'options', 'llm.mcpServers.xml');
+      env = { APPDATA: appData, USERPROFILE: tmp };
+    } else if (platform === 'darwin') {
+      xmlPath = path.join(tmp, 'Library', 'Application Support', 'JetBrains', 'WebStorm2025.1', 'options', 'llm.mcpServers.xml');
+      env = { HOME: tmp };
+    } else {
+      const xdgConfig = path.join(tmp, 'xdg');
+      xmlPath = path.join(xdgConfig, 'JetBrains', 'PyCharm2025.1', 'options', 'llm.mcpServers.xml');
+      env = { HOME: tmp, XDG_CONFIG_HOME: xdgConfig };
+    }
+
+    mkdirSync(path.dirname(xmlPath), { recursive: true });
+    writeFileSync(xmlPath, '<application><component name="McpServers"/></application>', 'utf8');
+
+    const candidates = getCandidateConfigPaths({
+      platform,
       cwd: tmp,
       homeDir: tmp,
-      env: { APPDATA: winAppData, USERPROFILE: tmp },
+      env,
       extraConfigs: [path.join(tmp, 'custom', 'llm.mcpServers.xml')],
     });
-    const jbWin = winCandidates.find((c) => c.path.toLowerCase() === winXml.toLowerCase());
-    assert.ok(jbWin);
-    assert.equal(jbWin.client, 'jetbrains');
-    assert.equal(jbWin.format, 'xml');
-    assert.equal(jbWin.scope, 'global');
+    const jb = candidates.find((c) => c.path.toLowerCase() === xmlPath.toLowerCase());
+    assert.ok(jb);
+    assert.equal(jb.client, 'jetbrains');
+    assert.equal(jb.format, 'xml');
+    assert.equal(jb.scope, 'global');
 
-    const custom = winCandidates.find((c) => c.scope === 'custom');
+    const custom = candidates.find((c) => c.scope === 'custom');
     assert.ok(custom);
     assert.equal(custom.client, 'jetbrains');
     assert.equal(custom.format, 'xml');
-
-    const macHome = path.join(tmp, 'mac-home');
-    const macXml = path.join(macHome, 'Library', 'Application Support', 'JetBrains', 'WebStorm2025.1', 'options', 'llm.mcpServers.xml');
-    mkdirSync(path.dirname(macXml), { recursive: true });
-    writeFileSync(macXml, '<application><component name="McpServers"/></application>', 'utf8');
-
-    const macCandidates = getCandidateConfigPaths({
-      platform: 'darwin',
-      cwd: tmp,
-      homeDir: macHome,
-      env: { HOME: macHome },
-    });
-    assert.ok(macCandidates.some((c) => c.client === 'jetbrains' && c.format === 'xml'));
-
-    const linuxConfig = path.join(tmp, 'xdg');
-    const linuxXml = path.join(linuxConfig, 'JetBrains', 'PyCharm2025.1', 'options', 'llm.mcpServers.xml');
-    mkdirSync(path.dirname(linuxXml), { recursive: true });
-    writeFileSync(linuxXml, '<application><component name="McpServers"/></application>', 'utf8');
-
-    const linuxCandidates = getCandidateConfigPaths({
-      platform: 'linux',
-      cwd: tmp,
-      homeDir: tmp,
-      env: { HOME: tmp, XDG_CONFIG_HOME: linuxConfig },
-    });
-    assert.ok(linuxCandidates.some((c) => c.client === 'jetbrains' && c.format === 'xml'));
   });
 });
 

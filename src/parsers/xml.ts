@@ -27,7 +27,14 @@ function decodeXmlEntities(input: string): string {
       default: {
         const isHex = entity.startsWith('#x');
         const codePoint = Number.parseInt(isHex ? entity.slice(2) : entity.slice(1), isHex ? 16 : 10);
-        if (!Number.isFinite(codePoint) || codePoint < 0 || codePoint > 0x10ffff) {
+        const isValidXmlChar =
+          codePoint === 0x09 ||
+          codePoint === 0x0a ||
+          codePoint === 0x0d ||
+          (codePoint >= 0x20 && codePoint <= 0xd7ff) ||
+          (codePoint >= 0xe000 && codePoint <= 0xfffd) ||
+          (codePoint >= 0x10000 && codePoint <= 0x10ffff);
+        if (!Number.isFinite(codePoint) || !isValidXmlChar) {
           throw new Error(`Invalid XML character entity: &${entity};`);
         }
         return String.fromCodePoint(codePoint);

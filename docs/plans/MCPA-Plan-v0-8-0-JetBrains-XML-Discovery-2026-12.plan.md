@@ -13,6 +13,18 @@ agent: Gemini
 branch: feat/v0.8.0-jetbrains-xml-discovery
 worktree: MCP-Audit
 startedAt: 2026-12-28
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: ff3bed8cf1845fe5151165e7be9626e67e872e85
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: block
+reviewModel: gpt-6.3-astra
 ---
 # v0.8.0 JetBrains XML Discovery
 
@@ -58,3 +70,4 @@ Milestone `0.8.0` Phase 1 executed via `/adw-loop with codex`.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-28 12:25 UTC, Codex (review: block): Cross-platform discovery tests will fail on Ubuntu CI. XML character-reference validation also needs tightening. (model: gpt-6.3-astra)
