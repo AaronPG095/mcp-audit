@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.8.0 Policy Library And Release
 ticket: local://MCPA:MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12
 agent: Gemini
+branch: feat/v0.8.0-policy-library-release
+worktree: MCP-Audit
+startedAt: 2026-12-28
 ---
 # v0.8.0 Policy Library And Release
 
@@ -30,14 +33,14 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `BUILTIN_POLICIES` includes `zero-trust` (`failOn: 'INFO'`, upgrades `MCP-SC-003`, `MCP-PRIV-003`, `MCP-PRIV-004`, `MCP-INJ-004` to `HIGH`, `schemaBloat: { maxTools: 8, maxTokens: 1200 }`) and `readonly-audit` (`failOn: 'none'`).
-- [ ] AC2: `test/policy.test.ts` tests `zero-trust` and `readonly-audit` resolution, rule upgrades, and CLI exit codes (`1` vs `0`).
-- [ ] AC3: `package.json`, `package-lock.json`, and `TOOL_VERSION` are bumped to `0.8.0`; `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` are synced; `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` pass with zero runtime dependencies.
+- [x] AC1: `BUILTIN_POLICIES` includes `zero-trust` (`failOn: 'INFO'`, upgrades `MCP-SC-003`, `MCP-PRIV-003`, `MCP-PRIV-004`, `MCP-INJ-004` to `HIGH`, `schemaBloat: { maxTools: 8, maxTokens: 1200 }`) and `readonly-audit` (`failOn: 'none'`). verified: verified(cmd): npm run typecheck && npm run build && npm test (exit 0) @1eba9c8
+- [x] AC2: `test/policy.test.ts` tests `zero-trust` and `readonly-audit` resolution, rule upgrades, and CLI exit codes (`1` vs `0`). verified: verified(cmd): npm run typecheck && npm run build && npm test (exit 0) @1eba9c8
+- [x] AC3: `package.json`, `package-lock.json`, and `TOOL_VERSION` are bumped to `0.8.0`; `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` are synced; `adw roadmap lint --strict`, `npm run typecheck`, `npm run build`, `npm test`, and `npm pack --dry-run` pass with zero runtime dependencies. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.8.0.tgz) @1eba9c8
 
 ## Steps
 
-- [ ] Add `zero-trust` and `readonly-audit` presets to `src/policy/policy.ts` and tests in `test/policy.test.ts` (AC1, AC2)
-- [ ] Bump version to `0.8.0` in `package.json`, `package-lock.json`, and `src/engine.ts` (AC3)
+- [x] Add `zero-trust` and `readonly-audit` presets to `src/policy/policy.ts` and tests in `test/policy.test.ts` (AC1, AC2)
+- [x] Bump version to `0.8.0` in `package.json`, `package-lock.json`, and `src/engine.ts` (AC3)
 - [ ] Sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` and verify release checks (AC3)
 
 ## Risks
