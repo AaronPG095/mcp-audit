@@ -10,7 +10,7 @@ import { evaluateSchemaTokenBloat } from '../src/rules/dynamicRules.js';
 import type { DiscoveredConfig, ServerInspectionResult } from '../src/types.js';
 
 describe('Policy presets (--policy)', () => {
-  it('resolves built-in strict-ci and local-dev presets', () => {
+  it('resolves built-in strict-ci, local-dev, zero-trust, and readonly-audit presets', () => {
     const strict = resolvePolicy('strict-ci', process.cwd());
     assert.equal(strict.failOn, 'MEDIUM');
     assert.equal(strict.rules?.['MCP-SC-003']?.severity, 'HIGH');
@@ -19,6 +19,17 @@ describe('Policy presets (--policy)', () => {
     const local = resolvePolicy('local-dev', process.cwd());
     assert.equal(local.failOn, 'CRITICAL');
     assert.equal(local.rules?.['MCP-PERF-001']?.disabled, true);
+
+    const zeroTrust = resolvePolicy('zero-trust', process.cwd());
+    assert.equal(zeroTrust.failOn, 'INFO');
+    assert.equal(zeroTrust.rules?.['MCP-SC-003']?.severity, 'HIGH');
+    assert.equal(zeroTrust.rules?.['MCP-PRIV-003']?.severity, 'HIGH');
+    assert.equal(zeroTrust.rules?.['MCP-PRIV-004']?.severity, 'HIGH');
+    assert.equal(zeroTrust.rules?.['MCP-INJ-004']?.severity, 'HIGH');
+    assert.deepEqual(zeroTrust.schemaBloat, { maxTools: 8, maxTokens: 1200 });
+
+    const readonly = resolvePolicy('readonly-audit', process.cwd());
+    assert.equal(readonly.failOn, 'none');
   });
 
   it('strict-ci upgrades MCP-SC-003 to HIGH and fails CLI even with default fail-on', async () => {
@@ -156,5 +167,54 @@ describe('Policy presets (--policy)', () => {
 
     assert.equal(evaluateSchemaTokenBloat(insp, cfg).length, 0);
     assert.equal(evaluateSchemaTokenBloat(insp, cfg, { maxTools: 3 }).length, 1);
+  });
+
+  it('zero-trust fails on INFO/MEDIUM findings while readonly-audit exits 0', async () => {
+    const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'mcp-audit-policy-zt-'));
+    try {
+      writeFileSync(
+        path.join(tmpDir, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            wrapper: { command: 'bash', args: ['-c', 'node server.js'] },
+          },
+        }),
+        'utf8',
+      );
+
+      const zt = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--policy',
+        'zero-trust',
+        '--format',
+        'json',
+      ]);
+      assert.equal(zt.exitCode, 1);
+      const ztParsed = JSON.parse(zt.stdout) as {
+        appliedPolicy: string;
+        findings: Array<{ ruleId: string; severity: string }>;
+      };
+      assert.equal(ztParsed.appliedPolicy, 'zero-trust');
+      assert.equal(ztParsed.findings[0]?.severity, 'HIGH');
+
+      const ro = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--policy',
+        'readonly-audit',
+        '--format',
+        'json',
+      ]);
+      assert.equal(ro.exitCode, 0);
+      const roParsed = JSON.parse(ro.stdout) as { appliedPolicy: string };
+      assert.equal(roParsed.appliedPolicy, 'readonly-audit');
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

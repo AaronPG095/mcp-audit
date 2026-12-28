@@ -4,6 +4,12 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-28
+
+### Added
+- Zero-dependency JetBrains AI Assistant XML config parser (`src/parsers/xml.ts`) and cross-platform discovery for `options/llm.mcpServers.xml` with strict entity/DOCTYPE validation (PR #23).
+- Built-in `zero-trust` and `readonly-audit` policy presets (`--policy zero-trust | readonly-audit`) in `src/policy/policy.ts`.
+
 ## [0.7.0] — 2026-12-28
 
 ### Added

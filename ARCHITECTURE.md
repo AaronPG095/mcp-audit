@@ -8,9 +8,9 @@
 CLI (src/cli.ts)
   └─> Engine (src/engine.ts)
         ├─> Discovery (src/discovery/paths.ts)
-        │     Resolves repo-local & OS-specific global client paths (Windows/macOS/Linux, incl. Windsurf, Zed, Cline, Roo Code)
-        ├─> Loader & Parsers (src/discovery/loader.ts, src/parsers/jsonc.ts, src/parsers/toml.ts)
-        │     Reads JSON, JSONC, and TOML read-only (incl. Zed context_servers) and normalizes into McpServerConfig[]
+        │     Resolves repo-local & OS-specific global client paths (Windows/macOS/Linux, incl. Windsurf, Zed, Cline, Roo Code, JetBrains AI XML)
+        ├─> Loader & Parsers (src/discovery/loader.ts, src/parsers/jsonc.ts, src/parsers/toml.ts, src/parsers/xml.ts)
+        │     Reads JSON, JSONC, TOML, and JetBrains XML read-only (incl. Zed context_servers) and normalizes into McpServerConfig[]
         ├─> Static Rule Engine (src/rules/staticRules.ts -> src/rules/static/*, src/rules/redact.ts)
         │     Domain-split helpers, secrets, supplyChain, network, privilege rules with mandatory secret redaction
         └─> Reporters (src/reporters/terminal.ts, src/reporters/json.ts)
@@ -33,7 +33,7 @@ CLI (scan --inspect | lock | diff)
         ├─> Baseline Suppressions (src/ignore/ignore.ts)
         │     Scoped, justified, optionally expiring waivers via .mcp-audit-ignore.json
         ├─> Policy Presets (src/policy/policy.ts)
-        │     Built-in strict-ci / local-dev presets or custom policy JSON (--policy)
+        │     Built-in strict-ci / local-dev / zero-trust / readonly-audit presets or custom policy JSON (--policy)
         ├─> Capability Graph (src/graph/capabilityGraph.ts)
         │     Deterministic cross-server read -> transform -> exfil/exec chains & Mermaid export (mcp-audit graph)
         └─> Schema Lockfile, Drift & Offline Comparison (src/lockfile/lockfile.ts, src/lockfile/compare.ts)
@@ -50,7 +50,7 @@ AuditResult
   ├─> src/reporters/markdown.ts     GitHub-flavored Markdown report for PR comments
   └─> src/reporters/remediation.ts  Findings-only remediation report (Markdown or JSON via --remediation)
 
-CI & Packaging (v0.6.0)
+CI & Packaging (v0.8.0)
   ├─> action.yml                  Composite GitHub Action with optional upload-sarif & policy
   ├─> .github/workflows/ci.yml    Cross-OS (ubuntu-latest, windows-latest) typecheck, build, test
   ├─> .github/workflows/release.yml OIDC trusted npm publishing on v* tags (npm >= 11.5.1, --provenance)
