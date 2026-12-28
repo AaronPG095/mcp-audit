@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.0 Governance Docs And Release
 ticket: local://MCPA:MCPA-Plan-v0-9-0-Governance-Docs-And-Release-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: df0a616c38c9f4c758b8c4c3c7c78897bc4de43d7682e5adcbc8925d51f601f1
+pr: https://github.com/AaronPG095/mcp-audit/pull/26
 ---
 # v0.9.0 Governance Docs And Release
 
