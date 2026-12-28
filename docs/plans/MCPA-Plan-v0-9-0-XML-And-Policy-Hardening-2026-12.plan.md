@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.0 XML And Policy Hardening
 ticket: local://MCPA:MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12
 agent: Gemini
+branch: fix/v0.9.0-xml-and-policy-hardening
+worktree: MCP-Audit
+startedAt: 2026-12-28
 ---
 # v0.9.0 XML And Policy Hardening
 
@@ -30,15 +33,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `src/parsers/xml.ts` rejects unescaped `<` inside attribute values and duplicate attributes on the same element, with regression tests in `test/xml.test.ts`.
-- [ ] AC2: `test/policy.test.ts` verifies `zero-trust` fails (exit `1`) on a finding below `HIGH` (`INFO`/`MEDIUM` without severity upgrade) and `readonly-audit` exits `0` on a `HIGH` finding.
-- [ ] AC3: `src/cli.ts` and `action.yml` advertise `strict-ci | local-dev | zero-trust | readonly-audit`, `docs/ROADMAP.md` marks the backlog cleanup item done, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies.
+- [x] AC1: `src/parsers/xml.ts` rejects unescaped `<` inside attribute values and duplicate attributes on the same element, with regression tests in `test/xml.test.ts`. verified: verified(cmd): npm run typecheck && npm run build && npm test (59/59 pass) @684cb2b
+- [x] AC2: `test/policy.test.ts` verifies `zero-trust` fails (exit `1`) on a finding below `HIGH` (`INFO`/`MEDIUM` without severity upgrade) and `readonly-audit` exits `0` on a `HIGH` finding. verified: verified(cmd): npm run typecheck && npm run build && npm test (59/59 pass) @684cb2b
+- [x] AC3: `src/cli.ts` and `action.yml` advertise `strict-ci | local-dev | zero-trust | readonly-audit`, `docs/ROADMAP.md` marks the backlog cleanup item done, and `npm run typecheck`, `npm run build`, and `npm test` pass with zero runtime dependencies. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test (59/59 pass) @684cb2b
 
 ## Steps
 
-- [ ] Harden XML attribute validation in `src/parsers/xml.ts` and add regression tests in `test/xml.test.ts` (AC1)
-- [ ] Strengthen threshold tests in `test/policy.test.ts` and update preset help text in `src/cli.ts` and `action.yml` (AC2, AC3)
-- [ ] Update `docs/ROADMAP.md` backlog item and verify `typecheck`, `build`, and `test` (AC3)
+- [x] Harden XML attribute validation in `src/parsers/xml.ts` and add regression tests in `test/xml.test.ts` (AC1)
+- [x] Strengthen threshold tests in `test/policy.test.ts` and update preset help text in `src/cli.ts` and `action.yml` (AC2, AC3)
+- [x] Update `docs/ROADMAP.md` backlog item and verify `typecheck`, `build`, and `test` (AC3)
 
 ## Risks
 
