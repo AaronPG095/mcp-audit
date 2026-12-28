@@ -13,6 +13,22 @@ agent: Gemini
 branch: feat/v0.9.0-governance-docs-and-release
 worktree: MCP-Audit
 startedAt: 2026-12-28
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: fbd4b5c39ced6922db6bfa1630082c87e2e7da75
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: pass
+reviewSession: 01a2bd23-a4d7-72a0-a3c1-547487081965
+reviewProvenance: codex-exec
+reviewModel: gpt-6.3-astra
+baseBranch: main
+reviewFingerprint: df0a616c38c9f4c758b8c4c3c7c78897bc4de43d7682e5adcbc8925d51f601f1
 ---
 # v0.9.0 Governance Docs And Release
 
@@ -57,3 +73,4 @@ Milestone `0.9.0` Phase 2 executed via `/adw-loop with codex`.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-28 14:53 UTC, Codex (review: pass): AC1 and AC2 are satisfied. Version metadata, zero runtime dependencies, release documentation, and Trusted Publisher settings align with the workflow. AC3 relies on the caller’s recorded verification, as requested. No blocking findings. [reviewer: 01a2bd23-a4d7-72a0-a3c1-547487081965] (model: gpt-6.3-astra)
