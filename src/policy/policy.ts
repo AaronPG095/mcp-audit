@@ -38,6 +38,26 @@ export const BUILTIN_POLICIES: Record<string, PolicyConfig> = {
       maxTokens: 6000,
     },
   },
+  'zero-trust': {
+    version: 1,
+    name: 'zero-trust',
+    failOn: 'INFO',
+    rules: {
+      'MCP-SC-003': { severity: 'HIGH' },
+      'MCP-PRIV-003': { severity: 'HIGH' },
+      'MCP-PRIV-004': { severity: 'HIGH' },
+      'MCP-INJ-004': { severity: 'HIGH' },
+    },
+    schemaBloat: {
+      maxTools: 8,
+      maxTokens: 1200,
+    },
+  },
+  'readonly-audit': {
+    version: 1,
+    name: 'readonly-audit',
+    failOn: 'none',
+  },
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

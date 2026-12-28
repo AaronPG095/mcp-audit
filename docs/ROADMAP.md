@@ -2,32 +2,27 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.7.0
-- **Active milestone:** 0.8.0
+- **Latest shipped:** 0.8.0
+- **Active milestone:** 0.9.0
 
 ## Active Milestone
 
-### 0.8.0 — Ecosystem Integrations & Policy Governance
-- **Status:** In Progress
-- **Goal:** Add JetBrains AI Assistant XML discovery (`options/llm.mcpServers.xml`) and expand the built-in policy preset library (`zero-trust`, `readonly-audit`).
-- **Depends on:** 0.7.0
-- **Done when:** JetBrains XML parser + discovery and new policy presets pass clean and malicious fixture suites with zero runtime dependencies and `0.8.0` is released.
-
-#### Phase 1: JetBrains AI Assistant XML Discovery
-- [x] v0.8.0 JetBrains XML Discovery — `docs/plans/MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12.plan.md`
-
-#### Phase 2: Policy Library & Release
-- [ ] v0.8.0 Policy Library And Release — `docs/plans/MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12.plan.md`
-
-## Upcoming Milestones
-
 ### 0.9.0 — Community Readiness & Extended Governance
-- **Status:** Planned
+- **Status:** In Progress
 - **Goal:** Stabilize ecosystem integrations and harden CI/CD publishing guidance with zero runtime dependencies.
 - **Depends on:** 0.8.0
 - **Done when:** All integration tests pass on Windows and Linux and release documentation is current.
 
+## Upcoming Milestones
+
+None yet.
+
 ## Recently Shipped
+
+### 0.8.0 — Ecosystem Integrations & Policy Governance
+- **Status:** Shipped
+- [x] v0.8.0 JetBrains XML Discovery — `docs/plans/MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12.plan.md` (PR #23)
+- [x] v0.8.0 Policy Library And Release — `docs/plans/MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12.plan.md`
 
 ### 0.7.0 — Modular Rule Engine & Cross-Server Capability Graph (Era 3)
 - **Status:** Shipped
