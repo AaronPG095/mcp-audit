@@ -1,0 +1,59 @@
+---
+title: Plan - Feature: v0.9.1 Inspector Completeness And Release
+ticket: local://MCPA:MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12
+agent: Gemini
+---
+# v0.9.1 Inspector Completeness And Release
+
+## Summary
+
+Complete Stabilization Era `0.9.1`: paginate `tools/list`, `resources/list`, and `prompts/list` consistently on both stdio and HTTP transports with truncation tracking, replace hardcoded `clientInfo.version: '0.2.0'` with `0.9.1`, enforce explicit `--inspect` for `scan --lockfile`, sync `THREAT_MODEL.md` and release docs, archive merged `v0.5.1`–`v0.9.0` plans, and bump/release `v0.9.1`.
+
+## Context
+
+- `src/inspect/http.ts:134` reads only 1 page per list; `src/inspect/stdio.ts:198` paginates `tools/list` only and silently stops after `MAX_PAGINATION_PAGES`.
+- `src/inspect/http.ts:114` and `src/inspect/stdio.ts:177` advertise `clientInfo.version: '0.2.0'`.
+- `src/engine.ts:224`: `if (options.inspect || options.lockfilePath)` spawns servers on `scan --lockfile` without `--inspect`.
+- `THREAT_MODEL.md` omits Windsurf, Zed, Cline, Roo Code, JetBrains XML parser, Markdown/Remediation reporters, and best-effort CLI-arg redaction boundary.
+- 10 merged plans (`v0.5.1`–`v0.9.0`) remain in `docs/plans/` rather than `docs/plans/archive/2026-12/`.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: Shared `paginateList()` in `src/inspect/shared.ts` paginates `tools/list`, `resources/list`, and `prompts/list` on both `stdio.ts` and `http.ts`, records `truncatedLists` when hitting `MAX_PAGINATION_PAGES`, and sends `TOOL_VERSION` (`0.9.1`) in `initialize`.
+- [ ] AC2: `scan --lockfile` without `--inspect` fails with a clear usage error (exit `2`) instead of implicitly spawning configured servers; regression tests cover pagination, truncation, client version, and opt-in enforcement.
+- [ ] AC3: `THREAT_MODEL.md`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `docs/ROADMAP.md` are synced to `0.9.1`, merged `v0.5.1`–`v0.9.0` plans are archived to `docs/plans/archive/2026-12/`, `package.json`/`package-lock.json`/`TOOL_VERSION` are bumped to `0.9.1`, and `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` pass.
+
+## Steps
+
+- [ ] Add `paginateList()`, `truncatedLists`, and `TOOL_VERSION` handshake in `src/inspect/{shared,stdio,http}.ts` and `src/types.ts` (AC1)
+- [ ] Require `--inspect` for `scan --lockfile` in `src/engine.ts` and add regression tests (AC2)
+- [ ] Sync `THREAT_MODEL.md`/`README.md`/`ARCHITECTURE.md`/`CHANGELOG.md`/`docs/ROADMAP.md`, archive merged plans, bump to `0.9.1`, and verify all checks (AC3)
+
+## Risks
+
+- Moving archived plans must update links in `docs/ROADMAP.md` so `adw roadmap lint --strict` passes with zero errors.
+- Avoid circular import between `src/engine.ts` and `src/inspect/*` by putting `TOOL_VERSION = '0.9.1'` in `src/version.ts` (re-exported by `src/engine.ts`).
+
+## Out of scope
+
+- Refactoring `src/discovery/paths.ts` / `src/rules/dynamicRules.ts` (deferred until after `GREEN` re-audit gate).
+
+## Notes
+
+Stabilization Era `0.9.1` Phase 2 executed via `/adw-loop`.
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
