@@ -77,6 +77,14 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         '--token',
         '$not...34',
       ]);
+      assert.deepEqual(redactArgs(['-token', 'opaqueCredentialValue1234']), [
+        '-token',
+        'opaq...34',
+      ]);
+      assert.deepEqual(redactArgs(['--env', 'API_TOKEN=opaqueCredentialValue1234']), [
+        '--env',
+        'API_TOKEN=opaq...34',
+      ]);
 
       // npx --token opaqueCredential must NOT treat credential as the package name
       writeFileSync(

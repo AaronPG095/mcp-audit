@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type {
   AuditLockfile,
@@ -113,7 +113,15 @@ export function buildLockfile(
 }
 
 export function writeLockfile(lockfilePath: string, lockfile: AuditLockfile): void {
-  writeFileSync(lockfilePath, `${JSON.stringify(lockfile, null, 2)}\n`, 'utf8');
+  const payload = `${JSON.stringify(lockfile, null, 2)}\n`;
+  const tmpPath = `${lockfilePath}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`;
+  writeFileSync(tmpPath, payload, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+  try {
+    renameSync(tmpPath, lockfilePath);
+  } catch (err) {
+    rmSync(tmpPath, { force: true });
+    throw err;
+  }
 }
 
 export function readLockfile(lockfilePath: string): AuditLockfile {

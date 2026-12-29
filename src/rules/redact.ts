@@ -59,11 +59,20 @@ export function redactSecretsInText(input: string): string {
   });
 
   out = out.replace(
-    /(--[A-Za-z0-9_-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_-]*(?:=|\s+))("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    /(--?[A-Za-z0-9_-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_-]*(?:=|\s+))("[^"]*"|'[^']*'|[^\s"']+)/gi,
     (full, flagPrefix: string, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
       return `${flagPrefix}${redactSecret(stripped)}`;
+    },
+  );
+
+  out = out.replace(
+    /\b([A-Za-z_][A-Za-z0-9_]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    (full, keyName: string, val: string) => {
+      const stripped = val.replace(/^['"]|['"]$/g, '');
+      if (isEnvReferenceValue(stripped)) return full;
+      return `${keyName}=${redactSecret(stripped)}`;
     },
   );
 
@@ -84,18 +93,18 @@ export function redactArgs(args: string[]): string[] {
       continue;
     }
 
-    if (/^--[A-Za-z0-9_-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
+    if (/^--?[A-Za-z0-9_-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
       out.push(arg);
       redactNext = true;
       continue;
     }
 
     const eqIdx = arg.indexOf('=');
-    if (eqIdx > 0 && arg.startsWith('--')) {
-      const flagName = arg.slice(0, eqIdx);
+    if (eqIdx > 0) {
+      const keyOrFlag = arg.slice(0, eqIdx);
       const val = arg.slice(eqIdx + 1);
-      if (SECRET_KEY_NAME_REGEX.test(flagName)) {
-        out.push(`${flagName}=${isEnvReferenceValue(val) ? val : redactSecret(val)}`);
+      if (SECRET_KEY_NAME_REGEX.test(keyOrFlag)) {
+        out.push(`${keyOrFlag}=${isEnvReferenceValue(val) ? val : redactSecret(val)}`);
         continue;
       }
     }
