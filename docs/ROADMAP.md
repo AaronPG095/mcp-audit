@@ -2,22 +2,12 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.9.0
-- **Active milestone:** 0.9.1
+- **Latest shipped:** 0.9.1
+- **Active milestone:** None
 
 ## Active Milestone
 
-### 0.9.1 — Stabilization & Hardening Era (GREEN Re-Audit Gate)
-- **Status:** In Progress
-- **Goal:** Clear all P0/P1 findings from the v0.9.0 Codex repo-health audit (report-wide secret redaction, lockfile safety, inspector completeness, THREAT_MODEL.md sync, and plan archiving) with zero new feature surface area.
-- **Depends on:** 0.9.0
-- **Done when:** All P0/P1 findings are resolved, v0.9.1 is released, and a fresh read-only Codex repo-health re-audit returns `GREEN`.
-
-#### Phase 1: Report-Wide Secret Redaction & Lockfile Safety
-- [x] v0.9.1 Redaction And Lockfile Safety — `docs/plans/MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12.plan.md`
-
-#### Phase 2: Inspector Completeness, Doc Sync & Release
-- [ ] v0.9.1 Inspector Completeness And Release — `docs/plans/MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12.plan.md`
+- None currently active.
 
 ## Upcoming Milestones
 
@@ -25,31 +15,36 @@ None yet.
 
 ## Recently Shipped
 
+### 0.9.1 — Stabilization & Hardening Era (GREEN Re-Audit Gate)
+- **Status:** Shipped
+- [x] v0.9.1 Redaction And Lockfile Safety — `docs/plans/MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12.plan.md` (PR #27)
+- [x] v0.9.1 Inspector Completeness And Release — `docs/plans/MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12.plan.md`
+
 ### 0.9.0 — Community Readiness & Extended Governance
 - **Status:** Shipped
-- [x] v0.9.0 XML And Policy Hardening — `docs/plans/MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12.plan.md` (PR #25)
-- [x] v0.9.0 Governance Docs And Release — `docs/plans/MCPA-Plan-v0-9-0-Governance-Docs-And-Release-2026-12.plan.md`
+- [x] v0.9.0 XML And Policy Hardening — `docs/plans/archive/2026-12/MCPA-Plan-v0-9-0-XML-And-Policy-Hardening-2026-12.plan.md` (PR #25)
+- [x] v0.9.0 Governance Docs And Release — `docs/plans/archive/2026-12/MCPA-Plan-v0-9-0-Governance-Docs-And-Release-2026-12.plan.md` (PR #26)
 
 ### 0.8.0 — Ecosystem Integrations & Policy Governance
 - **Status:** Shipped
-- [x] v0.8.0 JetBrains XML Discovery — `docs/plans/MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12.plan.md` (PR #23)
-- [x] v0.8.0 Policy Library And Release — `docs/plans/MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12.plan.md`
+- [x] v0.8.0 JetBrains XML Discovery — `docs/plans/archive/2026-12/MCPA-Plan-v0-8-0-JetBrains-XML-Discovery-2026-12.plan.md` (PR #23)
+- [x] v0.8.0 Policy Library And Release — `docs/plans/archive/2026-12/MCPA-Plan-v0-8-0-Policy-Library-And-Release-2026-12.plan.md` (PR #24)
 
 ### 0.7.0 — Modular Rule Engine & Cross-Server Capability Graph (Era 3)
 - **Status:** Shipped
-- [x] v0.7.0 Modular Rules And Inspector — `docs/plans/MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12.plan.md` (PR #21)
-- [x] v0.7.0 Capability Graph And Release — `docs/plans/MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12.plan.md`
+- [x] v0.7.0 Modular Rules And Inspector — `docs/plans/archive/2026-12/MCPA-Plan-v0-7-0-Modular-Rules-And-Inspector-2026-12.plan.md` (PR #21)
+- [x] v0.7.0 Capability Graph And Release — `docs/plans/archive/2026-12/MCPA-Plan-v0-7-0-Capability-Graph-And-Release-2026-12.plan.md` (PR #22)
 
 ### 0.6.0 — Policy Packs, Client Parity & Trusted Distribution (Era 2)
 - **Status:** Shipped
-- [x] v0.6.0 Policy Presets — `docs/plans/MCPA-Plan-v0-6-0-Policy-Presets-2026-12.plan.md` (PR #18)
-- [x] v0.6.0 Extended Client Discovery — `docs/plans/MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12.plan.md` (PR #19)
-- [x] v0.6.0 Trusted Publishing And Release — `docs/plans/MCPA-Plan-v0-6-0-Trusted-Publishing-And-Release-2026-12.plan.md` (PR #20)
+- [x] v0.6.0 Policy Presets — `docs/plans/archive/2026-12/MCPA-Plan-v0-6-0-Policy-Presets-2026-12.plan.md` (PR #18)
+- [x] v0.6.0 Extended Client Discovery — `docs/plans/archive/2026-12/MCPA-Plan-v0-6-0-Extended-Client-Discovery-2026-12.plan.md` (PR #19)
+- [x] v0.6.0 Trusted Publishing And Release — `docs/plans/archive/2026-12/MCPA-Plan-v0-6-0-Trusted-Publishing-And-Release-2026-12.plan.md` (PR #20)
 
 ### 0.5.1 — Stabilization, CI Parity & Repo Hygiene (Era 1)
 - **Status:** Shipped
 - [x] v0.5.1 Roadmap And Action Parity — `docs/plans/archive/2026-12/MCPA-Plan-v0-5-1-Roadmap-And-Action-Parity-2026-12.plan.md` (PR #16)
-- [x] v0.5.1 Doc Sync, Plan Archive & GREEN Re-Audit Gate — `docs/plans/MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12.plan.md` (PR #17)
+- [x] v0.5.1 Doc Sync, Plan Archive & GREEN Re-Audit Gate — `docs/plans/archive/2026-12/MCPA-Plan-v0-5-1-Doc-Sync-And-Plan-Archive-2026-12.plan.md` (PR #17)
 
 ### 0.5.0 — Schema Token Bloat & Workflow Modernization
 - **Status:** Shipped

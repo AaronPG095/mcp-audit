@@ -1,22 +1,17 @@
 import { spawn } from 'node:child_process';
 import { estimateToolSchemaTokens } from '../rules/dynamicRules.js';
-import type {
-  McpPromptSchema,
-  McpResourceSchema,
-  McpServerConfig,
-  McpToolSchema,
-  ServerInspectionResult,
-} from '../types.js';
+import type { McpServerConfig, ServerInspectionResult } from '../types.js';
+import { TOOL_VERSION } from '../version.js';
 import {
   assertReadOnlyMethod,
   buildMinimalChildEnv,
   DEFAULT_INSPECT_TIMEOUT_MS,
   isRecord,
   type JsonRpcResponse,
-  MAX_PAGINATION_PAGES,
   normalizePrompts,
   normalizeResources,
   normalizeTools,
+  paginateList,
 } from './shared.js';
 
 export async function inspectStdioServer(
@@ -174,7 +169,7 @@ export async function inspectStdioServer(
     const initRes = await sendRequest('initialize', {
       protocolVersion: '2024-11-05',
       capabilities: {},
-      clientInfo: { name: 'mcp-audit', version: '0.2.0' },
+      clientInfo: { name: 'mcp-audit', version: TOOL_VERSION },
     });
 
     if (initRes.error) {
@@ -194,31 +189,37 @@ export async function inspectStdioServer(
 
     sendNotification('notifications/initialized');
 
-    const tools: McpToolSchema[] = [];
-    let cursor: string | undefined;
-    for (let page = 0; page < MAX_PAGINATION_PAGES; page++) {
-      const toolsRes = await sendRequest('tools/list', cursor ? { cursor } : {});
-      if (toolsRes.error) {
-        if (toolsRes.error.code === -32601) break;
-        throw new Error(toolsRes.error.message ?? 'tools/list failed');
-      }
-      const resObj = isRecord(toolsRes.result) ? toolsRes.result : {};
-      tools.push(...normalizeTools(resObj.tools));
-      cursor = typeof resObj.nextCursor === 'string' && resObj.nextCursor ? resObj.nextCursor : undefined;
-      if (!cursor) break;
-    }
+    const truncatedLists: Array<'tools' | 'resources' | 'prompts'> = [];
 
-    const resources: McpResourceSchema[] = [];
-    const resourcesRes = await sendRequest('resources/list', {});
-    if (!resourcesRes.error && isRecord(resourcesRes.result)) {
-      resources.push(...normalizeResources(resourcesRes.result.resources));
-    }
+    const toolsPage = await paginateList(
+      'tools/list',
+      'tools',
+      (cursor) => sendRequest('tools/list', cursor ? { cursor } : {}),
+      normalizeTools,
+      { required: true },
+    );
+    const tools = toolsPage.items;
+    if (toolsPage.truncated) truncatedLists.push('tools');
 
-    const prompts: McpPromptSchema[] = [];
-    const promptsRes = await sendRequest('prompts/list', {});
-    if (!promptsRes.error && isRecord(promptsRes.result)) {
-      prompts.push(...normalizePrompts(promptsRes.result.prompts));
-    }
+    const resourcesPage = await paginateList(
+      'resources/list',
+      'resources',
+      (cursor) => sendRequest('resources/list', cursor ? { cursor } : {}),
+      normalizeResources,
+      { required: false },
+    );
+    const resources = resourcesPage.items;
+    if (resourcesPage.truncated) truncatedLists.push('resources');
+
+    const promptsPage = await paginateList(
+      'prompts/list',
+      'prompts',
+      (cursor) => sendRequest('prompts/list', cursor ? { cursor } : {}),
+      normalizePrompts,
+      { required: false },
+    );
+    const prompts = promptsPage.items;
+    if (promptsPage.truncated) truncatedLists.push('prompts');
 
     return {
       serverName: server.name,
@@ -231,6 +232,7 @@ export async function inspectStdioServer(
       resources,
       prompts,
       estimatedSchemaTokens: estimateToolSchemaTokens(tools),
+      ...(truncatedLists.length > 0 ? { truncatedLists } : {}),
     };
   } catch (err) {
     return {

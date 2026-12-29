@@ -324,4 +324,67 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
       assert.match(diffRes.stderr, /Cannot complete diff/i);
     });
   });
+
+  it('paginateList follows cursors across pages, detects loops, and flags truncation', async () => {
+    const { paginateList } = await import('../src/inspect/shared.js');
+    const pages = new Map<string | undefined, { tools: Array<{ name: string }>; nextCursor?: string }>([
+      [undefined, { tools: [{ name: 't1' }], nextCursor: 'p2' }],
+      ['p2', { tools: [{ name: 't2' }], nextCursor: 'p3' }],
+      ['p3', { tools: [{ name: 't3' }] }],
+    ]);
+
+    const full = await paginateList(
+      'tools/list',
+      'tools',
+      async (cursor) => ({ jsonrpc: '2.0', id: 1, result: pages.get(cursor) }),
+      (raw) => (Array.isArray(raw) ? (raw as Array<{ name: string }>) : []),
+      { required: true, maxPages: 5 },
+    );
+    assert.deepEqual(full.items.map((t) => t.name), ['t1', 't2', 't3']);
+    assert.equal(full.truncated, false);
+
+    const capped = await paginateList(
+      'tools/list',
+      'tools',
+      async (cursor) => ({ jsonrpc: '2.0', id: 1, result: pages.get(cursor) }),
+      (raw) => (Array.isArray(raw) ? (raw as Array<{ name: string }>) : []),
+      { required: true, maxPages: 2 },
+    );
+    assert.deepEqual(capped.items.map((t) => t.name), ['t1', 't2']);
+    assert.equal(capped.truncated, true);
+
+    const looped = await paginateList(
+      'resources/list',
+      'resources',
+      async () => ({ jsonrpc: '2.0', id: 1, result: { resources: [{ uri: 'file:///a' }], nextCursor: 'same' } }),
+      (raw) => (Array.isArray(raw) ? (raw as Array<{ uri: string }>) : []),
+      { required: false, maxPages: 5 },
+    );
+    assert.equal(looped.items.length, 2);
+    assert.equal(looped.truncated, true);
+  });
+
+  it('requires --inspect when running scan with --lockfile', async () => {
+    await withTempDir(async (tmpDir) => {
+      writeFileSync(
+        path.join(tmpDir, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            broken: { command: 'definitely-nonexistent-mcp-binary-12345', args: [] },
+          },
+        }),
+        'utf8',
+      );
+      const res = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--lockfile',
+        path.join(tmpDir, 'mcp-audit.lock.json'),
+      ]);
+      assert.equal(res.exitCode, 2);
+      assert.match(res.stderr, /requires --inspect/i);
+    });
+  });
 });
