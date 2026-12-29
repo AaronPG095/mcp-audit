@@ -43,7 +43,10 @@ function extractRunnerPackages(runner: string, args: string[]): string[] {
       if (runner === 'uvx' && (arg === '--python' || arg === '--with')) {
         skipNext = true;
       } else if (!arg.includes('=') && SECRET_KEY_NAME_REGEX.test(arg)) {
-        skipNext = true;
+        const next = args[i + 1];
+        if (next && !/^--?[A-Za-z]/.test(next)) {
+          skipNext = true;
+        }
       }
       continue;
     }

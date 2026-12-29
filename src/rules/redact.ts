@@ -21,7 +21,7 @@ const SECRET_KEY_NAME_PATTERN =
 export const SECRET_KEY_NAME_REGEX = new RegExp(SECRET_KEY_NAME_PATTERN, 'i');
 
 const INLINE_FLAG_SECRET_REGEX = new RegExp(
-  `(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))("[^"]*"|'[^']*'|[^\\s"']+)`,
+  `(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))(?!--?[A-Za-z])("[^"]*"|'[^']*'|[^\\s"']+)`,
   'gi',
 );
 const INLINE_ASSIGN_SECRET_REGEX = new RegExp(

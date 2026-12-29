@@ -109,6 +109,10 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         '--token',
         'opaq...23',
       ]);
+      assert.equal(
+        redactSecretsInText('client --no-auth --token opaqueCredential123'),
+        'client --no-auth --token opaq...23',
+      );
       assert.deepEqual(redactArgs(['--db.password', 'superSecretDbPass123']), [
         '--db.password',
         'supe...23',
