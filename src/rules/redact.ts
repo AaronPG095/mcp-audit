@@ -125,17 +125,18 @@ export function redactSecretsInText(input: string): string {
         expectSecret = false;
         continue;
       }
-      const eqIdx = tok.indexOf('=');
-      if (eqIdx > 0 && tok.startsWith('-')) {
-        const flagName = tok.slice(0, eqIdx);
-        const val = tok.slice(eqIdx + 1);
+      const unquotedTok = tok.replace(/^['"]|['"]$/g, '');
+      const eqIdx = unquotedTok.indexOf('=');
+      if (eqIdx > 0 && unquotedTok.startsWith('-')) {
+        const flagName = unquotedTok.slice(0, eqIdx);
+        const val = unquotedTok.slice(eqIdx + 1);
         const stripped = val.replace(/^['"]|['"]$/g, '');
         if (isSecretValueFlag(flagName) && !isEnvReferenceValue(stripped)) {
           tokens[i] = `${redactSecretFlagName(flagName)}=${redactSecret(stripped)}`;
         }
         continue;
       }
-      if (isSecretValueFlag(tok)) {
+      if (isSecretValueFlag(unquotedTok)) {
         tokens[i] = redactSecretFlagName(tok);
         expectSecret = true;
       }
@@ -190,7 +191,11 @@ const SHORT_SECRET_FLAGS = new Set([
  */
 export function isSecretValueFlag(arg: string): boolean {
   if (SHORT_SECRET_FLAGS.has(arg.toLowerCase())) return true;
-  if (/^-[A-Za-z][A-Za-z0-9_.-]*[._-][A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
+  if (
+    /^-[A-Za-z][A-Za-z0-9_.-]+$/.test(arg) &&
+    (/[._-]/.test(arg.slice(1)) || /^-[a-z]+(?:Token|Key|Secret|Password|Passwd|Pwd|Auth|Credential)$/.test(arg)) &&
+    SECRET_KEY_NAME_REGEX.test(arg)
+  ) {
     return true;
   }
   if (!/^--[A-Za-z0-9_.-]+$/.test(arg)) return false;

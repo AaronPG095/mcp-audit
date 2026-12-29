@@ -171,6 +171,14 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         '-access_token',
         'opaq...45',
       ]);
+      assert.deepEqual(redactArgs(['-accessToken', 'opaqueValue12345']), [
+        '-accessToken',
+        'opaq...45',
+      ]);
+      assert.equal(
+        redactSecretsInText('client "--password" opaqueCredential123'),
+        'client "--password" opaq...23',
+      );
       assert.equal(
         redactSecretsInText('client --password --opaqueValue12345'),
         'client --password --op...45',
