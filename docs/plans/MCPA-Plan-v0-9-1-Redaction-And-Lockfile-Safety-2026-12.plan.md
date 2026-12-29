@@ -1,0 +1,56 @@
+---
+title: Plan - Feature: v0.9.1 Redaction And Lockfile Safety
+ticket: local://MCPA:MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12
+status: planned
+priority: 
+state: 
+due: 
+appetite: 
+version: 
+impact: 
+devTicketKey: MCPA:MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12
+agent: Gemini
+---
+# v0.9.1 Redaction And Lockfile Safety
+
+## Summary
+
+Clear the `P0` and `P1` security/integrity findings from the `v0.9.0` Codex `repo-health` audit: centralize report-wide secret redaction across `args`, `env`, `headers`, and all rule `evidence` fields (including `PRIVATE` keys and known token patterns in supply-chain rules); refuse to overwrite discovered/configured MCP config files via `lock --lockfile`; and fail closed on inspection errors in `lock`/`diff` without clobbering existing baselines.
+
+## Context
+
+- `src/engine.ts:55`: `sanitizeConfigs()` redacts `env` and `headers` (missing `PRIVATE` high-entropy values), but leaves `args` unredacted and does not scrub finding `evidence`.
+- `src/rules/static/supplyChain.ts:101`: copies raw command + args into finding `evidence`.
+- `src/cli.ts:211-265` & `src/lockfile/lockfile.ts:81,115,160`: `lock` writes to an arbitrary `--lockfile` path (can overwrite `.mcp.json`) and overwrites baselines even when inspections fail; `diff` skips failed inspections and can exit `0`.
+
+## Open questions
+
+None
+
+## Acceptance criteria
+
+- [ ] AC1: Report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` scrubs known token prefixes, PEM/Bearer tokens, and secret-flagged `env`/`headers`/`args` values across `configs` and all finding `evidence` strings (including `supplyChain.ts` and `PRIVATE` keys).
+- [ ] AC2: `lock --lockfile <path>` rejects destinations matching any discovered or explicitly configured MCP config path (case-insensitive on Windows, symlink-aware via `realpathSync` when existing) with exit code `2` and does not overwrite the config.
+- [ ] AC3: `lock` and `diff` fail closed (exit code `2`) when any enabled server inspection fails (`status === 'error'`), never overwriting an existing lockfile on failed `lock`; regression tests cover secrets in `args`, `PRIVATE` keys, config-path collision, and failed inspections.
+
+## Steps
+
+- [ ] Add `redactSecretsInText()` and apply report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` (AC1)
+- [ ] Guard `lock --lockfile` config-path collisions and fail closed on `lock`/`diff` inspection errors in `src/cli.ts` and `src/lockfile/lockfile.ts` (AC2, AC3)
+- [ ] Add regression tests and verify `typecheck`, `build`, `test`, and `adw roadmap lint --strict` (AC1, AC2, AC3)
+
+## Risks
+
+- Over-redacting benign CLI args (like `--version` or `@1.2.3`) would reduce readability; only redact known secret token patterns, Bearer values, PEM blocks, and `flag=secret` / secret-named key values (preserving `${ENV}` / `%ENV%` / `$ENV` references).
+
+## Out of scope
+
+- Inspector pagination, `scan --lockfile` opt-in enforcement, `TOOL_VERSION` handshake version, `THREAT_MODEL.md` sync, and plan archiving (`0.9.1-B`).
+
+## Notes
+
+Stabilization Era `0.9.1` Phase 1 authorized after `repo-health` verdict `RED` (`HEAD d06f822`).
+
+## Progress log
+
+<!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
