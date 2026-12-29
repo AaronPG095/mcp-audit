@@ -158,6 +158,19 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         redactSecretsInText('client --password "correct horse battery staple"'),
         'client --password "corr...le"',
       );
+      const inlineQuotedAssign = redactSecretsInText('client --password="correct horse battery staple"');
+      assert.ok(!inlineQuotedAssign.includes('correct'));
+      assert.ok(!inlineQuotedAssign.includes('battery'));
+      assert.ok(!inlineQuotedAssign.includes('staple'));
+      assert.equal(inlineQuotedAssign, 'client --password=[REDACTED]');
+      assert.deepEqual(redactArgs(['-db.password', 'opaqueValue12345']), [
+        '-db.password',
+        'opaq...45',
+      ]);
+      assert.deepEqual(redactArgs(['-access_token', 'opaqueValue12345']), [
+        '-access_token',
+        'opaq...45',
+      ]);
       assert.equal(
         redactSecretsInText('client --password --opaqueValue12345'),
         'client --password --op...45',

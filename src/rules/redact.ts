@@ -106,7 +106,7 @@ export function redactSecretsInText(input: string): string {
   // (e.g. client --password "correct horse battery staple") and consecutive flags
   // (e.g. client --token --password opaqueValue12345) are both redacted cleanly.
   out = out.replace(/[^\r\n]+/g, (line) => {
-    const tokens = line.match(/"[^"]*"|'[^']*'|[^\s"']+|[ \t]+/g) ?? [line];
+    const tokens = line.match(/(?:[^\s"'=]+=(?:"[^"]*"|'[^']*'|[^\s"']+))|"[^"]*"|'[^']*'|[^\s"']+|[ \t]+/g) ?? [line];
     let expectSecret = false;
     for (let i = 0; i < tokens.length; i++) {
       const tok = tokens[i] ?? '';
@@ -190,7 +190,7 @@ const SHORT_SECRET_FLAGS = new Set([
  */
 export function isSecretValueFlag(arg: string): boolean {
   if (SHORT_SECRET_FLAGS.has(arg.toLowerCase())) return true;
-  if (/^-[A-Za-z][A-Za-z0-9_.-]*-[A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
+  if (/^-[A-Za-z][A-Za-z0-9_.-]*[._-][A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
     return true;
   }
   if (!/^--[A-Za-z0-9_.-]+$/.test(arg)) return false;
