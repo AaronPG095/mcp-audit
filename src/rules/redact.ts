@@ -68,7 +68,7 @@ export function redactSecretsInText(input: string): string {
   );
 
   out = out.replace(
-    /\b([A-Za-z_][A-Za-z0-9_]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    /\b([A-Za-z_]?[A-Za-z0-9_]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\s"']+)/gi,
     (full, keyName: string, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;

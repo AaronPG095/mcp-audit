@@ -178,7 +178,7 @@ export const ruleShellWrapper: ServerRule = {
         server.name,
         `Server "${server.name}" is invoked through shell wrapper "${bin}", obscuring the target binary and expanding command-injection surface.`,
         'Invoke the target executable directly (e.g., "node", "python", or the binary path) instead of wrapping it in a shell.',
-        `${server.command} ${server.args.join(' ')}`.trim(),
+        `${server.command} ${redactArgs(server.args).join(' ')}`.trim(),
       ),
     ];
   },
