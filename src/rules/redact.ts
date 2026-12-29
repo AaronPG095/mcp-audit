@@ -21,7 +21,7 @@ const SECRET_KEY_NAME_PATTERN =
 export const SECRET_KEY_NAME_REGEX = new RegExp(SECRET_KEY_NAME_PATTERN, 'i');
 
 const INLINE_FLAG_SECRET_REGEX = new RegExp(
-  `(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))(?!--?[A-Za-z])("[^"]*"|'[^']*'|[^\\s"']+)`,
+  `(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))(?!--[A-Za-z])("[^"]*"|'[^']*'|[^\\s"']+)`,
   'gi',
 );
 const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
@@ -115,7 +115,18 @@ export function redactSecretsInText(input: string): string {
   return out;
 }
 
-const BOOLEAN_SECRET_FLAG_PREFIX_REGEX = /^--(?:no|always|disable|enable|use|skip|without|with)-/i;
+const KNOWN_BOOLEAN_SECRET_FLAGS = new Set([
+  '--no-auth',
+  '--always-auth',
+  '--disable-auth',
+  '--enable-auth',
+  '--skip-auth',
+  '--without-auth',
+  '--no-key',
+  '--no-token',
+  '--no-secret',
+  '--no-password',
+]);
 
 /**
  * Single source of truth for whether a CLI flag likely takes a secret value argument.
@@ -123,7 +134,7 @@ const BOOLEAN_SECRET_FLAG_PREFIX_REGEX = /^--(?:no|always|disable|enable|use|ski
  */
 export function isSecretValueFlag(arg: string): boolean {
   if (!/^--?[A-Za-z0-9_.-]+$/.test(arg)) return false;
-  if (BOOLEAN_SECRET_FLAG_PREFIX_REGEX.test(arg)) return false;
+  if (KNOWN_BOOLEAN_SECRET_FLAGS.has(arg.toLowerCase())) return false;
   return SECRET_KEY_NAME_REGEX.test(arg);
 }
 
