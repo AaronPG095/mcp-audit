@@ -290,6 +290,15 @@ export async function runCli(
         };
       }
 
+      const finalConfigPaths = [...candidatePaths, ...result.configs.map((c) => c.path)];
+      if (isLockfileCollidingWithConfig(resolvedLockfile, finalConfigPaths)) {
+        return {
+          exitCode: 2,
+          stdout: '',
+          stderr: `Error: --lockfile "${resolvedLockfile}" cannot overwrite a discovered or configured MCP config file.\n`,
+        };
+      }
+
       const lockfile = buildLockfile(result.inspections ?? [], cwd, TOOL_VERSION);
       writeLockfile(resolvedLockfile, lockfile);
 

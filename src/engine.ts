@@ -63,6 +63,8 @@ function sanitizeConfigs(configs: DiscoveredConfig[]): DiscoveredConfig[] {
     ...cfg,
     servers: cfg.servers.map((srv) => ({
       ...srv,
+      command: srv.command !== undefined ? redactSecretsInText(srv.command) : undefined,
+      url: srv.url !== undefined ? redactSecretsInText(srv.url) : undefined,
       args: redactArgs(srv.args),
       env: Object.fromEntries(
         Object.entries(srv.env).map(([k, v]) => [
@@ -93,6 +95,7 @@ function sanitizeFindings(findings: Finding[]): Finding[] {
   return findings.map((f) => ({
     ...f,
     message: redactSecretsInText(f.message),
+    remediation: redactSecretsInText(f.remediation),
     evidence: f.evidence !== undefined ? redactSecretsInText(f.evidence) : undefined,
   }));
 }
