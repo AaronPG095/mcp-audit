@@ -76,6 +76,16 @@ export function redactSecretsInText(input: string): string {
     },
   );
 
+  // Header-style "X-API-Key: <value>" or "Authorization: <value>"
+  out = out.replace(
+    /\b([A-Za-z0-9_-]*(?:key|token|secret|password|authorization|auth|credential)[A-Za-z0-9_-]*:\s*)("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    (full, headerPrefix: string, val: string) => {
+      const stripped = val.replace(/^['"]|['"]$/g, '');
+      if (isEnvReferenceValue(stripped) || /^Bearer$/i.test(stripped)) return full;
+      return `${headerPrefix}${redactSecret(stripped)}`;
+    },
+  );
+
   return out;
 }
 
@@ -103,7 +113,7 @@ export function redactArgs(args: string[]): string[] {
     if (eqIdx > 0) {
       const keyOrFlag = arg.slice(0, eqIdx);
       const val = arg.slice(eqIdx + 1);
-      if (SECRET_KEY_NAME_REGEX.test(keyOrFlag)) {
+      if (/^[^\s]+$/.test(keyOrFlag) && SECRET_KEY_NAME_REGEX.test(keyOrFlag)) {
         out.push(`${keyOrFlag}=${isEnvReferenceValue(val) ? val : redactSecret(val)}`);
         continue;
       }

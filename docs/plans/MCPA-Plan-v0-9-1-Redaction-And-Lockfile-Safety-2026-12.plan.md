@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-29
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: c902a5a489d4b71402ce91d5922f6c862e98139b
+reviewRevision: 147e9f4ac159ced0a9548be3e31153a26d2fed57
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -74,3 +74,4 @@ Stabilization Era `0.9.1` Phase 1 authorized after `repo-health` verdict `RED` (
 - 2026-12-29 09:19 UTC, Codex (review: block): AC1 still permits raw credential disclosure through configuration and remediation fields. AC2 retains a file-identity race, while AC3 satisfies the stated failure-handling requirements. (model: gpt-6.3-astra)
 - 2026-12-29 09:21 UTC, Codex (review: block): AC1 still exposes credentials through unsupported argument forms. AC2 retains a file-identity race, while AC3 satisfies the stated failure-handling requirements. (model: gpt-6.3-astra)
 - 2026-12-29 09:22 UTC, Codex (review: block): AC1 still permits credential disclosure through shell-wrapper evidence and standalone secret assignments. (model: gpt-6.3-astra)
+- 2026-12-29 09:24 UTC, Codex (review: block): AC1 still permits raw credential disclosure through shell arguments and inline header values. (model: gpt-6.3-astra)
