@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-29
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 05fd1613123da57de4f2fb2b252d117bf02b1c52
+reviewRevision: 8fa7c840e44cbde88220659eca6752a993677cb8
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -79,3 +79,4 @@ Stabilization Era `0.9.1` Phase 1 authorized after `repo-health` verdict `RED` (
 - 2026-12-29 09:27 UTC, Codex (review: block): AC1 remains incomplete because inline secret headers can disclose credentials. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)
 - 2026-12-29 09:28 UTC, Codex (review: block): AC1 still permits credential disclosure through consecutive flags and unsupported authorization schemes. (model: gpt-6.3-astra)
 - 2026-12-29 09:30 UTC, Codex (review: block): AC1 still permits credential disclosure through consecutive flags in supply-chain findings and inline shell arguments. (model: gpt-6.3-astra)
+- 2026-12-29 09:32 UTC, Codex (review: block): AC1 still permits credential disclosure through multiline inline headers. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)

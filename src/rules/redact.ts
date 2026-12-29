@@ -28,8 +28,10 @@ const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
   `\\b([A-Za-z_]?[A-Za-z0-9_]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\\s"']+)`,
   'gi',
 );
+const INLINE_AUTH_HEADER_REGEX =
+  /\b(Authorization:[ \t]+)(?:([A-Za-z][A-Za-z0-9_-]*[ \t]+))?("[^"\r\n]*"|'[^'\r\n]*'|[^\s"']+)/gi;
 const INLINE_HEADER_SECRET_REGEX = new RegExp(
-  `\\b([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:\\s*)(?:([A-Za-z][A-Za-z0-9_-]*)\\s+)?("[^"]*"|'[^']*'|[^\\s"']+)`,
+  `\\b(?!Authorization:)([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:[ \\t]*)("[^"\\r\\n]*"|'[^'\\r\\n]*'|[^\\s"']+)`,
   'gi',
 );
 
@@ -91,14 +93,21 @@ export function redactSecretsInText(input: string): string {
     },
   );
 
-  // Header-style "X-API-Key: <value>" or "Authorization: Basic|Bearer|Token <value>"
+  // Header-style "Authorization: <Scheme> <value>" and "X-API-Key: <value>" (single-line only)
   out = out.replace(
-    INLINE_HEADER_SECRET_REGEX,
-    (full, headerPrefix: string, scheme: string | undefined, val: string) => {
+    INLINE_AUTH_HEADER_REGEX,
+    (full, headerPrefix: string, schemePart: string | undefined, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
-      const schemePart = scheme ? `${scheme} ` : '';
-      return `${headerPrefix}${schemePart}${redactSecret(stripped)}`;
+      return `${headerPrefix}${schemePart ?? ''}${redactSecret(stripped)}`;
+    },
+  );
+  out = out.replace(
+    INLINE_HEADER_SECRET_REGEX,
+    (full, headerPrefix: string, val: string) => {
+      const stripped = val.replace(/^['"]|['"]$/g, '');
+      if (isEnvReferenceValue(stripped)) return full;
+      return `${headerPrefix}${redactSecret(stripped)}`;
     },
   );
 
