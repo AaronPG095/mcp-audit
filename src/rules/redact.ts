@@ -143,7 +143,7 @@ export function redactArgs(args: string[]): string[] {
       const keyOrFlag = arg.slice(0, eqIdx);
       const val = arg.slice(eqIdx + 1);
       if (/^[A-Za-z0-9_.-]+$/.test(keyOrFlag) && SECRET_KEY_NAME_REGEX.test(keyOrFlag)) {
-        out.push(`${keyOrFlag}=${isEnvReferenceValue(val) ? val : redactSecret(val)}`);
+        out.push(`${redactSecretsInText(keyOrFlag)}=${isEnvReferenceValue(val) ? val : redactSecret(val)}`);
         continue;
       }
     }

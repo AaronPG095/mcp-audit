@@ -1,9 +1,24 @@
 import type { Finding, ServerRule } from '../../types.js';
-import { redactArgs, SECRET_KEY_NAME_REGEX } from '../redact.js';
+import { redactArgs } from '../redact.js';
 import { commandBasename, makeFinding } from './helpers.js';
 
 const EPHEMERAL_RUNNERS = new Set(['npx', 'pnpx', 'bunx', 'uvx']);
 const MUTABLE_TAGS = new Set(['latest', 'next', 'canary', 'dev', 'beta', 'alpha', 'nightly', 'edge']);
+const VALUE_TAKING_SECRET_FLAGS = new Set([
+  '--token',
+  '-token',
+  '--api-key',
+  '--apikey',
+  '--password',
+  '--passwd',
+  '--pwd',
+  '--secret',
+  '--auth-token',
+  '--access-token',
+  '--client-secret',
+  '--private-key',
+  '--key',
+]);
 
 function isRemoteSpec(spec: string): boolean {
   return /^(?:https?:\/\/|git\+|github:|gitlab:|bitbucket:|ssh:\/\/)/i.test(spec);
@@ -42,7 +57,7 @@ function extractRunnerPackages(runner: string, args: string[]): string[] {
     if (arg.startsWith('-')) {
       if (runner === 'uvx' && (arg === '--python' || arg === '--with')) {
         skipNext = true;
-      } else if (!arg.includes('=') && !arg.startsWith('--no-') && SECRET_KEY_NAME_REGEX.test(arg)) {
+      } else if (!arg.includes('=') && VALUE_TAKING_SECRET_FLAGS.has(arg.toLowerCase())) {
         const next = args[i + 1];
         if (next && !/^--?[A-Za-z]/.test(next)) {
           skipNext = true;
