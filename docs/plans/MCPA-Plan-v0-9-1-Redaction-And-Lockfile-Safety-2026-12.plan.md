@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-29
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: fca3db3560ef95aa1f779432609a833be9f48428
+reviewRevision: f0d594024262c19f84416df08118943d1eb5e61b
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -88,3 +88,4 @@ Stabilization Era `0.9.1` Phase 1 authorized after `repo-health` verdict `RED` (
 - 2026-12-29 09:42 UTC, Codex (review: block): AC1 still permits credential disclosure through double-dash-prefixed argument values and multiword inline secret headers. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)
 - 2026-12-29 09:45 UTC, Codex (review: block): AC1 still permits credential disclosure through single-dash secret flags and inline shell arguments. Both cases require regression coverage. (model: gpt-6.3-astra)
 - 2026-12-29 09:47 UTC, Codex (review: block): AC1 still permits credential disclosure through single-dash secret flags and consecutive inline secret flags. (model: gpt-6.3-astra)
+- 2026-12-29 09:48 UTC, Codex (review: block): AC1 still permits credential disclosure through quoted multiword shell arguments and consecutive single-dash secret flags in supply-chain findings. (model: gpt-6.3-astra)

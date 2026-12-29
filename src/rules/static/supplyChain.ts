@@ -44,7 +44,7 @@ function extractRunnerPackages(runner: string, args: string[]): string[] {
         skipNext = true;
       } else if (!arg.includes('=') && isSecretValueFlag(arg)) {
         const next = args[i + 1];
-        if (next && !next.startsWith('--')) {
+        if (next && !isSecretValueFlag(next)) {
           skipNext = true;
         }
       }

@@ -155,6 +155,10 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         'client --token --password opaq...45',
       );
       assert.equal(
+        redactSecretsInText('client --password "correct horse battery staple"'),
+        'client --password "corr...le"',
+      );
+      assert.equal(
         redactSecretsInText('client --password --opaqueValue12345'),
         'client --password --op...45',
       );

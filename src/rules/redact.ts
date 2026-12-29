@@ -102,14 +102,15 @@ export function redactSecretsInText(input: string): string {
     },
   );
 
-  // Process inline flags cleanly by scanning whitespace tokens so consecutive flags
-  // like "client --token --password opaqueValue12345" never skip the next flag's value.
+  // Process inline flags with quote-aware tokenization so quoted multiword values
+  // (e.g. client --password "correct horse battery staple") and consecutive flags
+  // (e.g. client --token --password opaqueValue12345) are both redacted cleanly.
   out = out.replace(/[^\r\n]+/g, (line) => {
-    const tokens = line.split(/([ \t]+)/);
+    const tokens = line.match(/"[^"]*"|'[^']*'|[^\s"']+|[ \t]+/g) ?? [line];
     let expectSecret = false;
-    for (let i = 0; i < tokens.length; i += 2) {
+    for (let i = 0; i < tokens.length; i++) {
       const tok = tokens[i] ?? '';
-      if (!tok) continue;
+      if (!tok || /^[ \t]+$/.test(tok)) continue;
       if (expectSecret) {
         if (isSecretValueFlag(tok) || KNOWN_BOOLEAN_SECRET_FLAGS.has(tok.toLowerCase())) {
           expectSecret = isSecretValueFlag(tok);
