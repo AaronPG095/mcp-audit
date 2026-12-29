@@ -59,7 +59,7 @@ export function redactSecretsInText(input: string): string {
   });
 
   out = out.replace(
-    /(--?[A-Za-z0-9_-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_-]*(?:=|\s+))("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    /(--?[A-Za-z0-9_.-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_.-]*(?:=|\s+))("[^"]*"|'[^']*'|[^\s"']+)/gi,
     (full, flagPrefix: string, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
@@ -76,13 +76,14 @@ export function redactSecretsInText(input: string): string {
     },
   );
 
-  // Header-style "X-API-Key: <value>" or "Authorization: <value>"
+  // Header-style "X-API-Key: <value>" or "Authorization: Basic|Bearer|Token <value>"
   out = out.replace(
-    /\b([A-Za-z0-9_-]*(?:key|token|secret|password|authorization|auth|credential)[A-Za-z0-9_-]*:\s*)("[^"]*"|'[^']*'|[^\s"']+)/gi,
-    (full, headerPrefix: string, val: string) => {
+    /\b([A-Za-z0-9_-]*(?:key|token|secret|password|authorization|auth|credential)[A-Za-z0-9_-]*:\s*)(?:(Basic|Bearer|Token|Digest)\s+)?("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    (full, headerPrefix: string, scheme: string | undefined, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
-      if (isEnvReferenceValue(stripped) || /^Bearer$/i.test(stripped)) return full;
-      return `${headerPrefix}${redactSecret(stripped)}`;
+      if (isEnvReferenceValue(stripped)) return full;
+      const schemePart = scheme ? `${scheme} ` : '';
+      return `${headerPrefix}${schemePart}${redactSecret(stripped)}`;
     },
   );
 
@@ -103,7 +104,7 @@ export function redactArgs(args: string[]): string[] {
       continue;
     }
 
-    if (/^--?[A-Za-z0-9_-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
+    if (/^--?[A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
       out.push(arg);
       redactNext = true;
       continue;

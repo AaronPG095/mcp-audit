@@ -92,6 +92,14 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         redactSecretsInText('--header "X-API-Key: opaqueCredential123"'),
         '--header "X-API-Key: opaq...23"',
       );
+      assert.equal(
+        redactSecretsInText('--header "Authorization: Basic dXNlcjpzZWNyZXQ="'),
+        '--header "Authorization: Basic dXNl...Q="',
+      );
+      assert.deepEqual(redactArgs(['--db.password', 'superSecretDbPass123']), [
+        '--db.password',
+        'supe...23',
+      ]);
 
       // npx --token opaqueCredential must NOT treat credential as the package name
       writeFileSync(
