@@ -8,6 +8,47 @@ import type {
 export const DEFAULT_INSPECT_TIMEOUT_MS = 5000;
 export const MAX_PAGINATION_PAGES = 10;
 
+export async function paginateList<T>(
+  method: 'tools/list' | 'resources/list' | 'prompts/list',
+  resultKey: 'tools' | 'resources' | 'prompts',
+  sendPage: (cursor: string | undefined) => Promise<JsonRpcResponse | null>,
+  normalize: (raw: unknown) => T[],
+  options: { required: boolean; maxPages?: number },
+): Promise<{ items: T[]; truncated: boolean }> {
+  const maxPages = options.maxPages ?? MAX_PAGINATION_PAGES;
+  const items: T[] = [];
+  let cursor: string | undefined;
+  let truncated = false;
+
+  for (let page = 0; page < maxPages; page++) {
+    const res = await sendPage(cursor);
+    if (res?.error) {
+      if (res.error.code === -32601 || !options.required) break;
+      throw new Error(res.error.message ?? `${method} failed`);
+    }
+    if (!res || !isRecord(res.result)) break;
+    items.push(...normalize(res.result[resultKey]));
+    const nextCursor =
+      typeof res.result.nextCursor === 'string' && res.result.nextCursor
+        ? res.result.nextCursor
+        : undefined;
+    if (!nextCursor) {
+      cursor = undefined;
+      break;
+    }
+    if (nextCursor === cursor) {
+      truncated = true;
+      break;
+    }
+    cursor = nextCursor;
+    if (page === maxPages - 1) {
+      truncated = true;
+    }
+  }
+
+  return { items, truncated };
+}
+
 export const ALLOWED_READ_ONLY_METHODS = new Set([
   'initialize',
   'notifications/initialized',

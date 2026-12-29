@@ -38,7 +38,9 @@ import {
   type SuppressedFinding,
 } from './types.js';
 
-export const TOOL_VERSION = '0.9.0';
+import { TOOL_VERSION } from './version.js';
+
+export { TOOL_VERSION };
 
 export function sortFindings(findings: Finding[]): Finding[] {
   return [...findings].sort((a, b) => {
@@ -242,7 +244,11 @@ export async function runAudit(options: ScanOptions = {}): Promise<AuditResult> 
   let findings = [...stage.findings];
   let inspections: ServerInspectionResult[] | undefined;
 
-  if (options.inspect || options.lockfilePath) {
+  if (options.lockfilePath && !options.inspect) {
+    throw new Error('--lockfile with scan requires --inspect (or use "mcp-audit diff").');
+  }
+
+  if (options.inspect) {
     const timeoutMs = options.inspectTimeoutMs ?? DEFAULT_INSPECT_TIMEOUT_MS;
     const inspectionTargets: Array<{ config: DiscoveredConfig; serverIdx: number }> = [];
 

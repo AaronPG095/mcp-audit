@@ -225,6 +225,7 @@ export interface ServerInspectionResult {
   resources: McpResourceSchema[];
   prompts: McpPromptSchema[];
   estimatedSchemaTokens?: number;
+  truncatedLists?: Array<'tools' | 'resources' | 'prompts'>;
   error?: string;
 }
 

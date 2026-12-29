@@ -1,5 +1,6 @@
 import { estimateToolSchemaTokens } from '../rules/dynamicRules.js';
 import type { McpServerConfig, ServerInspectionResult } from '../types.js';
+import { TOOL_VERSION } from '../version.js';
 import {
   assertReadOnlyMethod,
   DEFAULT_INSPECT_TIMEOUT_MS,
@@ -8,6 +9,7 @@ import {
   normalizePrompts,
   normalizeResources,
   normalizeTools,
+  paginateList,
   resolveEnvPlaceholders,
 } from './shared.js';
 
@@ -111,7 +113,7 @@ export async function inspectHttpServer(
     const initRes = await postRpc('initialize', {
       protocolVersion: '2024-11-05',
       capabilities: {},
-      clientInfo: { name: 'mcp-audit', version: '0.2.0' },
+      clientInfo: { name: 'mcp-audit', version: TOOL_VERSION },
     });
 
     if (initRes?.error) {
@@ -131,24 +133,37 @@ export async function inspectHttpServer(
 
     await postRpc('notifications/initialized', undefined, true);
 
-    const toolsRes = await postRpc('tools/list', {});
-    if (toolsRes?.error && toolsRes.error.code !== -32601) {
-      throw new Error(toolsRes.error.message ?? 'tools/list failed');
-    }
-    const tools =
-      toolsRes && isRecord(toolsRes.result) ? normalizeTools(toolsRes.result.tools) : [];
+    const truncatedLists: Array<'tools' | 'resources' | 'prompts'> = [];
 
-    const resourcesRes = await postRpc('resources/list', {});
-    const resources =
-      resourcesRes && !resourcesRes.error && isRecord(resourcesRes.result)
-        ? normalizeResources(resourcesRes.result.resources)
-        : [];
+    const toolsPage = await paginateList(
+      'tools/list',
+      'tools',
+      (cursor) => postRpc('tools/list', cursor ? { cursor } : {}),
+      normalizeTools,
+      { required: true },
+    );
+    const tools = toolsPage.items;
+    if (toolsPage.truncated) truncatedLists.push('tools');
 
-    const promptsRes = await postRpc('prompts/list', {});
-    const prompts =
-      promptsRes && !promptsRes.error && isRecord(promptsRes.result)
-        ? normalizePrompts(promptsRes.result.prompts)
-        : [];
+    const resourcesPage = await paginateList(
+      'resources/list',
+      'resources',
+      (cursor) => postRpc('resources/list', cursor ? { cursor } : {}),
+      normalizeResources,
+      { required: false },
+    );
+    const resources = resourcesPage.items;
+    if (resourcesPage.truncated) truncatedLists.push('resources');
+
+    const promptsPage = await paginateList(
+      'prompts/list',
+      'prompts',
+      (cursor) => postRpc('prompts/list', cursor ? { cursor } : {}),
+      normalizePrompts,
+      { required: false },
+    );
+    const prompts = promptsPage.items;
+    if (promptsPage.truncated) truncatedLists.push('prompts');
 
     return {
       serverName: server.name,
@@ -161,6 +176,7 @@ export async function inspectHttpServer(
       resources,
       prompts,
       estimatedSchemaTokens: estimateToolSchemaTokens(tools),
+      ...(truncatedLists.length > 0 ? { truncatedLists } : {}),
     };
   } catch (err) {
     return {

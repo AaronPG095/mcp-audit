@@ -8,13 +8,13 @@
 
 | Asset | Location / Format | Risk if Compromised |
 | :--- | :--- | :--- |
-| **MCP Client Configs** | `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`, Claude Desktop/Code, Antigravity/Gemini | Supply-chain compromise, secret leakage, excessive filesystem/shell privileges |
+| **MCP Client Configs** | `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.codex/config.toml`, Claude Desktop/Code, Antigravity/Gemini, Windsurf, Zed (`context_servers`), Cline, Roo Code, JetBrains AI XML (`options/llm.mcpServers.xml`) | Supply-chain compromise, secret leakage, excessive filesystem/shell privileges |
 | **Developer Credentials** | `env`, `headers`, `args` in configs; host env vars; `~/.ssh`, `~/.aws`, `~/.gnupg` | Credential theft or lateral movement |
 | **LLM Context Window** | Tool names/descriptions/schemas, resource metadata, and prompt templates returned by `tools/list`, `resources/list`, and `prompts/list` | Tool poisoning / prompt injection hijacking model behavior |
 | **Schema Integrity** | `mcp-audit.lock.json` canonical SHA-256 snapshots | Silent "rug-pull" mutations to tool, resource, or prompt metadata after initial approval |
 
 ### Trust Boundaries
-1. **Config Files → `mcp-audit`:** Parsed read-only via built-in JSON, JSONC, and TOML parsers. Configs are never modified.
+1. **Config Files → `mcp-audit`:** Parsed read-only via built-in JSON, JSONC, TOML, and JetBrains XML parsers (DOCTYPE/DTD declarations and malformed entities rejected). Configs are never modified, and `lock --lockfile` refuses to overwrite discovered/configured MCP configs (canonical path + hard-link inode check + atomic temp write).
 2. **`mcp-audit` → MCP Servers (`--inspect`, `lock`, `diff`):** Opt-in only. Stdio servers are spawned with a minimal sanitized environment and strict per-server timeout. `assertReadOnlyMethod()` structurally restricts RPC calls to `initialize`, `notifications/initialized`, `tools/list`, `resources/list`, and `prompts/list` — **`tools/call`, `resources/read`, and `prompts/get` are never invoked**.
 3. **Output Boundary (Terminal / JSON / SARIF / Markdown / Remediation):** Secrets matched by `MCP-SEC-001` or secret-named `env`/`headers` keys are redacted via `redactSecret()` before leaving the engine.
 4. **Baseline Suppressions (`.mcp-audit-ignore.json`):** Every suppression requires a non-empty `reason` and at least one scope (`serverName` or `filePath`) — blanket `ruleId`-only silencing is rejected. Expired entries (`expiresAt`) stop suppressing and emit warnings.
@@ -44,7 +44,8 @@ Transparently documenting scanner boundaries is critical to avoiding false confi
 3. **Code Execution During Server Startup (`--inspect`):** Opting into `--inspect`, `lock`, or `diff` spawns configured stdio servers (or contacts configured HTTP endpoints) to complete the MCP `initialize` + `tools/list` handshake. **Do not run `--inspect` on untrusted configs** without first reviewing static findings (`mcp-audit scan`).
 4. **Obfuscated / Novel Natural-Language Phrasing:** Heuristic regexes in `MCP-INJ-001..003` catch common injection, exfiltration, and shadowing patterns, but cannot guarantee 100% recall against novel semantic social engineering.
 5. **OS-Level Process Sandboxing & Network Egress Control:** `mcp-audit` is an auditor, not a runtime sandbox or firewall. Enforcement requires OS containers/sandboxes or client-side permission prompts.
-6. **Compromised Host OS or LLM Client Binary:** If the host or MCP client itself is compromised, local config and inspection guarantees do not hold.
+6. **Exotic / Nested Shell Argument Redaction:** Best-effort CLI argument redaction scrubs known provider prefixes, PEM blocks, Bearer/Basic/header secrets, and common `--flag`/`-flag` credential patterns across `configs` and finding outputs, but cannot parse arbitrary nested shell quoting (e.g., `sh -c '...'`) or custom single-dash flags. Never store plaintext credentials in MCP configs.
+7. **Compromised Host OS or LLM Client Binary:** If the host or MCP client itself is compromised, local config and inspection guarantees do not hold.
 
 ---
 
@@ -52,4 +53,4 @@ Transparently documenting scanner boundaries is critical to avoiding false confi
 
 - **Zero Runtime Dependencies:** `package.json` `dependencies` is `{}` — no third-party transitive packages can introduce supply-chain risk into the auditor itself.
 - **Strictly Read-Only:** Never modifies MCP client configs (`lock` only writes `mcp-audit.lock.json` when explicitly invoked).
-- **Mandatory Secret Redaction:** Raw secrets are never emitted in terminal, JSON, or SARIF reports.
+- **Mandatory Secret Redaction:** Raw secrets are never emitted in terminal, JSON, SARIF, Markdown, or remediation reports.

@@ -4,6 +4,17 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-29
+
+### Security & Fixed
+- Centralized report-wide secret redaction across `command`, `url`, `args`, `env`, `headers`, `message`, `remediation`, and `evidence` (including full PEM blocks, `PRIVATE` keys, header-style auth, and shared `isSecretValueFlag()` helper) (PR #27).
+- Guarded `lock --lockfile` against overwriting discovered/configured MCP configs (canonical `realpathSync` + hard-link `dev`/`ino` check + atomic temp-file rename) and made `lock`/`diff` fail closed (exit `2`) on inspection errors without clobbering baselines (PR #27).
+- Paginated `tools/list`, `resources/list`, and `prompts/list` consistently on both stdio and HTTP transports via shared `paginateList()` with `truncatedLists` reporting.
+- Replaced hardcoded `clientInfo.version: '0.2.0'` with shared `TOOL_VERSION` (`0.9.1`) in `initialize` handshakes and required explicit `--inspect` for `scan --lockfile`.
+
+### Changed
+- Synced `THREAT_MODEL.md` with extended clients, XML parser, Markdown/remediation reporters, and best-effort CLI-arg redaction boundary; archived merged `v0.5.1`–`v0.9.0` plans.
+
 ## [0.9.0] — 2026-12-28
 
 ### Fixed
