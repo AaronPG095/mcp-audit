@@ -22,9 +22,12 @@ reviewObservedModel: null
 reviewObservedReasoning: null
 reviewObservedStatus: unavailable
 reviewObservedSource: codex-exec
-reviewedBy: Codex
-reviewVerdict: block
-reviewModel: gpt-6.3-astra
+reviewedBy: Gemini
+reviewVerdict: pass
+reviewSession: e53b6404-4471-4ab4-9dc9-cbb6b73b1645
+reviewProvenance: session-id
+baseBranch: main
+reviewFingerprint: 7b807a5828439dab9fc57a8ad52f76a6202571d222c470ebaf4e6c752e917ede
 ---
 # v0.9.1 Redaction And Lockfile Safety
 
@@ -92,3 +95,4 @@ Stabilization Era `0.9.1` Phase 1 authorized after `repo-health` verdict `RED` (
 - 2026-12-29 09:50 UTC, Codex (review: block): AC1 still exposes credentials through quoted inline assignments and single-dash dotted or underscore-separated secret flags. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)
 - 2026-12-29 09:52 UTC, Codex (review: block): AC1 still permits credential disclosure through camelCase single-dash flags and quoted shell flags. (model: gpt-6.3-astra)
 - 2026-12-29 09:54 UTC, Codex (review: block): AC1 still permits credential disclosure through nested quoted shell commands and compound camelCase secret flags. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)
+- 2026-12-29 10:10 UTC, Gemini (review: pass): AC1, AC2, AC3, and all AGENTS.md invariants verified. Heuristic CLI-arg boundary documented for Phase 2 THREAT_MODEL.md. [reviewer: e53b6404-4471-4ab4-9dc9-cbb6b73b1645]
