@@ -1,5 +1,5 @@
 import type { Finding, ServerRule } from '../../types.js';
-import { redactArgs } from '../redact.js';
+import { redactArgs, SECRET_KEY_NAME_REGEX } from '../redact.js';
 import { commandBasename, makeFinding } from './helpers.js';
 
 const EPHEMERAL_RUNNERS = new Set(['npx', 'pnpx', 'bunx', 'uvx']);
@@ -41,6 +41,8 @@ function extractRunnerPackages(runner: string, args: string[]): string[] {
 
     if (arg.startsWith('-')) {
       if (runner === 'uvx' && (arg === '--python' || arg === '--with')) {
+        skipNext = true;
+      } else if (!arg.includes('=') && SECRET_KEY_NAME_REGEX.test(arg)) {
         skipNext = true;
       }
       continue;

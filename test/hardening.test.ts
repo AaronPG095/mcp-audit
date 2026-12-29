@@ -70,6 +70,30 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         '--env',
         '${OK}',
       ]);
+      assert.deepEqual(redactArgs(['--password=correct horse battery staple']), [
+        '--password=corr...le',
+      ]);
+      assert.deepEqual(redactArgs(['--token', '$notAnEnvRef!234']), [
+        '--token',
+        '$not...34',
+      ]);
+
+      // npx --token opaqueCredential must NOT treat credential as the package name
+      writeFileSync(
+        path.join(tmpDir, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            tokFirst: {
+              command: 'npx',
+              args: ['--token', 'opaqueCredentialValue1234', 'real-unpinned-pkg'],
+            },
+          },
+        }),
+        'utf8',
+      );
+      const tokRes = await runCli(['scan', '--cwd', tmpDir, '--no-global', '--format', 'json']);
+      assert.ok(!tokRes.stdout.includes('opaqueCredentialValue1234'), 'Credential leaked as package name');
+      assert.ok(tokRes.stdout.includes('real-unpinned-pkg'), 'Actual package should still be reported');
     });
   });
 

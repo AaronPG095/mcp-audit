@@ -18,7 +18,8 @@ export const KNOWN_SECRET_PATTERNS: SecretPattern[] = [
 export const SECRET_KEY_NAME_REGEX =
   /(?:key|token|secret|password|passwd|pwd|credential|auth|authorization|api_key|apikey|private)/i;
 
-const ENV_REF_VALUE_REGEX = /^\$\{|^%[A-Za-z_]|^\$[A-Za-z_]|^\{\{|^op:\/\/|^env:/;
+const ENV_REF_VALUE_REGEX =
+  /^(?:\$\{[A-Za-z_][A-Za-z0-9_]*\}|%[A-Za-z_][A-Za-z0-9_]*%|\$[A-Za-z_][A-Za-z0-9_]*|\{\{[A-Za-z0-9_.\s-]+\}\}|op:\/\/\S+|env:[A-Za-z_][A-Za-z0-9_]*)$/;
 
 /**
  * Redacts a secret value so raw credentials are never emitted in findings, JSON, or terminal output.
@@ -87,6 +88,16 @@ export function redactArgs(args: string[]): string[] {
       out.push(arg);
       redactNext = true;
       continue;
+    }
+
+    const eqIdx = arg.indexOf('=');
+    if (eqIdx > 0 && arg.startsWith('--')) {
+      const flagName = arg.slice(0, eqIdx);
+      const val = arg.slice(eqIdx + 1);
+      if (SECRET_KEY_NAME_REGEX.test(flagName)) {
+        out.push(`${flagName}=${isEnvReferenceValue(val) ? val : redactSecret(val)}`);
+        continue;
+      }
     }
 
     out.push(redactSecretsInText(arg));
