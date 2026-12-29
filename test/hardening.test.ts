@@ -93,6 +93,10 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         '--header "X-API-Key: opaq...23"',
       );
       assert.equal(
+        redactSecretsInText('--header "X-Private: opaqueCredential123"'),
+        '--header "X-Private: opaq...23"',
+      );
+      assert.equal(
         redactSecretsInText('--header "Authorization: Basic dXNlcjpzZWNyZXQ="'),
         '--header "Authorization: Basic dXNl...Q="',
       );

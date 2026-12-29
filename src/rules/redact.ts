@@ -15,8 +15,23 @@ export const KNOWN_SECRET_PATTERNS: SecretPattern[] = [
   { label: 'Private Key Header', regex: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
 ];
 
-export const SECRET_KEY_NAME_REGEX =
-  /(?:key|token|secret|password|passwd|pwd|credential|auth|authorization|api_key|apikey|private)/i;
+const SECRET_KEY_NAME_PATTERN =
+  '(?:key|token|secret|password|passwd|pwd|credential|auth|authorization|api_key|apikey|private)';
+
+export const SECRET_KEY_NAME_REGEX = new RegExp(SECRET_KEY_NAME_PATTERN, 'i');
+
+const INLINE_FLAG_SECRET_REGEX = new RegExp(
+  `(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))("[^"]*"|'[^']*'|[^\\s"']+)`,
+  'gi',
+);
+const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
+  `\\b([A-Za-z_]?[A-Za-z0-9_]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\\s"']+)`,
+  'gi',
+);
+const INLINE_HEADER_SECRET_REGEX = new RegExp(
+  `\\b([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:\\s*)(?:(Basic|Bearer|Token|Digest)\\s+)?("[^"]*"|'[^']*'|[^\\s"']+)`,
+  'gi',
+);
 
 const ENV_REF_VALUE_REGEX =
   /^(?:\$\{[A-Za-z_][A-Za-z0-9_]*\}|%[A-Za-z_][A-Za-z0-9_]*%|\$[A-Za-z_][A-Za-z0-9_]*|\{\{[A-Za-z0-9_.\s-]+\}\}|op:\/\/\S+|env:[A-Za-z_][A-Za-z0-9_]*)$/;
@@ -59,7 +74,7 @@ export function redactSecretsInText(input: string): string {
   });
 
   out = out.replace(
-    /(--?[A-Za-z0-9_.-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_.-]*(?:=|\s+))("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    INLINE_FLAG_SECRET_REGEX,
     (full, flagPrefix: string, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
@@ -68,7 +83,7 @@ export function redactSecretsInText(input: string): string {
   );
 
   out = out.replace(
-    /\b([A-Za-z_]?[A-Za-z0-9_]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    INLINE_ASSIGN_SECRET_REGEX,
     (full, keyName: string, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
@@ -78,7 +93,7 @@ export function redactSecretsInText(input: string): string {
 
   // Header-style "X-API-Key: <value>" or "Authorization: Basic|Bearer|Token <value>"
   out = out.replace(
-    /\b([A-Za-z0-9_-]*(?:key|token|secret|password|authorization|auth|credential)[A-Za-z0-9_-]*:\s*)(?:(Basic|Bearer|Token|Digest)\s+)?("[^"]*"|'[^']*'|[^\s"']+)/gi,
+    INLINE_HEADER_SECRET_REGEX,
     (full, headerPrefix: string, scheme: string | undefined, val: string) => {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
