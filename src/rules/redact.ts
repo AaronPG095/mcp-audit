@@ -115,6 +115,18 @@ export function redactSecretsInText(input: string): string {
   return out;
 }
 
+const BOOLEAN_SECRET_FLAG_PREFIX_REGEX = /^--(?:no|always|disable|enable|use|skip|without|with)-/i;
+
+/**
+ * Single source of truth for whether a CLI flag likely takes a secret value argument.
+ * Shared by redactArgs() and supply-chain package extraction so they cannot diverge.
+ */
+export function isSecretValueFlag(arg: string): boolean {
+  if (!/^--?[A-Za-z0-9_.-]+$/.test(arg)) return false;
+  if (BOOLEAN_SECRET_FLAG_PREFIX_REGEX.test(arg)) return false;
+  return SECRET_KEY_NAME_REGEX.test(arg);
+}
+
 /**
  * Redacts a sequence of CLI args while preserving non-secret flags and env var references.
  */
@@ -124,7 +136,7 @@ export function redactArgs(args: string[]): string[] {
 
   for (const arg of args) {
     if (redactNext) {
-      if (!/^--?[A-Za-z]/.test(arg)) {
+      if (!arg.startsWith('--')) {
         out.push(isEnvReferenceValue(arg) ? arg : redactSecret(arg));
         redactNext = false;
         continue;
@@ -134,7 +146,7 @@ export function redactArgs(args: string[]): string[] {
 
     if (/^--?[A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
       out.push(redactSecretsInText(arg));
-      redactNext = !arg.startsWith('--no-');
+      redactNext = isSecretValueFlag(arg);
       continue;
     }
 

@@ -125,6 +125,28 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         'Secret embedded inside flag name must be redacted',
       );
       assert.deepEqual(redactArgs(['--no-auth', 'unpinned-pkg']), ['--no-auth', 'unpinned-pkg']);
+      assert.deepEqual(redactArgs(['--always-auth', 'unpinned-pkg']), ['--always-auth', 'unpinned-pkg']);
+      assert.deepEqual(redactArgs(['--password', '-opaqueCredential123']), [
+        '--password',
+        '-opa...23',
+      ]);
+
+      // npx --db.password opaqueCredential123 real-package must not leak credential as package name
+      writeFileSync(
+        path.join(tmpDir, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            dotted: {
+              command: 'npx',
+              args: ['--db.password', 'opaqueDbPass12345', 'real-dotted-pkg'],
+            },
+          },
+        }),
+        'utf8',
+      );
+      const dottedRes = await runCli(['scan', '--cwd', tmpDir, '--no-global', '--format', 'json']);
+      assert.ok(!dottedRes.stdout.includes('opaqueDbPass12345'), 'Dotted secret leaked as package name');
+      assert.ok(dottedRes.stdout.includes('real-dotted-pkg'), 'Actual package should still be reported');
       assert.equal(
         redactSecretsInText('client --no-auth --token opaqueCredential123'),
         'client --no-auth --token opaq...23',
