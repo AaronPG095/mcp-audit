@@ -14,7 +14,7 @@
 - **Done when:** All P0/P1 findings are resolved, v0.9.1 is released, and a fresh read-only Codex repo-health re-audit returns `GREEN`.
 
 #### Phase 1: Report-Wide Secret Redaction & Lockfile Safety
-- [ ] v0.9.1 Redaction And Lockfile Safety — `docs/plans/MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12.plan.md`
+- [x] v0.9.1 Redaction And Lockfile Safety — `docs/plans/MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12.plan.md`
 
 #### Phase 2: Inspector Completeness, Doc Sync & Release
 - [ ] v0.9.1 Inspector Completeness And Release — `docs/plans/MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12.plan.md`

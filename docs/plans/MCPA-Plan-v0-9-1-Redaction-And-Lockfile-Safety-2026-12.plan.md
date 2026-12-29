@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.1 Redaction And Lockfile Safety
 ticket: local://MCPA:MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12
 agent: Gemini
+branch: fix/v0.9.1-redaction-and-lockfile-safety
+worktree: MCP-Audit
+startedAt: 2026-12-29
 ---
 # v0.9.1 Redaction And Lockfile Safety
 
@@ -29,15 +32,15 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: Report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` scrubs known token prefixes, PEM/Bearer tokens, and secret-flagged `env`/`headers`/`args` values across `configs` and all finding `evidence` strings (including `supplyChain.ts` and `PRIVATE` keys).
-- [ ] AC2: `lock --lockfile <path>` rejects destinations matching any discovered or explicitly configured MCP config path (case-insensitive on Windows, symlink-aware via `realpathSync` when existing) with exit code `2` and does not overwrite the config.
-- [ ] AC3: `lock` and `diff` fail closed (exit code `2`) when any enabled server inspection fails (`status === 'error'`), never overwriting an existing lockfile on failed `lock`; regression tests cover secrets in `args`, `PRIVATE` keys, config-path collision, and failed inspections.
+- [x] AC1: Report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` scrubs known token prefixes, PEM/Bearer tokens, and secret-flagged `env`/`headers`/`args` values across `configs` and all finding `evidence` strings (including `supplyChain.ts` and `PRIVATE` keys). verified: verified(cmd): npm run typecheck && npm run build && npm test (62/62 pass) @cbb38be
+- [x] AC2: `lock --lockfile <path>` rejects destinations matching any discovered or explicitly configured MCP config path (case-insensitive on Windows, symlink-aware via `realpathSync` when existing) with exit code `2` and does not overwrite the config. verified: verified(cmd): npm run typecheck && npm run build && npm test (62/62 pass) @cbb38be
+- [x] AC3: `lock` and `diff` fail closed (exit code `2`) when any enabled server inspection fails (`status === 'error'`), never overwriting an existing lockfile on failed `lock`; regression tests cover secrets in `args`, `PRIVATE` keys, config-path collision, and failed inspections. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test (62/62 pass) @cbb38be
 
 ## Steps
 
-- [ ] Add `redactSecretsInText()` and apply report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` (AC1)
-- [ ] Guard `lock --lockfile` config-path collisions and fail closed on `lock`/`diff` inspection errors in `src/cli.ts` and `src/lockfile/lockfile.ts` (AC2, AC3)
-- [ ] Add regression tests and verify `typecheck`, `build`, `test`, and `adw roadmap lint --strict` (AC1, AC2, AC3)
+- [x] Add `redactSecretsInText()` and apply report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` (AC1)
+- [x] Guard `lock --lockfile` config-path collisions and fail closed on `lock`/`diff` inspection errors in `src/cli.ts` and `src/lockfile/lockfile.ts` (AC2, AC3)
+- [x] Add regression tests and verify `typecheck`, `build`, `test`, and `adw roadmap lint --strict` (AC1, AC2, AC3)
 
 ## Risks
 
