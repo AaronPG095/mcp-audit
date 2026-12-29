@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.1 Redaction And Lockfile Safety
 ticket: local://MCPA:MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -28,6 +28,7 @@ reviewSession: e53b6404-4471-4ab4-9dc9-cbb6b73b1645
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 7b807a5828439dab9fc57a8ad52f76a6202571d222c470ebaf4e6c752e917ede
+pr: https://github.com/AaronPG095/mcp-audit/pull/27
 ---
 # v0.9.1 Redaction And Lockfile Safety
 
