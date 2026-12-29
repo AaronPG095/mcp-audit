@@ -42,7 +42,7 @@ None
 
 - [x] Add `paginateList()`, `truncatedLists`, and `TOOL_VERSION` handshake in `src/inspect/{shared,stdio,http}.ts` and `src/types.ts` (AC1)
 - [x] Require `--inspect` for `scan --lockfile` in `src/engine.ts` and add regression tests (AC2)
-- [ ] Sync `THREAT_MODEL.md`/`README.md`/`ARCHITECTURE.md`/`CHANGELOG.md`/`docs/ROADMAP.md`, archive merged plans, bump to `0.9.1`, and verify all checks (AC3)
+- [x] Sync `THREAT_MODEL.md`/`README.md`/`ARCHITECTURE.md`/`CHANGELOG.md`/`docs/ROADMAP.md`, archive merged plans, bump to `0.9.1`, and verify all checks (AC3) verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.9.1.tgz) @7c832d0
 
 ## Risks
 
