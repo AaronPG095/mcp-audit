@@ -3,11 +3,21 @@
 ## Current Status
 
 - **Latest shipped:** 0.9.0
-- **Active milestone:** None
+- **Active milestone:** 0.9.1
 
 ## Active Milestone
 
-- None currently active.
+### 0.9.1 — Stabilization & Hardening Era (GREEN Re-Audit Gate)
+- **Status:** In Progress
+- **Goal:** Clear all P0/P1 findings from the v0.9.0 Codex repo-health audit (report-wide secret redaction, lockfile safety, inspector completeness, THREAT_MODEL.md sync, and plan archiving) with zero new feature surface area.
+- **Depends on:** 0.9.0
+- **Done when:** All P0/P1 findings are resolved, v0.9.1 is released, and a fresh read-only Codex repo-health re-audit returns `GREEN`.
+
+#### Phase 1: Report-Wide Secret Redaction & Lockfile Safety
+- [x] v0.9.1 Redaction And Lockfile Safety — `docs/plans/MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12.plan.md`
+
+#### Phase 2: Inspector Completeness, Doc Sync & Release
+- [ ] v0.9.1 Inspector Completeness And Release — `docs/plans/MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12.plan.md`
 
 ## Upcoming Milestones
 

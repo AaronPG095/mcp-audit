@@ -1,4 +1,5 @@
 import type { Finding, ServerRule } from '../../types.js';
+import { redactArgs } from '../redact.js';
 import { isLocalhostUrl, makeFinding } from './helpers.js';
 
 // 5. MCP-NET-001: Insecure Remote Transport / Disabled TLS
@@ -45,7 +46,7 @@ export const ruleInsecureTransport: ServerRule = {
           server.name,
           'TLS verification bypass flag ("--insecure" / "-k") passed in server args.',
           'Remove the insecure TLS flag and use valid certificates.',
-          server.args.join(' '),
+          redactArgs(server.args).join(' '),
         ),
       );
     }

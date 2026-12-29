@@ -1,6 +1,8 @@
 #!/usr/bin/env node
+import { realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { getCandidateConfigPaths } from './discovery/paths.js';
 import { runAudit, shouldFailAudit, TOOL_VERSION } from './engine.js';
 import { buildCapabilityGraph, renderCapabilityGraphMermaid } from './graph/capabilityGraph.js';
 import { DEFAULT_INSPECT_TIMEOUT_MS } from './inspect/client.js';
@@ -78,6 +80,50 @@ function parseTimeout(raw: string | undefined): number {
     throw new Error(`Invalid --timeout value "${raw}". Expected a positive number of milliseconds.`);
   }
   return num;
+}
+
+function normalizePathForCompare(target: string): string {
+  const resolved = path.resolve(target);
+  let canonical = resolved;
+  try {
+    canonical = realpathSync(resolved);
+  } catch {
+    // Target does not exist yet; compare resolved path
+  }
+  return process.platform === 'win32' ? canonical.toLowerCase() : canonical;
+}
+
+function isSameFileByInode(a: string, b: string): boolean {
+  try {
+    const statA = statSync(a);
+    const statB = statSync(b);
+    return statA.ino !== 0 && statA.dev === statB.dev && statA.ino === statB.ino;
+  } catch {
+    return false;
+  }
+}
+
+function isLockfileCollidingWithConfig(
+  lockfilePath: string,
+  configPaths: string[],
+): boolean {
+  const normalizedLock = normalizePathForCompare(lockfilePath);
+  return configPaths.some(
+    (cfgPath) =>
+      normalizePathForCompare(cfgPath) === normalizedLock ||
+      isSameFileByInode(cfgPath, lockfilePath),
+  );
+}
+
+function formatFailedInspectionsMessage(
+  inspections: Array<{ serverName: string; status: string; error?: string }>,
+): string | null {
+  const failed = inspections.filter((i) => i.status === 'error');
+  if (failed.length === 0) return null;
+  const details = failed
+    .map((i) => `${i.serverName}${i.error ? ` (${i.error})` : ''}`)
+    .join(', ');
+  return `Inspection failed for ${failed.length} server(s): ${details}`;
 }
 
 export async function runCli(
@@ -213,6 +259,19 @@ export async function runCli(
       : path.join(cwd, DEFAULT_LOCKFILE_NAME);
 
     if (command === 'lock') {
+      const candidatePaths = getCandidateConfigPaths({
+        cwd,
+        extraConfigs: parsed.values.config,
+        includeGlobal: !parsed.values['no-global'],
+      }).map((c) => c.path);
+      if (isLockfileCollidingWithConfig(resolvedLockfile, candidatePaths)) {
+        return {
+          exitCode: 2,
+          stdout: '',
+          stderr: `Error: --lockfile "${resolvedLockfile}" cannot overwrite a discovered or configured MCP config file.\n`,
+        };
+      }
+
       const result = await runAudit({
         cwd,
         extraConfigs: parsed.values.config,
@@ -221,6 +280,24 @@ export async function runCli(
         inspectTimeoutMs,
         policy: policySpec,
       });
+
+      const failedMsg = formatFailedInspectionsMessage(result.inspections ?? []);
+      if (failedMsg) {
+        return {
+          exitCode: 2,
+          stdout: '',
+          stderr: `Error: Refusing to write lockfile because ${failedMsg}\n`,
+        };
+      }
+
+      const finalConfigPaths = [...candidatePaths, ...result.configs.map((c) => c.path)];
+      if (isLockfileCollidingWithConfig(resolvedLockfile, finalConfigPaths)) {
+        return {
+          exitCode: 2,
+          stdout: '',
+          stderr: `Error: --lockfile "${resolvedLockfile}" cannot overwrite a discovered or configured MCP config file.\n`,
+        };
+      }
 
       const lockfile = buildLockfile(result.inspections ?? [], cwd, TOOL_VERSION);
       writeLockfile(resolvedLockfile, lockfile);
@@ -256,6 +333,17 @@ export async function runCli(
       noIgnore: parsed.values['no-ignore'],
       policy: policySpec,
     });
+
+    if (command === 'diff') {
+      const failedMsg = formatFailedInspectionsMessage(result.inspections ?? []);
+      if (failedMsg) {
+        return {
+          exitCode: 2,
+          stdout: '',
+          stderr: `Error: Cannot complete diff because ${failedMsg}\n`,
+        };
+      }
+    }
 
     const stdout = parsed.values.remediation
       ? `${formatRemediationReport(result, format === 'json' ? 'json' : 'markdown')}\n`

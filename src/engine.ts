@@ -14,7 +14,13 @@ import {
   evaluateDynamicToxicCombination,
   evaluateSchemaTokenBloat,
 } from './rules/dynamicRules.js';
-import { redactSecret } from './rules/redact.js';
+import {
+  isEnvReferenceValue,
+  redactArgs,
+  redactSecret,
+  redactSecretsInText,
+  SECRET_KEY_NAME_REGEX,
+} from './rules/redact.js';
 import { STATIC_CONFIG_RULES, STATIC_SERVER_RULES } from './rules/staticRules.js';
 import {
   SEVERITY_RANK,
@@ -57,29 +63,40 @@ function sanitizeConfigs(configs: DiscoveredConfig[]): DiscoveredConfig[] {
     ...cfg,
     servers: cfg.servers.map((srv) => ({
       ...srv,
+      command: srv.command !== undefined ? redactSecretsInText(srv.command) : undefined,
+      url: srv.url !== undefined ? redactSecretsInText(srv.url) : undefined,
+      args: redactArgs(srv.args),
       env: Object.fromEntries(
         Object.entries(srv.env).map(([k, v]) => [
           k,
-          /^\$\{|^%[A-Za-z_]|^\$[A-Za-z_]|^\{\{|^op:\/\/|^env:/.test(v.trim())
+          isEnvReferenceValue(v)
             ? v
-            : /(?:key|token|secret|password|passwd|pwd|credential|auth)/i.test(k) ||
-                /^(?:gh[pousr]_|github_pat_|AKIA|sk-ant-|sk-|AIza|xox[baprs]-|Bearer\s+)/i.test(v)
+            : SECRET_KEY_NAME_REGEX.test(k)
               ? redactSecret(v)
-              : v,
+              : redactSecretsInText(v),
         ]),
       ),
       headers: Object.fromEntries(
         Object.entries(srv.headers).map(([k, v]) => [
           k,
-          /^\$\{|^%[A-Za-z_]|^\$[A-Za-z_]|^\{\{/.test(v.trim())
+          isEnvReferenceValue(v)
             ? v
-            : /(?:authorization|key|token|secret|auth)/i.test(k) || /^Bearer\s+/i.test(v)
+            : SECRET_KEY_NAME_REGEX.test(k)
               ? redactSecret(v)
-              : v,
+              : redactSecretsInText(v),
         ]),
       ),
       raw: {},
     })),
+  }));
+}
+
+function sanitizeFindings(findings: Finding[]): Finding[] {
+  return findings.map((f) => ({
+    ...f,
+    message: redactSecretsInText(f.message),
+    remediation: redactSecretsInText(f.remediation),
+    evidence: f.evidence !== undefined ? redactSecretsInText(f.evidence) : undefined,
   }));
 }
 
@@ -183,7 +200,11 @@ function finalizeAuditResult(
     }
   }
 
-  const sortedFindings = sortFindings(activeFindings);
+  const sortedFindings = sanitizeFindings(sortFindings(activeFindings));
+  const sanitizedSuppressed = suppressedFindings?.map((entry) => ({
+    ...entry,
+    finding: sanitizeFindings([entry.finding])[0]!,
+  }));
   const sanitizedConfigs = sanitizeConfigs(stage.rawConfigs);
 
   return {
@@ -194,7 +215,7 @@ function finalizeAuditResult(
     configs: sanitizedConfigs,
     coverage: stage.coverage,
     findings: sortedFindings,
-    suppressedFindings,
+    suppressedFindings: sanitizedSuppressed,
     expiredSuppressions,
     inspections,
     appliedPolicy: policy?.name,
@@ -203,7 +224,7 @@ function finalizeAuditResult(
       stage.configsWithErrors,
       stage.serversScanned,
       sortedFindings,
-      suppressedFindings?.length,
+      sanitizedSuppressed?.length,
       expiredSuppressions?.length,
     ),
   };
