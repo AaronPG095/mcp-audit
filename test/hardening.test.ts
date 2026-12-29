@@ -100,6 +100,15 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         redactSecretsInText('--header "Authorization: Basic dXNlcjpzZWNyZXQ="'),
         '--header "Authorization: Basic dXNl...Q="',
       );
+      assert.equal(
+        redactSecretsInText('--header "Authorization: Negotiate opaqueCredential123"'),
+        '--header "Authorization: Negotiate opaq...23"',
+      );
+      assert.deepEqual(redactArgs(['--no-auth', '--token', 'opaqueCredential123']), [
+        '--no-auth',
+        '--token',
+        'opaq...23',
+      ]);
       assert.deepEqual(redactArgs(['--db.password', 'superSecretDbPass123']), [
         '--db.password',
         'supe...23',

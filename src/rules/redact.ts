@@ -29,7 +29,7 @@ const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
   'gi',
 );
 const INLINE_HEADER_SECRET_REGEX = new RegExp(
-  `\\b([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:\\s*)(?:(Basic|Bearer|Token|Digest)\\s+)?("[^"]*"|'[^']*'|[^\\s"']+)`,
+  `\\b([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:\\s*)(?:([A-Za-z][A-Za-z0-9_-]*)\\s+)?("[^"]*"|'[^']*'|[^\\s"']+)`,
   'gi',
 );
 
@@ -114,9 +114,12 @@ export function redactArgs(args: string[]): string[] {
 
   for (const arg of args) {
     if (redactNext) {
-      out.push(isEnvReferenceValue(arg) ? arg : redactSecret(arg));
+      if (!/^--?[A-Za-z]/.test(arg)) {
+        out.push(isEnvReferenceValue(arg) ? arg : redactSecret(arg));
+        redactNext = false;
+        continue;
+      }
       redactNext = false;
-      continue;
     }
 
     if (/^--?[A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
