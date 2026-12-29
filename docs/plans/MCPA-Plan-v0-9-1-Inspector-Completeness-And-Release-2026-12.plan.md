@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.1 Inspector Completeness And Release
 ticket: local://MCPA:MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -10,6 +10,9 @@ version:
 impact: 
 devTicketKey: MCPA:MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12
 agent: Gemini
+branch: fix/v0.9.1-inspector-completeness-and-release
+worktree: MCP-Audit
+startedAt: 2026-12-29
 ---
 # v0.9.1 Inspector Completeness And Release
 
@@ -31,14 +34,14 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: Shared `paginateList()` in `src/inspect/shared.ts` paginates `tools/list`, `resources/list`, and `prompts/list` on both `stdio.ts` and `http.ts`, records `truncatedLists` when hitting `MAX_PAGINATION_PAGES`, and sends `TOOL_VERSION` (`0.9.1`) in `initialize`.
-- [ ] AC2: `scan --lockfile` without `--inspect` fails with a clear usage error (exit `2`) instead of implicitly spawning configured servers; regression tests cover pagination, truncation, client version, and opt-in enforcement.
-- [ ] AC3: `THREAT_MODEL.md`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `docs/ROADMAP.md` are synced to `0.9.1`, merged `v0.5.1`–`v0.9.0` plans are archived to `docs/plans/archive/2026-12/`, `package.json`/`package-lock.json`/`TOOL_VERSION` are bumped to `0.9.1`, and `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` pass.
+- [x] AC1: Shared `paginateList()` in `src/inspect/shared.ts` paginates `tools/list`, `resources/list`, and `prompts/list` on both `stdio.ts` and `http.ts`, records `truncatedLists` when hitting `MAX_PAGINATION_PAGES`, and sends `TOOL_VERSION` (`0.9.1`) in `initialize`. verified: verified(cmd): npm run typecheck && npm run build && npm test (64/64 pass) @7c832d0
+- [x] AC2: `scan --lockfile` without `--inspect` fails with a clear usage error (exit `2`) instead of implicitly spawning configured servers; regression tests cover pagination, truncation, client version, and opt-in enforcement. verified: verified(cmd): npm run typecheck && npm run build && npm test (64/64 pass) @7c832d0
+- [x] AC3: `THREAT_MODEL.md`, `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, `docs/ROADMAP.md` are synced to `0.9.1`, merged `v0.5.1`–`v0.9.0` plans are archived to `docs/plans/archive/2026-12/`, `package.json`/`package-lock.json`/`TOOL_VERSION` are bumped to `0.9.1`, and `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` pass. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.9.1.tgz) @7c832d0
 
 ## Steps
 
-- [ ] Add `paginateList()`, `truncatedLists`, and `TOOL_VERSION` handshake in `src/inspect/{shared,stdio,http}.ts` and `src/types.ts` (AC1)
-- [ ] Require `--inspect` for `scan --lockfile` in `src/engine.ts` and add regression tests (AC2)
+- [x] Add `paginateList()`, `truncatedLists`, and `TOOL_VERSION` handshake in `src/inspect/{shared,stdio,http}.ts` and `src/types.ts` (AC1)
+- [x] Require `--inspect` for `scan --lockfile` in `src/engine.ts` and add regression tests (AC2)
 - [ ] Sync `THREAT_MODEL.md`/`README.md`/`ARCHITECTURE.md`/`CHANGELOG.md`/`docs/ROADMAP.md`, archive merged plans, bump to `0.9.1`, and verify all checks (AC3)
 
 ## Risks
