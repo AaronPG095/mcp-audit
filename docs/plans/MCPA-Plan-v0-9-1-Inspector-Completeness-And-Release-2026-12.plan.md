@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.1 Inspector Completeness And Release
 ticket: local://MCPA:MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -19,6 +19,7 @@ reviewSession: 83d49fa9-927f-4dbf-aa8a-d8c109425fc6
 reviewProvenance: session-id
 baseBranch: main
 reviewFingerprint: 67558cb8e8de02760f0edfdf4c4c136a053279951a444b68911a2a54a1340984
+pr: https://github.com/AaronPG095/mcp-audit/pull/28
 ---
 # v0.9.1 Inspector Completeness And Release
 
