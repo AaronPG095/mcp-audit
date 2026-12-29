@@ -41,6 +41,12 @@ export function isEnvReferenceValue(value: string): boolean {
 export function redactSecretsInText(input: string): string {
   let out = input;
 
+  // Scrub complete PEM private key blocks (and truncated blocks without END marker)
+  out = out.replace(
+    /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g,
+    (block) => redactSecret(block),
+  );
+
   for (const pattern of KNOWN_SECRET_PATTERNS) {
     const globalRegex = new RegExp(pattern.regex.source, `${pattern.regex.flags.replace('g', '')}g`);
     out = out.replace(globalRegex, (match) => redactSecret(match));
@@ -52,10 +58,11 @@ export function redactSecretsInText(input: string): string {
   });
 
   out = out.replace(
-    /(--[A-Za-z0-9_-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_-]*(?:=|\s+))([^\s"']+)/gi,
+    /(--[A-Za-z0-9_-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_-]*(?:=|\s+))("[^"]*"|'[^']*'|[^\s"']+)/gi,
     (full, flagPrefix: string, val: string) => {
-      if (isEnvReferenceValue(val)) return full;
-      return `${flagPrefix}${redactSecret(val)}`;
+      const stripped = val.replace(/^['"]|['"]$/g, '');
+      if (isEnvReferenceValue(stripped)) return full;
+      return `${flagPrefix}${redactSecret(stripped)}`;
     },
   );
 

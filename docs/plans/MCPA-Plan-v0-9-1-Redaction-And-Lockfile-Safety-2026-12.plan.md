@@ -13,6 +13,18 @@ agent: Gemini
 branch: fix/v0.9.1-redaction-and-lockfile-safety
 worktree: MCP-Audit
 startedAt: 2026-12-29
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: 6ab0bdb2105d3a9186dda8c08713ff07a8e248bb
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: block
+reviewModel: gpt-6.3-astra
 ---
 # v0.9.1 Redaction And Lockfile Safety
 
@@ -57,3 +69,4 @@ Stabilization Era `0.9.1` Phase 1 authorized after `repo-health` verdict `RED` (
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-29 09:15 UTC, Codex (review: block): AC1 still exposes private key material and multiword credentials. AC2 leaves a hard-link overwrite gap that violates the read-only invariant. (model: gpt-6.3-astra)

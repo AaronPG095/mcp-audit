@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { realpathSync } from 'node:fs';
+import { realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { getCandidateConfigPaths } from './discovery/paths.js';
@@ -93,12 +93,26 @@ function normalizePathForCompare(target: string): string {
   return process.platform === 'win32' ? canonical.toLowerCase() : canonical;
 }
 
+function isSameFileByInode(a: string, b: string): boolean {
+  try {
+    const statA = statSync(a);
+    const statB = statSync(b);
+    return statA.ino !== 0 && statA.dev === statB.dev && statA.ino === statB.ino;
+  } catch {
+    return false;
+  }
+}
+
 function isLockfileCollidingWithConfig(
   lockfilePath: string,
   configPaths: string[],
 ): boolean {
   const normalizedLock = normalizePathForCompare(lockfilePath);
-  return configPaths.some((cfgPath) => normalizePathForCompare(cfgPath) === normalizedLock);
+  return configPaths.some(
+    (cfgPath) =>
+      normalizePathForCompare(cfgPath) === normalizedLock ||
+      isSameFileByInode(cfgPath, lockfilePath),
+  );
 }
 
 function formatFailedInspectionsMessage(

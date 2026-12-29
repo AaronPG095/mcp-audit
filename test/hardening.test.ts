@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
@@ -17,6 +17,9 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
       const fakeGh = ['ghp', '1234567890abcdef1234567890abcdef1234'].join('_');
       const fakePrivate = 'Xv9!kL2@pQ7#mN4$zR8^wT1&';
       const fakeFlagSecret = 'superSecretFlagValue12345';
+      const fakeMultiWordPass = 'correct horse battery staple';
+      const fakePemBody = 'MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgw';
+      const fakePem = `-----BEGIN PRIVATE KEY-----\n${fakePemBody}\n-----END PRIVATE KEY-----`;
 
       writeFileSync(
         path.join(tmpDir, '.mcp.json'),
@@ -24,7 +27,16 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
           mcpServers: {
             unpinned: {
               command: 'npx',
-              args: ['-y', 'some-unpinned-pkg', '--token', fakeFlagSecret, `--gh=${fakeGh}`],
+              args: [
+                '-y',
+                'some-unpinned-pkg',
+                '--token',
+                fakeFlagSecret,
+                '--password',
+                fakeMultiWordPass,
+                `--gh=${fakeGh}`,
+                fakePem,
+              ],
               env: {
                 MY_PRIVATE_VALUE: fakePrivate,
                 SAFE_ENV: '${API_TOKEN}',
@@ -47,6 +59,8 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
       assert.ok(!res.stdout.includes(fakeGh), 'Raw GitHub token leaked in JSON output');
       assert.ok(!res.stdout.includes(fakePrivate), 'Raw PRIVATE env value leaked in JSON output');
       assert.ok(!res.stdout.includes(fakeFlagSecret), 'Raw --token arg value leaked in JSON output');
+      assert.ok(!res.stdout.includes('battery staple'), 'Raw multi-word --password leaked in JSON output');
+      assert.ok(!res.stdout.includes(fakePemBody), 'Raw PEM private key body leaked in JSON output');
       assert.ok(res.stdout.includes('${API_TOKEN}'), 'Env var reference should be preserved');
 
       assert.ok(redactSecretsInText(`Bearer ${fakeFlagSecret}`).includes('supe...45'));
@@ -79,6 +93,20 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
       ]);
       assert.equal(res.exitCode, 2);
       assert.match(res.stderr, /cannot overwrite/i);
+      assert.equal(readFileSync(configPath, 'utf8'), original);
+
+      const hardLinkPath = path.join(tmpDir, 'alias.lock.json');
+      linkSync(configPath, hardLinkPath);
+      const hardLinkRes = await runCli([
+        'lock',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--lockfile',
+        hardLinkPath,
+      ]);
+      assert.equal(hardLinkRes.exitCode, 2);
+      assert.match(hardLinkRes.stderr, /cannot overwrite/i);
       assert.equal(readFileSync(configPath, 'utf8'), original);
     });
   });

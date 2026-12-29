@@ -1,4 +1,5 @@
 import type { Finding, ServerRule } from '../../types.js';
+import { redactArgs } from '../redact.js';
 import { commandBasename, makeFinding } from './helpers.js';
 
 const EPHEMERAL_RUNNERS = new Set(['npx', 'pnpx', 'bunx', 'uvx']);
@@ -98,7 +99,7 @@ export const ruleUnpinnedPackage: ServerRule = {
             server.name,
             `Server runs "${runner}" with unpinned package "${pkg}" (${check.reason}).`,
             `Pin the package to an exact, audited version (e.g., "${pinExample}") to prevent silent upstream supply-chain drift.`,
-            `${server.command} ${server.args.join(' ')}`.trim(),
+            `${server.command} ${redactArgs(server.args).join(' ')}`.trim(),
           ),
         );
       }
@@ -116,6 +117,7 @@ export const ruleRemoteCodeExecution: ServerRule = {
   evaluate(server, config) {
     const runner = commandBasename(server.command);
     const fullCmd = [server.command ?? '', ...server.args].join(' ');
+    const redactedFullCmd = [server.command ?? '', ...redactArgs(server.args)].join(' ');
 
     if (EPHEMERAL_RUNNERS.has(runner)) {
       const packages = extractRunnerPackages(runner, server.args);
@@ -128,7 +130,7 @@ export const ruleRemoteCodeExecution: ServerRule = {
               server.name,
               `Package runner "${runner}" fetches code from a remote/VCS URL ("${pkg}") instead of a versioned registry.`,
               'Install from a trusted package registry pinned to an exact version or vendor and verify a local commit/tarball hash.',
-              fullCmd,
+              redactedFullCmd,
             ),
           ];
         }
@@ -143,7 +145,7 @@ export const ruleRemoteCodeExecution: ServerRule = {
           server.name,
           'Server command downloads and pipes remote code directly into a shell.',
           'Never pipe remote scripts into a shell in MCP configs; install a pinned, verified package instead.',
-          fullCmd,
+          redactedFullCmd,
         ),
       ];
     }
