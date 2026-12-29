@@ -21,7 +21,7 @@ const SECRET_KEY_NAME_PATTERN =
 export const SECRET_KEY_NAME_REGEX = new RegExp(SECRET_KEY_NAME_PATTERN, 'i');
 
 const INLINE_FLAG_SECRET_REGEX = new RegExp(
-  `(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))(?!--[A-Za-z])("[^"]*"|'[^']*'|[^\\s"']+)`,
+  `(?<![A-Za-z0-9_-])(?!(?:--no-auth|--always-auth|--disable-auth|--enable-auth|--skip-auth|--without-auth|--no-key|--no-token|--no-secret|--no-password)(?:=|\\s|$))(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))("[^"]*"|'[^']*'|[^\\s"']+)`,
   'gi',
 );
 const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
@@ -97,6 +97,11 @@ export function redactSecretsInText(input: string): string {
   out = out.replace(
     INLINE_FLAG_SECRET_REGEX,
     (full, flagPrefix: string, val: string) => {
+      const flagName = flagPrefix.replace(/[=\s]+$/, '');
+      if (flagPrefix.endsWith(' ') || flagPrefix.endsWith('\t')) {
+        if (KNOWN_BOOLEAN_SECRET_FLAGS.has(flagName.toLowerCase())) return full;
+        if (isSecretValueFlag(val) || KNOWN_BOOLEAN_SECRET_FLAGS.has(val.toLowerCase())) return full;
+      }
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
       return `${flagPrefix}${redactSecret(stripped)}`;
@@ -128,7 +133,21 @@ const KNOWN_BOOLEAN_SECRET_FLAGS = new Set([
   '--no-password',
 ]);
 
-const SHORT_SECRET_FLAGS = new Set(['-token', '-password', '-passwd', '-pwd', '-secret', '-key', '-apikey']);
+const SHORT_SECRET_FLAGS = new Set([
+  '-token',
+  '-password',
+  '-passwd',
+  '-pwd',
+  '-secret',
+  '-key',
+  '-apikey',
+  '-api-key',
+  '-auth-token',
+  '-access-token',
+  '-client-secret',
+  '-private-key',
+  '-auth',
+]);
 
 /**
  * Single source of truth for whether a CLI flag likely takes a secret value argument.

@@ -142,6 +142,14 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         '--password',
         '--op...45',
       ]);
+      assert.deepEqual(redactArgs(['-api-key', 'opaqueValue12345']), [
+        '-api-key',
+        'opaq...45',
+      ]);
+      assert.equal(
+        redactSecretsInText('client --password --opaqueValue12345'),
+        'client --password --op...45',
+      );
       assert.equal(
         redactSecretsInText('--header "X-API-Key: prefix opaqueValue12345"'),
         '--header "X-API-Key: pref...45"',
