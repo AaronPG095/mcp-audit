@@ -29,7 +29,7 @@ const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
   'gi',
 );
 const INLINE_AUTH_HEADER_REGEX =
-  /\b(Authorization:[ \t]+)(?:([A-Za-z][A-Za-z0-9_-]*[ \t]+))?("[^"\r\n]*"|'[^'\r\n]*'|[^\s"']+)/gi;
+  /\b(Authorization:[ \t]*)(?:([A-Za-z][A-Za-z0-9_-]*[ \t]+))?("[^"\r\n]*"|'[^'\r\n]*'|[^\s"']+)/gi;
 const INLINE_HEADER_SECRET_REGEX = new RegExp(
   `\\b(?!Authorization:)([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:[ \\t]*)("[^"\\r\\n]*"|'[^'\\r\\n]*'|[^\\s"']+)`,
   'gi',
@@ -75,6 +75,25 @@ export function redactSecretsInText(input: string): string {
     return `${prefix}${redactSecret(token)}`;
   });
 
+  // Header-style "Authorization: <Scheme> <value>" and "X-API-Key: <value>" (single-line only)
+  // Run BEFORE assignment regex so padded base64 values (e.g. X-API-Key:abc==) aren't split at '='
+  out = out.replace(
+    INLINE_AUTH_HEADER_REGEX,
+    (full, headerPrefix: string, schemePart: string | undefined, val: string) => {
+      const stripped = val.replace(/^['"]|['"]$/g, '');
+      if (isEnvReferenceValue(stripped)) return full;
+      return `${headerPrefix}${schemePart ?? ''}${redactSecret(stripped)}`;
+    },
+  );
+  out = out.replace(
+    INLINE_HEADER_SECRET_REGEX,
+    (full, headerPrefix: string, val: string) => {
+      const stripped = val.replace(/^['"]|['"]$/g, '');
+      if (isEnvReferenceValue(stripped)) return full;
+      return `${headerPrefix}${redactSecret(stripped)}`;
+    },
+  );
+
   out = out.replace(
     INLINE_FLAG_SECRET_REGEX,
     (full, flagPrefix: string, val: string) => {
@@ -90,24 +109,6 @@ export function redactSecretsInText(input: string): string {
       const stripped = val.replace(/^['"]|['"]$/g, '');
       if (isEnvReferenceValue(stripped)) return full;
       return `${keyName}=${redactSecret(stripped)}`;
-    },
-  );
-
-  // Header-style "Authorization: <Scheme> <value>" and "X-API-Key: <value>" (single-line only)
-  out = out.replace(
-    INLINE_AUTH_HEADER_REGEX,
-    (full, headerPrefix: string, schemePart: string | undefined, val: string) => {
-      const stripped = val.replace(/^['"]|['"]$/g, '');
-      if (isEnvReferenceValue(stripped)) return full;
-      return `${headerPrefix}${schemePart ?? ''}${redactSecret(stripped)}`;
-    },
-  );
-  out = out.replace(
-    INLINE_HEADER_SECRET_REGEX,
-    (full, headerPrefix: string, val: string) => {
-      const stripped = val.replace(/^['"]|['"]$/g, '');
-      if (isEnvReferenceValue(stripped)) return full;
-      return `${headerPrefix}${redactSecret(stripped)}`;
     },
   );
 
@@ -141,7 +142,7 @@ export function redactArgs(args: string[]): string[] {
     if (eqIdx > 0) {
       const keyOrFlag = arg.slice(0, eqIdx);
       const val = arg.slice(eqIdx + 1);
-      if (/^[^\s]+$/.test(keyOrFlag) && SECRET_KEY_NAME_REGEX.test(keyOrFlag)) {
+      if (/^[A-Za-z0-9_.-]+$/.test(keyOrFlag) && SECRET_KEY_NAME_REGEX.test(keyOrFlag)) {
         out.push(`${keyOrFlag}=${isEnvReferenceValue(val) ? val : redactSecret(val)}`);
         continue;
       }

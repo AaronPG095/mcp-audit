@@ -105,6 +105,13 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         'X-API-Key: opaq...23\nX-Other: safe',
       );
       assert.equal(
+        redactSecretsInText('Authorization:Basic opaqueCredential123'),
+        'Authorization:Basic opaq...23',
+      );
+      assert.deepEqual(redactArgs(['X-API-Key:opaqueCredential123==']), [
+        'X-API-Key:opaq...==',
+      ]);
+      assert.equal(
         redactSecretsInText('--header "Authorization: Negotiate opaqueCredential123"'),
         '--header "Authorization: Negotiate opaq...23"',
       );
