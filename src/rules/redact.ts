@@ -31,7 +31,7 @@ const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
 const INLINE_AUTH_HEADER_REGEX =
   /\b(Authorization:[ \t]*)(?:([A-Za-z][A-Za-z0-9_-]*[ \t]+))?("[^"\r\n]*"|'[^'\r\n]*'|[^\s"']+)/gi;
 const INLINE_HEADER_SECRET_REGEX = new RegExp(
-  `\\b(?!Authorization:)([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:[ \\t]*)("[^"\\r\\n]*"|'[^'\\r\\n]*'|[^\\s"']+)`,
+  `\\b(?!Authorization:)([A-Za-z0-9_-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_-]*:[ \\t]*)("[^"\\r\\n]*"|'[^'\\r\\n]*'|[^"'\\r\\n]+)`,
   'gi',
 );
 
@@ -128,12 +128,15 @@ const KNOWN_BOOLEAN_SECRET_FLAGS = new Set([
   '--no-password',
 ]);
 
+const SHORT_SECRET_FLAGS = new Set(['-token', '-password', '-passwd', '-pwd', '-secret', '-key', '-apikey']);
+
 /**
  * Single source of truth for whether a CLI flag likely takes a secret value argument.
  * Shared by redactArgs() and supply-chain package extraction so they cannot diverge.
  */
 export function isSecretValueFlag(arg: string): boolean {
-  if (!/^--?[A-Za-z0-9_.-]+$/.test(arg)) return false;
+  if (SHORT_SECRET_FLAGS.has(arg.toLowerCase())) return true;
+  if (!/^--[A-Za-z0-9_.-]+$/.test(arg)) return false;
   if (KNOWN_BOOLEAN_SECRET_FLAGS.has(arg.toLowerCase())) return false;
   return SECRET_KEY_NAME_REGEX.test(arg);
 }
@@ -147,7 +150,7 @@ export function redactArgs(args: string[]): string[] {
 
   for (const arg of args) {
     if (redactNext) {
-      if (!arg.startsWith('--')) {
+      if (!isSecretValueFlag(arg) && !KNOWN_BOOLEAN_SECRET_FLAGS.has(arg.toLowerCase())) {
         out.push(isEnvReferenceValue(arg) ? arg : redactSecret(arg));
         redactNext = false;
         continue;

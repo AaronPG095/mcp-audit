@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-29
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 5fe272a5d73f310d391b63d8b8dc2c62802147ba
+reviewRevision: f886cd8b44eed91b72b7071ded203c3063f892de
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -85,3 +85,4 @@ Stabilization Era `0.9.1` Phase 1 authorized after `repo-health` verdict `RED` (
 - 2026-12-29 09:37 UTC, Codex (review: block): AC1 still exposes recognized credentials. Supply-chain package extraction also retains a detection regression. (model: gpt-6.3-astra)
 - 2026-12-29 09:39 UTC, Codex (review: block): AC1 still permits credential disclosure through supply-chain findings and dash-prefixed secret values. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)
 - 2026-12-29 09:41 UTC, Codex (review: block): AC1 still permits credential disclosure through overly broad boolean-flag exemptions and dash-prefixed inline secret values. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)
+- 2026-12-29 09:42 UTC, Codex (review: block): AC1 still permits credential disclosure through double-dash-prefixed argument values and multiword inline secret headers. AC2 and AC3 appear satisfied. (model: gpt-6.3-astra)

@@ -138,6 +138,14 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         redactSecretsInText('client --password -opaqueValue12345'),
         'client --password -opa...45',
       );
+      assert.deepEqual(redactArgs(['--password', '--opaqueValue12345']), [
+        '--password',
+        '--op...45',
+      ]);
+      assert.equal(
+        redactSecretsInText('--header "X-API-Key: prefix opaqueValue12345"'),
+        '--header "X-API-Key: pref...45"',
+      );
 
       // npx --db.password opaqueCredential123 real-package must not leak credential as package name
       writeFileSync(
