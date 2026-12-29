@@ -1,21 +1,11 @@
 import type { Finding, ServerRule } from '../../types.js';
-import { redactSecret, shannonEntropy } from '../redact.js';
+import {
+  KNOWN_SECRET_PATTERNS,
+  redactSecret,
+  SECRET_KEY_NAME_REGEX,
+  shannonEntropy,
+} from '../redact.js';
 import { isEnvReference, isPlaceholder, makeFinding } from './helpers.js';
-
-const KNOWN_SECRET_PATTERNS: Array<{ label: string; regex: RegExp }> = [
-  { label: 'AWS Access Key', regex: /\bAKIA[0-9A-Z]{16}\b/ },
-  { label: 'GitHub Token', regex: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{20,}\b/ },
-  { label: 'GitHub Fine-Grained PAT', regex: /\bgithub_pat_[A-Za-z0-9_]{20,}\b/ },
-  { label: 'Anthropic API Key', regex: /\bsk-ant-[A-Za-z0-9_-]{16,}\b/ },
-  { label: 'OpenAI API Key', regex: /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/ },
-  { label: 'Google API Key', regex: /\bAIza[0-9A-Za-z_-]{30,}\b/ },
-  { label: 'Slack Token', regex: /\bxox[baprs]-[0-9A-Za-z-]{10,}\b/ },
-  { label: 'Stripe Key', regex: /\b(?:sk|rk)_live_[0-9A-Za-z]{16,}\b/ },
-  { label: 'Private Key Header', regex: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
-];
-
-const SECRET_KEY_NAME_REGEX =
-  /(?:key|token|secret|password|passwd|pwd|credential|auth|api_key|apikey|private)/i;
 
 // 1. MCP-SEC-001: Hardcoded Secrets in Config
 export const ruleHardcodedSecrets: ServerRule = {

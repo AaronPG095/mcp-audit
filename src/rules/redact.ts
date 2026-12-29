@@ -1,3 +1,25 @@
+export interface SecretPattern {
+  label: string;
+  regex: RegExp;
+}
+
+export const KNOWN_SECRET_PATTERNS: SecretPattern[] = [
+  { label: 'AWS Access Key', regex: /\bAKIA[0-9A-Z]{16}\b/ },
+  { label: 'GitHub Token', regex: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{20,}\b/ },
+  { label: 'GitHub Fine-Grained PAT', regex: /\bgithub_pat_[A-Za-z0-9_]{20,}\b/ },
+  { label: 'Anthropic API Key', regex: /\bsk-ant-[A-Za-z0-9_-]{16,}\b/ },
+  { label: 'OpenAI API Key', regex: /\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b/ },
+  { label: 'Google API Key', regex: /\bAIza[0-9A-Za-z_-]{30,}\b/ },
+  { label: 'Slack Token', regex: /\bxox[baprs]-[0-9A-Za-z-]{10,}\b/ },
+  { label: 'Stripe Key', regex: /\b(?:sk|rk)_live_[0-9A-Za-z]{16,}\b/ },
+  { label: 'Private Key Header', regex: /-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
+];
+
+export const SECRET_KEY_NAME_REGEX =
+  /(?:key|token|secret|password|passwd|pwd|credential|auth|authorization|api_key|apikey|private)/i;
+
+const ENV_REF_VALUE_REGEX = /^\$\{|^%[A-Za-z_]|^\$[A-Za-z_]|^\{\{|^op:\/\/|^env:/;
+
 /**
  * Redacts a secret value so raw credentials are never emitted in findings, JSON, or terminal output.
  */
@@ -7,6 +29,63 @@ export function redactSecret(value: string): string {
     return '[REDACTED]';
   }
   return `${trimmed.slice(0, 4)}...${trimmed.slice(-2)}`;
+}
+
+export function isEnvReferenceValue(value: string): boolean {
+  return ENV_REF_VALUE_REGEX.test(value.trim());
+}
+
+/**
+ * Scrubs known credential patterns, Bearer tokens, and secret-named flag assignments from free text.
+ */
+export function redactSecretsInText(input: string): string {
+  let out = input;
+
+  for (const pattern of KNOWN_SECRET_PATTERNS) {
+    const globalRegex = new RegExp(pattern.regex.source, `${pattern.regex.flags.replace('g', '')}g`);
+    out = out.replace(globalRegex, (match) => redactSecret(match));
+  }
+
+  out = out.replace(/\b(Bearer\s+)([^\s"']+)/gi, (full, prefix: string, token: string) => {
+    if (isEnvReferenceValue(token)) return full;
+    return `${prefix}${redactSecret(token)}`;
+  });
+
+  out = out.replace(
+    /(--[A-Za-z0-9_-]*(?:key|token|secret|password|passwd|pwd|credential|auth|private)[A-Za-z0-9_-]*(?:=|\s+))([^\s"']+)/gi,
+    (full, flagPrefix: string, val: string) => {
+      if (isEnvReferenceValue(val)) return full;
+      return `${flagPrefix}${redactSecret(val)}`;
+    },
+  );
+
+  return out;
+}
+
+/**
+ * Redacts a sequence of CLI args while preserving non-secret flags and env var references.
+ */
+export function redactArgs(args: string[]): string[] {
+  const out: string[] = [];
+  let redactNext = false;
+
+  for (const arg of args) {
+    if (redactNext) {
+      out.push(isEnvReferenceValue(arg) ? arg : redactSecret(arg));
+      redactNext = false;
+      continue;
+    }
+
+    if (/^--[A-Za-z0-9_-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
+      out.push(arg);
+      redactNext = true;
+      continue;
+    }
+
+    out.push(redactSecretsInText(arg));
+  }
+
+  return out;
 }
 
 /**

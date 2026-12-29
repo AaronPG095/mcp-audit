@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { runCli } from '../src/cli.js';
+import { redactArgs, redactSecretsInText } from '../src/rules/redact.js';
+
+function withTempDir(fn: (dir: string) => Promise<void>): Promise<void> {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'mcp-audit-hardening-'));
+  return fn(dir).finally(() => rmSync(dir, { recursive: true, force: true }));
+}
+
+describe('Hardening: report-wide redaction and lockfile safety', () => {
+  it('redacts secrets in args, supply-chain finding evidence, and PRIVATE env keys', async () => {
+    await withTempDir(async (tmpDir) => {
+      const fakeGh = ['ghp', '1234567890abcdef1234567890abcdef1234'].join('_');
+      const fakePrivate = 'Xv9!kL2@pQ7#mN4$zR8^wT1&';
+      const fakeFlagSecret = 'superSecretFlagValue12345';
+
+      writeFileSync(
+        path.join(tmpDir, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            unpinned: {
+              command: 'npx',
+              args: ['-y', 'some-unpinned-pkg', '--token', fakeFlagSecret, `--gh=${fakeGh}`],
+              env: {
+                MY_PRIVATE_VALUE: fakePrivate,
+                SAFE_ENV: '${API_TOKEN}',
+              },
+            },
+          },
+        }),
+        'utf8',
+      );
+
+      const res = await runCli([
+        'scan',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--format',
+        'json',
+      ]);
+      assert.equal(res.exitCode, 1);
+      assert.ok(!res.stdout.includes(fakeGh), 'Raw GitHub token leaked in JSON output');
+      assert.ok(!res.stdout.includes(fakePrivate), 'Raw PRIVATE env value leaked in JSON output');
+      assert.ok(!res.stdout.includes(fakeFlagSecret), 'Raw --token arg value leaked in JSON output');
+      assert.ok(res.stdout.includes('${API_TOKEN}'), 'Env var reference should be preserved');
+
+      assert.ok(redactSecretsInText(`Bearer ${fakeFlagSecret}`).includes('supe...45'));
+      assert.deepEqual(redactArgs(['--api-key', fakeFlagSecret, '--env', '${OK}']), [
+        '--api-key',
+        'supe...45',
+        '--env',
+        '${OK}',
+      ]);
+    });
+  });
+
+  it('refuses lock --lockfile pointing at a discovered MCP config file', async () => {
+    await withTempDir(async (tmpDir) => {
+      const configPath = path.join(tmpDir, '.mcp.json');
+      const original = JSON.stringify({
+        mcpServers: {
+          broken: { command: 'definitely-nonexistent-mcp-binary-12345', args: [] },
+        },
+      });
+      writeFileSync(configPath, original, 'utf8');
+
+      const res = await runCli([
+        'lock',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--lockfile',
+        configPath,
+      ]);
+      assert.equal(res.exitCode, 2);
+      assert.match(res.stderr, /cannot overwrite/i);
+      assert.equal(readFileSync(configPath, 'utf8'), original);
+    });
+  });
+
+  it('fails closed on inspection errors in lock and diff without clobbering existing lockfile', async () => {
+    await withTempDir(async (tmpDir) => {
+      const configPath = path.join(tmpDir, '.mcp.json');
+      const lockPath = path.join(tmpDir, 'mcp-audit.lock.json');
+      const baseline = JSON.stringify(
+        {
+          lockfileVersion: 1,
+          generatedAt: '2026-01-01T00:00:00.000Z',
+          toolVersion: '0.9.0',
+          servers: { existing: { transport: 'stdio', tools: {}, resources: {}, prompts: {} } },
+        },
+        null,
+        2,
+      );
+
+      writeFileSync(
+        configPath,
+        JSON.stringify({
+          mcpServers: {
+            broken: { command: 'definitely-nonexistent-mcp-binary-12345', args: [] },
+          },
+        }),
+        'utf8',
+      );
+      writeFileSync(lockPath, baseline, 'utf8');
+
+      const lockRes = await runCli([
+        'lock',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--lockfile',
+        lockPath,
+        '--timeout',
+        '1000',
+      ]);
+      assert.equal(lockRes.exitCode, 2);
+      assert.match(lockRes.stderr, /Refusing to write lockfile/i);
+      assert.equal(readFileSync(lockPath, 'utf8'), baseline);
+
+      const diffRes = await runCli([
+        'diff',
+        '--cwd',
+        tmpDir,
+        '--no-global',
+        '--lockfile',
+        lockPath,
+        '--timeout',
+        '1000',
+      ]);
+      assert.equal(diffRes.exitCode, 2);
+      assert.match(diffRes.stderr, /Cannot complete diff/i);
+    });
+  });
+});
