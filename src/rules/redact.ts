@@ -20,10 +20,18 @@ const SECRET_KEY_NAME_PATTERN =
 
 export const SECRET_KEY_NAME_REGEX = new RegExp(SECRET_KEY_NAME_PATTERN, 'i');
 
-const INLINE_FLAG_SECRET_REGEX = new RegExp(
-  `(?<![A-Za-z0-9_-])(?!(?:--no-auth|--always-auth|--disable-auth|--enable-auth|--skip-auth|--without-auth|--no-key|--no-token|--no-secret|--no-password)(?:=|\\s|$))(--?[A-Za-z0-9_.-]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_.-]*(?:=|\\s+))("[^"]*"|'[^']*'|[^\\s"']+)`,
-  'gi',
-);
+function redactKnownPatterns(input: string): string {
+  let out = input;
+  for (const pattern of KNOWN_SECRET_PATTERNS) {
+    const globalRegex = new RegExp(pattern.regex.source, `${pattern.regex.flags.replace('g', '')}g`);
+    out = out.replace(globalRegex, (match) => redactSecret(match));
+  }
+  return out;
+}
+
+function redactSecretFlagName(flagName: string): string {
+  return redactKnownPatterns(flagName);
+}
 const INLINE_ASSIGN_SECRET_REGEX = new RegExp(
   `\\b([A-Za-z_]?[A-Za-z0-9_]*${SECRET_KEY_NAME_PATTERN}[A-Za-z0-9_]*)=("[^"]*"|'[^']*'|[^\\s"']+)`,
   'gi',
@@ -94,19 +102,45 @@ export function redactSecretsInText(input: string): string {
     },
   );
 
-  out = out.replace(
-    INLINE_FLAG_SECRET_REGEX,
-    (full, flagPrefix: string, val: string) => {
-      const flagName = flagPrefix.replace(/[=\s]+$/, '');
-      if (flagPrefix.endsWith(' ') || flagPrefix.endsWith('\t')) {
-        if (KNOWN_BOOLEAN_SECRET_FLAGS.has(flagName.toLowerCase())) return full;
-        if (isSecretValueFlag(val) || KNOWN_BOOLEAN_SECRET_FLAGS.has(val.toLowerCase())) return full;
+  // Process inline flags cleanly by scanning whitespace tokens so consecutive flags
+  // like "client --token --password opaqueValue12345" never skip the next flag's value.
+  out = out.replace(/[^\r\n]+/g, (line) => {
+    const tokens = line.split(/([ \t]+)/);
+    let expectSecret = false;
+    for (let i = 0; i < tokens.length; i += 2) {
+      const tok = tokens[i] ?? '';
+      if (!tok) continue;
+      if (expectSecret) {
+        if (isSecretValueFlag(tok) || KNOWN_BOOLEAN_SECRET_FLAGS.has(tok.toLowerCase())) {
+          expectSecret = isSecretValueFlag(tok);
+          continue;
+        }
+        const stripped = tok.replace(/^['"]|['"]$/g, '');
+        if (!isEnvReferenceValue(stripped)) {
+          const leadQuote = tok.startsWith('"') || tok.startsWith("'") ? tok[0] : '';
+          const trailQuote = tok.endsWith('"') || tok.endsWith("'") ? tok[tok.length - 1] : '';
+          tokens[i] = `${leadQuote}${redactSecret(stripped)}${trailQuote}`;
+        }
+        expectSecret = false;
+        continue;
       }
-      const stripped = val.replace(/^['"]|['"]$/g, '');
-      if (isEnvReferenceValue(stripped)) return full;
-      return `${flagPrefix}${redactSecret(stripped)}`;
-    },
-  );
+      const eqIdx = tok.indexOf('=');
+      if (eqIdx > 0 && tok.startsWith('-')) {
+        const flagName = tok.slice(0, eqIdx);
+        const val = tok.slice(eqIdx + 1);
+        const stripped = val.replace(/^['"]|['"]$/g, '');
+        if (isSecretValueFlag(flagName) && !isEnvReferenceValue(stripped)) {
+          tokens[i] = `${redactSecretFlagName(flagName)}=${redactSecret(stripped)}`;
+        }
+        continue;
+      }
+      if (isSecretValueFlag(tok)) {
+        tokens[i] = redactSecretFlagName(tok);
+        expectSecret = true;
+      }
+    }
+    return tokens.join('');
+  });
 
   out = out.replace(
     INLINE_ASSIGN_SECRET_REGEX,
@@ -155,6 +189,9 @@ const SHORT_SECRET_FLAGS = new Set([
  */
 export function isSecretValueFlag(arg: string): boolean {
   if (SHORT_SECRET_FLAGS.has(arg.toLowerCase())) return true;
+  if (/^-[A-Za-z][A-Za-z0-9_.-]*-[A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
+    return true;
+  }
   if (!/^--[A-Za-z0-9_.-]+$/.test(arg)) return false;
   if (KNOWN_BOOLEAN_SECRET_FLAGS.has(arg.toLowerCase())) return false;
   return SECRET_KEY_NAME_REGEX.test(arg);
