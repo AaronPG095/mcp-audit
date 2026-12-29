@@ -44,9 +44,9 @@ None
 
 ## Acceptance criteria
 
-- [x] AC1: Report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` scrubs known token prefixes, PEM/Bearer tokens, and secret-flagged `env`/`headers`/`args` values across `configs` and all finding `evidence` strings (including `supplyChain.ts` and `PRIVATE` keys). verified: verified(cmd): npm run typecheck && npm run build && npm test (62/62 pass) @2c4cff8
-- [x] AC2: `lock --lockfile <path>` rejects destinations matching any discovered or explicitly configured MCP config path (case-insensitive on Windows, symlink-aware via `realpathSync` when existing) with exit code `2` and does not overwrite the config. verified: verified(cmd): npm run typecheck && npm run build && npm test (62/62 pass) @2c4cff8
-- [x] AC3: `lock` and `diff` fail closed (exit code `2`) when any enabled server inspection fails (`status === 'error'`), never overwriting an existing lockfile on failed `lock`; regression tests cover secrets in `args`, `PRIVATE` keys, config-path collision, and failed inspections. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test (62/62 pass) @2c4cff8
+- [x] AC1: Report-wide redaction in `src/rules/redact.ts` and `src/engine.ts` scrubs known token prefixes, PEM/Bearer tokens, and secret-flagged `env`/`headers`/`args` values across `configs` and all finding `evidence` strings (including `supplyChain.ts` and `PRIVATE` keys). verified: verified(cmd): npm run typecheck && npm run build && npm test (62/62 pass) @5c6ea67
+- [x] AC2: `lock --lockfile <path>` rejects destinations matching any discovered or explicitly configured MCP config path (case-insensitive on Windows, symlink-aware via `realpathSync` when existing) with exit code `2` and does not overwrite the config. verified: verified(cmd): npm run typecheck && npm run build && npm test (62/62 pass) @5c6ea67
+- [x] AC3: `lock` and `diff` fail closed (exit code `2`) when any enabled server inspection fails (`status === 'error'`), never overwriting an existing lockfile on failed `lock`; regression tests cover secrets in `args`, `PRIVATE` keys, config-path collision, and failed inspections. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test (62/62 pass) @5c6ea67
 
 ## Steps
 
