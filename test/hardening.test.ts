@@ -120,6 +120,11 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
         '--token',
         'opaq...23',
       ]);
+      assert.ok(
+        !redactArgs([`--token-${fakeGh}`]).join(' ').includes(fakeGh),
+        'Secret embedded inside flag name must be redacted',
+      );
+      assert.deepEqual(redactArgs(['--no-auth', 'unpinned-pkg']), ['--no-auth', 'unpinned-pkg']);
       assert.equal(
         redactSecretsInText('client --no-auth --token opaqueCredential123'),
         'client --no-auth --token opaq...23',

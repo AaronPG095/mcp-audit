@@ -133,8 +133,8 @@ export function redactArgs(args: string[]): string[] {
     }
 
     if (/^--?[A-Za-z0-9_.-]+$/.test(arg) && SECRET_KEY_NAME_REGEX.test(arg)) {
-      out.push(arg);
-      redactNext = true;
+      out.push(redactSecretsInText(arg));
+      redactNext = !arg.startsWith('--no-');
       continue;
     }
 
