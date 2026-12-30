@@ -84,6 +84,8 @@ export interface Finding {
   serverName: string;
   /** Optional redacted snippet or field reference; never contains raw secrets. */
   evidence?: string;
+  /** Optional OWASP MCP Top 10 category identifiers (e.g. ["MCP03", "MCP06"]). */
+  owaspMcp?: string[];
 }
 
 export interface AuditSummary {

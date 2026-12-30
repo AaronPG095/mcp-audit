@@ -20,7 +20,7 @@
 Build the tagged release with Node.js 20 or later:
 
 ```bash
-git clone --branch v0.10.0 --depth 1 https://github.com/AaronPG095/mcp-audit.git
+git clone --branch v0.11.0 --depth 1 https://github.com/AaronPG095/mcp-audit.git
 cd mcp-audit
 npm ci
 npm run build
@@ -120,7 +120,7 @@ Labels can retain hosts and paths. Review them before sharing comparison output.
 ## Sample Terminal Output
 
 ```text
-mcp-audit v0.10.0 (read-only static scan)
+mcp-audit v0.11.0 (read-only static scan)
 Scanned 1 config(s), 4 enabled server(s).
 
 [CRITICAL] MCP-SEC-001 Hardcoded secret or credential in MCP config
@@ -139,7 +139,7 @@ Summary: CRITICAL=3 HIGH=5 MEDIUM=3 INFO=0 (Total=11)
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: AaronPG095/mcp-audit@v0.10.0
+- uses: AaronPG095/mcp-audit@v0.11.0
   with:
     policy: strict-ci
     upload-sarif: 'true'

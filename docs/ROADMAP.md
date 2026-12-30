@@ -2,26 +2,26 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.10.0
-- **Active milestone:** 0.11.0
+- **Latest shipped:** 0.11.0
+- **Active milestone:** 1.0.0
 
 ## Active Milestone
 
-### 0.11.0 — OWASP MCP Top 10 & Rule Eval Suite (Era 2)
-- **Status:** In Progress
-- **Goal:** Map all 15 rules to OWASP MCP Top 10 (`MCP01`–`MCP10`) across JSON/SARIF/Markdown outputs and add a golden precision/recall eval suite.
-- **Depends on:** 0.10.0
-- **Done when:** `owaspMcp` tags appear in reporters, the eval suite verifies 100% corpus recall with 0 false positives on clean fixtures, and `v0.11.0` is released.
-
-## Upcoming Milestones
-
 ### 1.0.0 — GA Stability & Contract Freeze (Era 3)
-- **Status:** Planned
+- **Status:** In Progress
 - **Goal:** Freeze CLI flags, exit codes, lockfile v1 schema, and JSON/SARIF output contracts with explicit contract tests and publish `v1.0.0` GA.
 - **Depends on:** 0.11.0
 - **Done when:** Contract tests pass, docs match `1.0.0` GA, and `v1.0.0` is tagged and released.
 
+## Upcoming Milestones
+
+None yet.
+
 ## Recently Shipped
+
+### 0.11.0 — OWASP MCP Top 10 & Rule Eval Suite (Era 2)
+- **Status:** Shipped
+- [x] v0.11.0 OWASP MCP Top 10 And Eval Suite — `docs/plans/MCPA-Plan-v0-11-0-OWASP-MCP-Top-10-And-Eval-Suite-2026-12.plan.md`
 
 ### 0.10.0 — Modularity & Distribution Hygiene (Era 1)
 - **Status:** Shipped
