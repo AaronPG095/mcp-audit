@@ -4,6 +4,14 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] — 2026-12-30
+
+### Added
+- GA public contract test suite in `test/contract.test.ts` locking down `--version`, CLI commands/flags, exit codes (`0`/`1`/`2`), `AuditResult` JSON keys, SARIF v2.1.0 shape, and `lockfileVersion: 1`.
+
+### Changed
+- Promoted `mcp-audit` to `1.0.0` GA with zero runtime dependencies and synced all documentation.
+
 ## [0.11.0] — 2026-12-30
 
 ### Added

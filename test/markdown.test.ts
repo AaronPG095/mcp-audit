@@ -17,7 +17,7 @@ describe('Markdown reporter (--format markdown)', () => {
     });
 
     const md = formatMarkdownReport(result);
-    assert.match(md, /### ❌ mcp-audit v0\.\d+\.\d+ — \d+ Finding\(s\) Detected/);
+    assert.match(md, /### ❌ mcp-audit v\d+\.\d+\.\d+ — \d+ Finding\(s\) Detected/);
     assert.ok(md.includes('| CRITICAL | HIGH | MEDIUM | INFO | Total |'));
     assert.ok(md.includes('<details>'));
     assert.ok(md.includes('<summary>Findings ('));
@@ -38,7 +38,7 @@ describe('Markdown reporter (--format markdown)', () => {
       'markdown',
     ]);
     assert.equal(clean.exitCode, 0);
-    assert.match(clean.stdout, /### ✅ mcp-audit v0\.\d+\.\d+ — PASS/);
+    assert.match(clean.stdout, /### ✅ mcp-audit v\d+\.\d+\.\d+ — PASS/);
     assert.ok(!clean.stdout.includes('<details>'));
 
     const mal = await runCli([

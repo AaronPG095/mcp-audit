@@ -2,22 +2,22 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.11.0
-- **Active milestone:** 1.0.0
+- **Latest shipped:** 1.0.0
+- **Active milestone:** None
 
 ## Active Milestone
 
-### 1.0.0 — GA Stability & Contract Freeze (Era 3)
-- **Status:** In Progress
-- **Goal:** Freeze CLI flags, exit codes, lockfile v1 schema, and JSON/SARIF output contracts with explicit contract tests and publish `v1.0.0` GA.
-- **Depends on:** 0.11.0
-- **Done when:** Contract tests pass, docs match `1.0.0` GA, and `v1.0.0` is tagged and released.
+- None currently active.
 
 ## Upcoming Milestones
 
 None yet.
 
 ## Recently Shipped
+
+### 1.0.0 — GA Stability & Contract Freeze (Era 3)
+- **Status:** Shipped
+- [x] v1.0.0 GA Contract Freeze And Release — `docs/plans/MCPA-Plan-v1-0-0-GA-Contract-Freeze-And-Release-2026-12.plan.md`
 
 ### 0.11.0 — OWASP MCP Top 10 & Rule Eval Suite (Era 2)
 - **Status:** Shipped
