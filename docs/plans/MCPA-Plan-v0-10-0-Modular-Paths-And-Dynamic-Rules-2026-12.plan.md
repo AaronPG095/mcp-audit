@@ -37,7 +37,7 @@ None
 
 ## Steps
 
-- [ ] Parameterize OS roots in `src/discovery/paths.ts` (AC1)
+- [x] Parameterize OS roots in `src/discovery/paths.ts` (AC1) verified: verified(cmd): npm run typecheck && npm run build && npm test (65/65 pass) @7845540
 - [x] Split `src/rules/dynamicRules.ts` into `src/rules/dynamic/{helpers,injection,toxic,performance}.ts` (AC2)
 - [x] Verify `adw roadmap lint --strict`, `typecheck`, `build`, and `test` (AC3)
 
