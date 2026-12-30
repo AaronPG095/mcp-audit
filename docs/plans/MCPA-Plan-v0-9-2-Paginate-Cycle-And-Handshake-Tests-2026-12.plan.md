@@ -38,7 +38,7 @@ None
 ## Steps
 
 - [x] Upgrade `paginateList()` cycle detection to `seenCursors` `Set` in `src/inspect/shared.ts` (AC1)
-- [ ] Add multi-step cycle, `clientInfo.version`, and `truncatedLists` tests in `test/hardening.test.ts` (AC2)
+- [x] Add multi-step cycle, `clientInfo.version`, and `truncatedLists` tests in `test/hardening.test.ts` (AC2) verified: verified(cmd): npm run typecheck && npm run build && npm test (65/65 pass) @600891b
 - [x] Verify `npm run typecheck`, `npm run build`, and `npm test` (AC3)
 
 ## Risks
