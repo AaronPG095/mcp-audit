@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.10.0 Distribution Hygiene And Release
 ticket: local://MCPA:MCPA-Plan-v0-10-0-Distribution-Hygiene-And-Release-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: ae13b8a1cb6bbf2c6d421be0694a9df18aa0ce33858a079c4c6fe8bccb39b25d
+pr: https://github.com/AaronPG095/mcp-audit/pull/31
 ---
 # v0.10.0 Distribution Hygiene And Release
 
