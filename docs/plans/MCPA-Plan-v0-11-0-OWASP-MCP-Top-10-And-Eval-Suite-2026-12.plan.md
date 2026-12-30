@@ -44,15 +44,15 @@ None
 
 ## Acceptance criteria
 
-- [x] AC1: `src/rules/owasp.ts` maps all 15 `MCP-*` rule IDs to OWASP MCP Top 10 tags (`MCP01`–`MCP10`), attached centrally in `src/engine.ts` and emitted in JSON, SARIF (`properties.owaspMcp`), and Markdown outputs. verified: verified(cmd): npm run typecheck && npm run build && npm test (68/68 pass) @bb20f25
-- [x] AC2: `test/eval.test.ts` runs a golden precision/recall corpus (poisoned line-jumping/exfil/shadowing/hidden Unicode tools + clean enterprise fixtures) confirming 100% recall, 0 false positives, and complete OWASP coverage. verified: verified(cmd): npm run typecheck && npm run build && npm test (68/68 pass) @bb20f25
-- [x] AC3: `package.json`, `package-lock.json`, and `src/version.ts` are bumped to `0.11.0`, `README.md`/`CHANGELOG.md`/`docs/ROADMAP.md` are synced, and `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` pass with zero runtime dependencies. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.11.0.tgz) @bb20f25
+- [x] AC1: `src/rules/owasp.ts` maps all 15 `MCP-*` rule IDs to OWASP MCP Top 10 tags (`MCP01`–`MCP10`), attached centrally in `src/engine.ts` and emitted in JSON, SARIF (`properties.owaspMcp`), and Markdown outputs. verified: verified(cmd): npm run typecheck && npm run build && npm test (68/68 pass) @1c42c08
+- [x] AC2: `test/eval.test.ts` runs a golden precision/recall corpus (poisoned line-jumping/exfil/shadowing/hidden Unicode tools + clean enterprise fixtures) confirming 100% recall, 0 false positives, and complete OWASP coverage. verified: verified(cmd): npm run typecheck && npm run build && npm test (68/68 pass) @1c42c08
+- [x] AC3: `package.json`, `package-lock.json`, and `src/version.ts` are bumped to `0.11.0`, `README.md`/`CHANGELOG.md`/`docs/ROADMAP.md` are synced, and `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` pass with zero runtime dependencies. verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.11.0.tgz) @1c42c08
 
 ## Steps
 
 - [x] Add `src/rules/owasp.ts`, `Finding.owaspMcp`, engine enrichment, and SARIF/Markdown reporter tags (AC1)
 - [x] Add golden precision/recall eval suite in `test/eval.test.ts` (AC2)
-- [x] Bump to `0.11.0`, sync docs/roadmap, and verify all checks (AC3) verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.11.0.tgz) @bb20f25
+- [x] Bump to `0.11.0`, sync docs/roadmap, and verify all checks (AC3) verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.11.0.tgz) @1c42c08
 
 ## Risks
 
