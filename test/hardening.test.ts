@@ -362,6 +362,77 @@ describe('Hardening: report-wide redaction and lockfile safety', () => {
     );
     assert.equal(looped.items.length, 2);
     assert.equal(looped.truncated, true);
+
+    // Multi-step cycle (undefined -> A -> B -> A) stops on first repeated cursor A
+    let calls = 0;
+    const cycleMap = new Map<string | undefined, { resources: Array<{ uri: string }>; nextCursor: string }>([
+      [undefined, { resources: [{ uri: 'file:///0' }], nextCursor: 'A' }],
+      ['A', { resources: [{ uri: 'file:///1' }], nextCursor: 'B' }],
+      ['B', { resources: [{ uri: 'file:///2' }], nextCursor: 'A' }],
+    ]);
+    const multiCycle = await paginateList(
+      'resources/list',
+      'resources',
+      async (cursor) => {
+        calls++;
+        return { jsonrpc: '2.0', id: calls, result: cycleMap.get(cursor) };
+      },
+      (raw) => (Array.isArray(raw) ? (raw as Array<{ uri: string }>) : []),
+      { required: false, maxPages: 10 },
+    );
+    assert.equal(calls, 3);
+    assert.equal(multiCycle.items.length, 3);
+    assert.equal(multiCycle.truncated, true);
+  });
+
+  it('inspectStdioServer sends TOOL_VERSION in initialize and surfaces truncatedLists', async () => {
+    const { inspectStdioServer } = await import('../src/inspect/stdio.js');
+    const { TOOL_VERSION } = await import('../src/version.js');
+    await withTempDir(async (tmpDir) => {
+      const mockPath = path.join(tmpDir, 'mock-version-server.mjs');
+      writeFileSync(
+        mockPath,
+        `import readline from 'node:readline';
+const rl = readline.createInterface({ input: process.stdin });
+let seenClientVersion = '';
+rl.on('line', (line) => {
+  const msg = JSON.parse(line);
+  if (msg.id === undefined) return;
+  let result = {};
+  if (msg.method === 'initialize') {
+    seenClientVersion = msg.params?.clientInfo?.version ?? '';
+    result = { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'mock', version: '1.0.0' } };
+  } else if (msg.method === 'tools/list') {
+    result = { tools: [{ name: 'echo', description: 'v=' + seenClientVersion }], nextCursor: 'loop' };
+  } else if (msg.method === 'resources/list') {
+    result = { resources: [] };
+  } else if (msg.method === 'prompts/list') {
+    result = { prompts: [] };
+  }
+  process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id: msg.id, result }) + '\\n');
+});
+`,
+        'utf8',
+      );
+
+      const res = await inspectStdioServer(
+        {
+          name: 'mock',
+          transport: 'stdio',
+          command: process.execPath,
+          args: [mockPath],
+          env: {},
+          headers: {},
+          disabled: false,
+          raw: {},
+        },
+        path.join(tmpDir, '.mcp.json'),
+        3000,
+      );
+      assert.equal(res.status, 'ok');
+      assert.equal(res.tools[0]?.description, `v=${TOOL_VERSION}`);
+      assert.deepEqual(res.truncatedLists, ['tools']);
+    });
   });
 
   it('requires --inspect when running scan with --lockfile', async () => {

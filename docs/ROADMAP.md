@@ -17,6 +17,7 @@ None yet.
 
 ### 0.9.1 — Stabilization & Hardening Era (GREEN Re-Audit Gate)
 - **Status:** Shipped
+- [x] v0.9.2 Paginate Cycle And Handshake Tests — `docs/plans/MCPA-Plan-v0-9-2-Paginate-Cycle-And-Handshake-Tests-2026-12.plan.md`
 - [x] v0.9.1 Redaction And Lockfile Safety — `docs/plans/MCPA-Plan-v0-9-1-Redaction-And-Lockfile-Safety-2026-12.plan.md` (PR #27)
 - [x] v0.9.1 Inspector Completeness And Release — `docs/plans/MCPA-Plan-v0-9-1-Inspector-Completeness-And-Release-2026-12.plan.md`
 
