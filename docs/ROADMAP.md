@@ -2,30 +2,18 @@
 
 ## Current Status
 
-- **Latest shipped:** 0.9.1
-- **Active milestone:** 0.10.0
+- **Latest shipped:** 0.10.0
+- **Active milestone:** 0.11.0
 
 ## Active Milestone
 
-### 0.10.0 — Modularity & Distribution Hygiene (Era 1)
-- **Status:** In Progress
-- **Goal:** Eliminate the last two 400+ line monolithic source files (`paths.ts`, `dynamicRules.ts`) and modernize CI/release distribution hygiene with zero runtime dependencies.
-- **Depends on:** 0.9.1
-- **Done when:** Modularized paths and dynamic rules pass all tests, CI workflows are updated off deprecated Node 20 defaults, and `v0.10.0` is released.
-
-#### Phase 1: Modular Paths & Dynamic Rules
-- [x] v0.10.0 Modular Paths And Dynamic Rules — `docs/plans/MCPA-Plan-v0-10-0-Modular-Paths-And-Dynamic-Rules-2026-12.plan.md`
-
-#### Phase 2: Distribution Hygiene & Release
-- [ ] v0.10.0 Distribution Hygiene And Release — `docs/plans/MCPA-Plan-v0-10-0-Distribution-Hygiene-And-Release-2026-12.plan.md`
-
-## Upcoming Milestones
-
 ### 0.11.0 — OWASP MCP Top 10 & Rule Eval Suite (Era 2)
-- **Status:** Planned
+- **Status:** In Progress
 - **Goal:** Map all 15 rules to OWASP MCP Top 10 (`MCP01`–`MCP10`) across JSON/SARIF/Markdown outputs and add a golden precision/recall eval suite.
 - **Depends on:** 0.10.0
 - **Done when:** `owaspMcp` tags appear in reporters, the eval suite verifies 100% corpus recall with 0 false positives on clean fixtures, and `v0.11.0` is released.
+
+## Upcoming Milestones
 
 ### 1.0.0 — GA Stability & Contract Freeze (Era 3)
 - **Status:** Planned
@@ -34,6 +22,11 @@
 - **Done when:** Contract tests pass, docs match `1.0.0` GA, and `v1.0.0` is tagged and released.
 
 ## Recently Shipped
+
+### 0.10.0 — Modularity & Distribution Hygiene (Era 1)
+- **Status:** Shipped
+- [x] v0.10.0 Modular Paths And Dynamic Rules — `docs/plans/MCPA-Plan-v0-10-0-Modular-Paths-And-Dynamic-Rules-2026-12.plan.md` (PR #30)
+- [x] v0.10.0 Distribution Hygiene And Release — `docs/plans/MCPA-Plan-v0-10-0-Distribution-Hygiene-And-Release-2026-12.plan.md`
 
 ### 0.9.1 — Stabilization & Hardening Era (GREEN Re-Audit Gate)
 - **Status:** Shipped

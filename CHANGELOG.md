@@ -4,6 +4,13 @@ All notable changes to `mcp-audit` are documented in this file.
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-30
+
+### Changed
+- Parameterized OS config roots in `src/discovery/paths.ts` (removing triplicated `win32`/`darwin`/`linux` candidate lists) and split `src/rules/dynamicRules.ts` into `src/rules/dynamic/{helpers,injection,toxic,performance}.ts` behind a thin barrel (PR #30).
+- Upgraded `paginateList()` cursor-cycle detection to a `seenCursors` `Set` and added integration coverage for `TOOL_VERSION` in `initialize` and `truncatedLists` (PR #29).
+- Set `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'` in `.github/workflows/release.yml` and documented the `mcp-audit@0.0.1` npm collision / first-time publish prerequisite in `README.md`.
+
 ## [0.9.1] — 2026-12-29
 
 ### Security & Fixed
