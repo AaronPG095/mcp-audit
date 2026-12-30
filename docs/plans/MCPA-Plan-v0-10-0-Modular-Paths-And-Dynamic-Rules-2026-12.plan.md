@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.10.0 Modular Paths And Dynamic Rules
 ticket: local://MCPA:MCPA-Plan-v0-10-0-Modular-Paths-And-Dynamic-Rules-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: ed0d16f06415faa14f9f007a5a68ac61a93228fc0992f60f449bb9b2d20c8872
+pr: https://github.com/AaronPG095/mcp-audit/pull/30
 ---
 # v0.10.0 Modular Paths And Dynamic Rules
 
