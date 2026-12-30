@@ -76,6 +76,7 @@ export function formatSarifReport(result: AuditResult): string {
 
   const sarifResults = result.findings.map((finding) => {
     if (!rulesMap.has(finding.ruleId)) {
+      const owaspTags = finding.owaspMcp?.map((t) => `owasp-mcp:${t}`) ?? [];
       rulesMap.set(finding.ruleId, {
         id: finding.ruleId,
         name: finding.ruleId,
@@ -83,7 +84,7 @@ export function formatSarifReport(result: AuditResult): string {
         help: { text: finding.remediation },
         defaultConfiguration: { level: sarifLevelForSeverity(finding.severity) },
         properties: {
-          tags: ['security', 'mcp'],
+          tags: ['security', 'mcp', ...owaspTags],
           'security-severity': securitySeverityScore(finding.severity),
         },
       });
@@ -111,6 +112,7 @@ export function formatSarifReport(result: AuditResult): string {
       partialFingerprints: {
         primaryLocationLineHash: computeFingerprint(finding, artifactUri),
       },
+      ...(finding.owaspMcp ? { properties: { owaspMcp: finding.owaspMcp } } : {}),
     };
   });
 

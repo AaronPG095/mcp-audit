@@ -87,8 +87,9 @@ export function formatMarkdownReport(result: AuditResult): string {
       const displayFile = escapeCell(toDisplayPath(f.filePath, result.cwd));
       const detail = f.evidence ? ` Detail: \`${escapeCell(f.evidence)}\`.` : '';
       const issueAndFix = `${escapeCell(f.message)}${detail} **Fix:** ${escapeCell(f.remediation)}`;
+      const owaspSuffix = f.owaspMcp && f.owaspMcp.length > 0 ? `<br/><sub>${f.owaspMcp.join(', ')}</sub>` : '';
       lines.push(
-        `| **${f.severity}** | \`${f.ruleId}\` | \`${escapeCell(f.serverName)}\` | \`${displayFile}\` | ${issueAndFix} |`,
+        `| **${f.severity}** | \`${f.ruleId}\`${owaspSuffix} | \`${escapeCell(f.serverName)}\` | \`${displayFile}\` | ${issueAndFix} |`,
       );
     }
     lines.push('');

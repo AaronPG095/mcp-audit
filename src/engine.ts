@@ -14,6 +14,7 @@ import {
   evaluateDynamicToxicCombination,
   evaluateSchemaTokenBloat,
 } from './rules/dynamicRules.js';
+import { getOwaspMcpTags } from './rules/owasp.js';
 import {
   isEnvReferenceValue,
   redactArgs,
@@ -94,12 +95,16 @@ function sanitizeConfigs(configs: DiscoveredConfig[]): DiscoveredConfig[] {
 }
 
 function sanitizeFindings(findings: Finding[]): Finding[] {
-  return findings.map((f) => ({
-    ...f,
-    message: redactSecretsInText(f.message),
-    remediation: redactSecretsInText(f.remediation),
-    evidence: f.evidence !== undefined ? redactSecretsInText(f.evidence) : undefined,
-  }));
+  return findings.map((f) => {
+    const owaspMcp = f.owaspMcp ?? getOwaspMcpTags(f.ruleId);
+    return {
+      ...f,
+      message: redactSecretsInText(f.message),
+      remediation: redactSecretsInText(f.remediation),
+      evidence: f.evidence !== undefined ? redactSecretsInText(f.evidence) : undefined,
+      ...(owaspMcp ? { owaspMcp } : {}),
+    };
+  });
 }
 
 function buildSummary(
