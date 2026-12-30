@@ -1,13 +1,13 @@
 /**
- * Mapping from mcp-audit rule IDs to OWASP MCP Top 10 categories (MCP01-MCP10).
+ * Mapping from mcp-audit rule IDs to applicable OWASP MCP Top 10 categories.
+ * Rules without a direct OWASP MCP Top 10 counterpart (MCP-NET-001 transport TLS,
+ * MCP-PERF-001 context token footprint) are intentionally omitted rather than misclassified.
  */
 export const RULE_OWASP_MCP_MAP: Record<string, string[]> = {
   'MCP-SEC-001': ['MCP01'],
   'MCP-SC-001': ['MCP04'],
   'MCP-SC-002': ['MCP04', 'MCP05'],
   'MCP-SC-003': ['MCP05'],
-  'MCP-NET-001': ['MCP07'],
-  'MCP-PERF-001': ['MCP10'],
   'MCP-PRIV-001': ['MCP02'],
   'MCP-PRIV-002': ['MCP02', 'MCP05'],
   'MCP-PRIV-003': ['MCP01', 'MCP02'],

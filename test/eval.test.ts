@@ -44,20 +44,28 @@ function makeInspection(serverName: string, tools: ServerInspectionResult['tools
 }
 
 describe('OWASP MCP Top 10 mapping & golden eval suite', () => {
-  it('maps every static, dynamic, and drift rule to valid OWASP MCP Top 10 identifiers', () => {
+  it('maps applicable static, dynamic, and drift rules to valid OWASP MCP Top 10 identifiers', () => {
     const allRuleIds = [
       ...STATIC_SERVER_RULES.map((r) => r.id),
       ...STATIC_CONFIG_RULES.map((r) => r.id),
       ...DYNAMIC_INSPECTION_RULES.map((r) => r.id),
       'MCP-DRIFT-001',
     ];
+    const intentionallyUnmapped = new Set(['MCP-NET-001', 'MCP-PERF-001']);
+    const covered = new Set<string>();
     for (const id of allRuleIds) {
       const tags = RULE_OWASP_MCP_MAP[id];
+      if (intentionallyUnmapped.has(id)) {
+        assert.equal(tags, undefined, `${id} should remain unmapped without a direct OWASP MCP category`);
+        continue;
+      }
       assert.ok(tags && tags.length > 0, `Missing OWASP MCP mapping for ${id}`);
       for (const tag of tags) {
         assert.match(tag, /^MCP(?:0[1-9]|10)$/, `Invalid OWASP MCP tag "${tag}" on ${id}`);
+        covered.add(tag);
       }
     }
+    assert.deepEqual([...covered].sort(), ['MCP01', 'MCP02', 'MCP03', 'MCP04', 'MCP05', 'MCP06']);
     assert.deepEqual(getOwaspMcpTags('MCP-SEC-001'), ['MCP01']);
   });
 

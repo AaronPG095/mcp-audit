@@ -15,7 +15,7 @@ worktree: MCP-Audit
 startedAt: 2026-12-30
 reviewRole: reviewer
 reviewAdapter: codex-exec
-reviewRevision: 74f66e2785de6eded2ce1c01658edc52c20fd633
+reviewRevision: 83284b395fb8913229ad17e9da24b8e22b74b19f
 reviewRequestedModel: gpt-6.3-astra
 reviewRequestedReasoning: medium
 reviewObservedModel: null
@@ -70,3 +70,4 @@ Era 2 (`0.11.0`) executed via `/adw-loop` with Codex review.
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
 - 2026-12-30 13:54 UTC, Codex (review: block): Correct the misleading OWASP classifications and strengthen coverage assertions before release. The version changes and reporter wiring otherwise look sound. (model: gpt-6.3-astra)
+- 2026-12-30 13:56 UTC, Codex (review: block): Correct or explicitly qualify the OWASP mappings and reconcile complete coverage claims with the eight represented categories. Reporter integration looks sound. (model: gpt-6.3-astra)
