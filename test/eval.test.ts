@@ -65,6 +65,10 @@ describe('OWASP MCP Top 10 mapping & golden eval suite', () => {
         covered.add(tag);
       }
     }
+    assert.deepEqual(
+      Object.keys(RULE_OWASP_MCP_MAP).sort(),
+      allRuleIds.filter((id) => !intentionallyUnmapped.has(id)).sort(),
+    );
     assert.deepEqual([...covered].sort(), ['MCP01', 'MCP02', 'MCP03', 'MCP04', 'MCP05', 'MCP06']);
     assert.deepEqual(getOwaspMcpTags('MCP-SEC-001'), ['MCP01']);
   });
