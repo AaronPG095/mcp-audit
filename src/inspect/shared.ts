@@ -17,6 +17,7 @@ export async function paginateList<T>(
 ): Promise<{ items: T[]; truncated: boolean }> {
   const maxPages = options.maxPages ?? MAX_PAGINATION_PAGES;
   const items: T[] = [];
+  const seenCursors = new Set<string>();
   let cursor: string | undefined;
   let truncated = false;
 
@@ -36,10 +37,11 @@ export async function paginateList<T>(
       cursor = undefined;
       break;
     }
-    if (nextCursor === cursor) {
+    if (seenCursors.has(nextCursor)) {
       truncated = true;
       break;
     }
+    seenCursors.add(nextCursor);
     cursor = nextCursor;
     if (page === maxPages - 1) {
       truncated = true;
