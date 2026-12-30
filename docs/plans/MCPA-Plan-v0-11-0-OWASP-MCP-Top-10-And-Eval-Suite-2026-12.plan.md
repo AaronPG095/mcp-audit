@@ -40,7 +40,7 @@ None
 
 - [x] Add `src/rules/owasp.ts`, `Finding.owaspMcp`, engine enrichment, and SARIF/Markdown reporter tags (AC1)
 - [x] Add golden precision/recall eval suite in `test/eval.test.ts` (AC2)
-- [ ] Bump to `0.11.0`, sync docs/roadmap, and verify all checks (AC3)
+- [x] Bump to `0.11.0`, sync docs/roadmap, and verify all checks (AC3) verified: verified(cmd): adw roadmap lint --strict && npm run typecheck && npm run build && npm test && npm pack --dry-run (mcp-audit-0.11.0.tgz) @bb20f25
 
 ## Risks
 
