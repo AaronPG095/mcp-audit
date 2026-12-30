@@ -14,7 +14,7 @@
 - **Done when:** Modularized paths and dynamic rules pass all tests, CI workflows are updated off deprecated Node 20 defaults, and `v0.10.0` is released.
 
 #### Phase 1: Modular Paths & Dynamic Rules
-- [ ] v0.10.0 Modular Paths And Dynamic Rules — `docs/plans/MCPA-Plan-v0-10-0-Modular-Paths-And-Dynamic-Rules-2026-12.plan.md`
+- [x] v0.10.0 Modular Paths And Dynamic Rules — `docs/plans/MCPA-Plan-v0-10-0-Modular-Paths-And-Dynamic-Rules-2026-12.plan.md`
 
 #### Phase 2: Distribution Hygiene & Release
 - [ ] v0.10.0 Distribution Hygiene And Release — `docs/plans/MCPA-Plan-v0-10-0-Distribution-Hygiene-And-Release-2026-12.plan.md`
