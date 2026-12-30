@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.11.0 OWASP MCP Top 10 And Eval Suite
 ticket: local://MCPA:MCPA-Plan-v0-11-0-OWASP-MCP-Top-10-And-Eval-Suite-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewSession: 01a2c740-358b-7101-aee2-5c2e410d9b87
 reviewProvenance: codex-exec
 baseBranch: main
 reviewFingerprint: 1780ff235ce4cce151bdd06dfae7b2b4d7cd44652d02a5bd8e8dd5cab423aaab
+pr: https://github.com/AaronPG095/mcp-audit/pull/32
 ---
 # v0.11.0 OWASP MCP Top 10 And Eval Suite
 
