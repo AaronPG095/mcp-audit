@@ -38,8 +38,8 @@ None
 
 ## Steps
 
-- [ ] Update `.github/workflows/release.yml` and bump version to `0.10.0` in `package.json`, `package-lock.json`, and `src/version.ts` (AC1)
-- [ ] Sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2)
+- [x] Update `.github/workflows/release.yml` and bump version to `0.10.0` in `package.json`, `package-lock.json`, and `src/version.ts` (AC1) verified: verified(cmd): npm run typecheck && npm run build && npm test (65/65 pass) @564849b
+- [x] Sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2) verified: verified(cmd): adw roadmap lint --strict (91 lines, 0 warnings) @564849b
 - [x] Verify `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` (AC3)
 
 ## Risks
