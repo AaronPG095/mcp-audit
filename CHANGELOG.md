@@ -7,7 +7,7 @@ All notable changes to `mcp-audit` are documented in this file.
 ## [0.11.0] — 2026-12-30
 
 ### Added
-- Canonical OWASP MCP Top 10 (`MCP01`–`MCP10`) mapping for all 15 rules in `src/rules/owasp.ts`, enriched centrally in `src/engine.ts` and emitted in JSON, SARIF (`properties.owaspMcp` + `owasp-mcp:*` tags), and Markdown outputs.
+- Canonical OWASP MCP Top 10 mapping for the 13 applicable rules (`MCP01`–`MCP06`) in `src/rules/owasp.ts` (`MCP-NET-001` and `MCP-PERF-001` intentionally unmapped to avoid misclassification), enriched centrally in `src/engine.ts` and emitted in JSON, SARIF (`properties.owaspMcp` + `owasp-mcp:*` tags), and Markdown outputs.
 - Golden precision/recall eval suite in `test/eval.test.ts` verifying 100% recall on line-jumping/exfil/shadowing/hidden Unicode payloads and 0 false positives on clean enterprise tools.
 
 ## [0.10.0] — 2026-12-30
