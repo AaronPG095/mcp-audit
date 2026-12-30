@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v0.9.2 Paginate Cycle And Handshake Tests
 ticket: local://MCPA:MCPA-Plan-v0-9-2-Paginate-Cycle-And-Handshake-Tests-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: bd2c0ed6b842dcded9c79dbafe4e127792cde1eb769bbc153ca34216e31a9738
+pr: https://github.com/AaronPG095/mcp-audit/pull/29
 ---
 # v0.9.2 Paginate Cycle And Handshake Tests
 
