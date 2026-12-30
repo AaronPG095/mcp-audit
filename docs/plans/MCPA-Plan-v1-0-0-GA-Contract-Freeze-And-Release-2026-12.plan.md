@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: v1.0.0 GA Contract Freeze And Release
 ticket: local://MCPA:MCPA-Plan-v1-0-0-GA-Contract-Freeze-And-Release-2026-12
-status: in-progress
+status: shipped
 priority: 
 state: 
 due: 
@@ -29,6 +29,7 @@ reviewProvenance: codex-exec
 reviewModel: gpt-6.3-astra
 baseBranch: main
 reviewFingerprint: 3d773a3272172f8fcdc495bc33db09baf9be0f9291e74782e1239fedd95d5ef5
+pr: https://github.com/AaronPG095/mcp-audit/pull/33
 ---
 # v1.0.0 GA Contract Freeze And Release
 
