@@ -26,7 +26,7 @@ CLI (scan --inspect | lock | diff)
         ├─> Read-Only Inspector (src/inspect/client.ts -> src/inspect/{shared,stdio,http}.ts)
         │     Stdio (child_process) & Streamable HTTP/SSE (fetch)
         │     Structurally restricted to: initialize, notifications/initialized, tools/list, resources/list, prompts/list
-        ├─> Dynamic Rule Engine (src/rules/dynamicRules.ts)
+        ├─> Dynamic Rule Engine (src/rules/dynamicRules.ts -> src/rules/dynamic/*)
         │     MCP-INJ-001..004 (prompt injection, exfiltration, shadowing, hidden Unicode across tools/resources/prompts)
         │     MCP-PERF-001 (schema token bloat & footprint estimation)
         │     Dynamic upgrade of MCP-PRIV-004 when live schemas confirm read + outbound/exec
@@ -50,7 +50,7 @@ AuditResult
   ├─> src/reporters/markdown.ts     GitHub-flavored Markdown report for PR comments
   └─> src/reporters/remediation.ts  Findings-only remediation report (Markdown or JSON via --remediation)
 
-CI & Packaging (v0.9.1)
+CI & Packaging (v0.10.0)
   ├─> action.yml                  Composite GitHub Action with optional upload-sarif & policy
   ├─> .github/workflows/ci.yml    Cross-OS (ubuntu-latest, windows-latest) typecheck, build, test
   ├─> .github/workflows/release.yml OIDC trusted npm publishing on v* tags (npm >= 11.5.1, --provenance)

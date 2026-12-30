@@ -20,7 +20,7 @@
 Build the tagged release with Node.js 20 or later:
 
 ```bash
-git clone --branch v0.9.1 --depth 1 https://github.com/AaronPG095/mcp-audit.git
+git clone --branch v0.10.0 --depth 1 https://github.com/AaronPG095/mcp-audit.git
 cd mcp-audit
 npm ci
 npm run build
@@ -120,7 +120,7 @@ Labels can retain hosts and paths. Review them before sharing comparison output.
 ## Sample Terminal Output
 
 ```text
-mcp-audit v0.9.1 (read-only static scan)
+mcp-audit v0.10.0 (read-only static scan)
 Scanned 1 config(s), 4 enabled server(s).
 
 [CRITICAL] MCP-SEC-001 Hardcoded secret or credential in MCP config
@@ -139,14 +139,16 @@ Summary: CRITICAL=3 HIGH=5 MEDIUM=3 INFO=0 (Total=11)
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: AaronPG095/mcp-audit@v0.9.1
+- uses: AaronPG095/mcp-audit@v0.10.0
   with:
     policy: strict-ci
     upload-sarif: 'true'
 ```
 
 ### Trusted Publishing (npm)
-Tag pushes matching `v*` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which verifies `typecheck`/`build`/`test`/`npm pack --dry-run`, upgrades `npm` to `>=11.5.1`, and publishes with `--provenance` via OIDC (`id-token: write`). Before pushing a release tag, configure the Trusted Publisher entry on npmjs.com (**Package Settings → Trusted publishing → GitHub Actions**):
+Tag pushes matching `v*` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which verifies `typecheck`/`build`/`test`/`npm pack --dry-run`, upgrades `npm` to `>=11.5.1`, and publishes with `--provenance` via OIDC (`id-token: write`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'`).
+
+> **First-time publish prerequisite:** npm Trusted Publishing requires the package to already exist under your npm account. The unscoped name `mcp-audit` is already registered at `0.0.1` on npmjs.com — verify ownership or publish once under a scoped name (e.g. `@aaronpg095/mcp-audit`) via `npm login && npm publish --access public` before attaching the Trusted Publisher entry:
 
 - **Organization / user:** `AaronPG095`
 - **Repository:** `mcp-audit`
