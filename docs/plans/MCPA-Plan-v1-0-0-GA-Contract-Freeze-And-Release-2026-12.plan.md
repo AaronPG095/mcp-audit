@@ -38,7 +38,7 @@ None
 ## Steps
 
 - [x] Add `test/contract.test.ts` freezing CLI, JSON, SARIF, and lockfile v1 contracts (AC1)
-- [ ] Bump version to `1.0.0` and sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2)
+- [x] Bump version to `1.0.0` and sync `README.md`, `ARCHITECTURE.md`, `CHANGELOG.md`, and `docs/ROADMAP.md` (AC2) verified: verified(cmd): adw roadmap lint --strict (91 lines, 0 warnings) @e6dda9a
 - [x] Verify `adw roadmap lint --strict`, `typecheck`, `build`, `test`, and `npm pack --dry-run` (AC3)
 
 ## Risks
