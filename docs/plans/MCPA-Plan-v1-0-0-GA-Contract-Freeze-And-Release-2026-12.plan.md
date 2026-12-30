@@ -13,6 +13,22 @@ agent: Gemini
 branch: feat/v1.0.0-ga-contract-freeze
 worktree: MCP-Audit
 startedAt: 2026-12-30
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: 6b56a24912bf13af865e11ba41d8a4a7e0c86284
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: warn
+reviewSession: 01a2c743-ff3e-7570-944a-6380206c6b12
+reviewProvenance: codex-exec
+reviewModel: gpt-6.3-astra
+baseBranch: main
+reviewFingerprint: 3d773a3272172f8fcdc495bc33db09baf9be0f9291e74782e1239fedd95d5ef5
 ---
 # v1.0.0 GA Contract Freeze And Release
 
@@ -56,3 +72,4 @@ Era 3 (`1.0.0` GA) executed via `/adw-loop` with Codex review.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-30 14:04 UTC, Codex (review: warn): The release changes are consistent, but AC1 does not fully freeze the advertised CLI contract. Strengthen the version and help assertions before GA. [reviewer: 01a2c743-ff3e-7570-944a-6380206c6b12] (model: gpt-6.3-astra)
