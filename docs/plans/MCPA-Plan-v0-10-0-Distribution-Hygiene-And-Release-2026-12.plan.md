@@ -13,6 +13,22 @@ agent: Gemini
 branch: chore/v0.10.0-distribution-hygiene-release
 worktree: MCP-Audit
 startedAt: 2026-12-30
+reviewRole: reviewer
+reviewAdapter: codex-exec
+reviewRevision: eb14a7bd66f151844a84f9cc8f466d9084c2c6c2
+reviewRequestedModel: gpt-6.3-astra
+reviewRequestedReasoning: medium
+reviewObservedModel: null
+reviewObservedReasoning: null
+reviewObservedStatus: unavailable
+reviewObservedSource: codex-exec
+reviewedBy: Codex
+reviewVerdict: warn
+reviewSession: 01a2c737-7576-7550-96d2-b2c4f52a7d71
+reviewProvenance: codex-exec
+reviewModel: gpt-6.3-astra
+baseBranch: main
+reviewFingerprint: ae13b8a1cb6bbf2c6d421be0694a9df18aa0ce33858a079c4c6fe8bccb39b25d
 ---
 # v0.10.0 Distribution Hygiene And Release
 
@@ -57,3 +73,4 @@ Era 1 (`0.10.0`) Phase 2 executed via `/adw-loop` with Codex review.
 ## Progress log
 
 <!-- One line per session/review, added with `ticket.mjs log` or `ticket.mjs review` -->
+- 2026-12-30 13:50 UTC, Codex (review: warn): The release changes satisfy the acceptance criteria. Clarify that scoped publishing requires updating the package name and lockfile before publishing. [reviewer: 01a2c737-7576-7550-96d2-b2c4f52a7d71] (model: gpt-6.3-astra)
