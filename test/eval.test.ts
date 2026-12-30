@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, it } from 'node:test';
+import { runStaticAudit } from '../src/engine.js';
 import { formatMarkdownReport } from '../src/reporters/markdown.js';
 import { formatSarifReport } from '../src/reporters/sarif.js';
 import { DYNAMIC_INSPECTION_RULES } from '../src/rules/dynamicRules.js';
@@ -161,5 +165,26 @@ describe('OWASP MCP Top 10 mapping & golden eval suite', () => {
 
     const md = formatMarkdownReport(result);
     assert.ok(md.includes('MCP03, MCP06'));
+  });
+
+  it('attaches owaspMcp tags centrally in runStaticAudit JSON findings', () => {
+    const tmp = mkdtempSync(path.join(os.tmpdir(), 'mcp-audit-owasp-'));
+    try {
+      writeFileSync(
+        path.join(tmp, '.mcp.json'),
+        JSON.stringify({
+          mcpServers: {
+            unpinned: { command: 'npx', args: ['-y', 'some-unpinned-pkg'] },
+          },
+        }),
+        'utf8',
+      );
+      const res = runStaticAudit({ cwd: tmp, includeGlobal: false, noIgnore: true });
+      const sc = res.findings.find((f) => f.ruleId === 'MCP-SC-001');
+      assert.ok(sc);
+      assert.deepEqual(sc.owaspMcp, ['MCP04']);
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });

@@ -14,9 +14,9 @@ export const RULE_OWASP_MCP_MAP: Record<string, string[]> = {
   'MCP-PRIV-004': ['MCP02', 'MCP06'],
   'MCP-INJ-001': ['MCP03', 'MCP06'],
   'MCP-INJ-002': ['MCP01', 'MCP06'],
-  'MCP-INJ-003': ['MCP03', 'MCP09'],
+  'MCP-INJ-003': ['MCP03', 'MCP06'],
   'MCP-INJ-004': ['MCP03', 'MCP06'],
-  'MCP-DRIFT-001': ['MCP04', 'MCP08'],
+  'MCP-DRIFT-001': ['MCP04', 'MCP03'],
 };
 
 export function getOwaspMcpTags(ruleId: string): string[] | undefined {
