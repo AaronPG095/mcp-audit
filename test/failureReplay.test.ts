@@ -126,13 +126,18 @@ describe('HTTP failure replay fixtures', () => {
   });
 
   it('stops repeated-cursor pagination and marks tools truncated', async () => {
-    const result = await replay((method) => ({
-      body:
-        method === 'tools/list'
-          ? JSON.stringify({ jsonrpc: '2.0', id: 1, result: { tools: [], nextCursor: 'loop' } })
-          : undefined,
-    }));
+    let toolsListCalls = 0;
+    const result = await replay((method) => {
+      if (method === 'tools/list') toolsListCalls += 1;
+      return {
+        body:
+          method === 'tools/list'
+            ? JSON.stringify({ jsonrpc: '2.0', id: 1, result: { tools: [], nextCursor: 'loop' } })
+            : undefined,
+      };
+    });
     assert.equal(result.status, 'ok');
     assert.deepEqual(result.truncatedLists, ['tools']);
+    assert.equal(toolsListCalls, 2);
   });
 });
