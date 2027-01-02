@@ -148,7 +148,7 @@ Summary: CRITICAL=3 HIGH=5 MEDIUM=3 INFO=0 (Total=11)
 ### Trusted Publishing (npm)
 Tag pushes matching `v*` trigger [`.github/workflows/release.yml`](.github/workflows/release.yml), which verifies `typecheck`/`build`/`test`/`npm pack --dry-run`, upgrades `npm` to `>=11.5.1`, and publishes with `--provenance` via OIDC (`id-token: write`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'`).
 
-> **First-time publish prerequisite:** npm Trusted Publishing requires the package to already exist under your npm account. The unscoped name `mcp-audit` is already registered at `0.0.1` on npmjs.com — verify ownership or publish once under a scoped name (e.g. `@aaronpg095/mcp-audit`) via `npm login && npm publish --access public` before attaching the Trusted Publisher entry:
+> **First-time publish prerequisite:** npm Trusted Publishing requires the package to already exist under your npm account. This repo publishes as `@aarndrogyne/mcp-audit` (the unscoped `mcp-audit` name is taken by another publisher at `0.0.1`). Run `npm login && npm publish --access public` once before attaching the Trusted Publisher entry:
 
 - **Organization / user:** `AaronPG095`
 - **Repository:** `mcp-audit`
