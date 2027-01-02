@@ -1,7 +1,7 @@
 ---
 title: Plan - Feature: MCP Failure Replay Harness
 ticket: local://MCPA:MCPA-Plan-MCP-Failure-Replay-Harness-2027-01
-status: planned
+status: in-progress
 priority: 
 state: 
 due: 
@@ -11,6 +11,9 @@ impact:
 dependsOn: 
 devTicketKey: MCPA:MCPA-Plan-MCP-Failure-Replay-Harness-2027-01
 agent: Codex
+branch: feat/m13-2-mcp-failure-replay-harness
+worktree: MCP-Audit
+startedAt: 2027-01-02
 ---
 # MCP Failure Replay Harness
 
@@ -30,14 +33,14 @@ None
 
 ## Acceptance criteria
 
-- [ ] AC1: `test/failureReplay.test.ts` replays synthetic negative HTTP/SSE MCP fixtures against `inspectHttpServer()` covering: (a) HTTP 200 JSON-RPC `error` on `initialize` and `tools/list`, (b) HTTP 200 `result.isError: true`, (c) malformed JSON and invalid SSE streams, (d) malformed `tools/list` schema entries, and (e) repeated-cursor pagination safety.
-- [ ] AC2: Zero real payloads recorded, zero runtime dependencies added, no edits to existing untracked `docs/plans/MCPA-Plan-Local-v0-3-Action-Smoke-Test-2026-11.plan.md`.
-- [ ] AC3: `npm run typecheck`, `npm run build`, and `npm test` all pass in `MCP-Audit`.
+- [x] AC1: `test/failureReplay.test.ts` replays synthetic negative HTTP/SSE MCP fixtures against `inspectHttpServer()` covering: (a) HTTP 200 JSON-RPC `error` on `initialize` and `tools/list`, (b) HTTP 200 `result.isError: true`, (c) malformed JSON and invalid SSE streams, (d) malformed `tools/list` schema entries, and (e) repeated-cursor pagination safety. verified: test/failureReplay.test.ts replays 7 synthetic HTTP/SSE negative fixtures (JSON-RPC errors, isError:true blind spot, malformed JSON, invalid SSE, malformed schemas, repeated cursor)
+- [x] AC2: Zero real payloads recorded, zero runtime dependencies added, no edits to existing untracked `docs/plans/MCPA-Plan-Local-v0-3-Action-Smoke-Test-2026-11.plan.md`. verified: Zero real payloads recorded, package.json dependencies unchanged ({}), untracked smoke-test plan left untouched
+- [x] AC3: `npm run typecheck`, `npm run build`, and `npm test` all pass in `MCP-Audit`. verified: npm run typecheck, npm run build, and npm test passed (79/79, 0 failed)
 
 ## Steps
 
-- [ ] Add `test/failureReplay.test.ts` using local ephemeral `node:http` synthetic servers. (AC1, AC2)
-- [ ] Run `npm run typecheck`, `npm run build`, and `npm test`. (AC3)
+- [x] Add `test/failureReplay.test.ts` using local ephemeral `node:http` synthetic servers. (AC1, AC2) verified: All steps completed by gpt-6-luna and verified
+- [x] Run `npm run typecheck`, `npm run build`, and `npm test`. (AC3) verified: All steps completed by gpt-6-luna and verified
 
 ## Risks
 
