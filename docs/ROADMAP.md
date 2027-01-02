@@ -17,6 +17,7 @@ None yet.
 
 ### 1.0.0 — GA Stability & Contract Freeze (Era 3)
 - **Status:** Shipped
+- [x] MCP Failure Replay Harness — `docs/plans/MCPA-Plan-MCP-Failure-Replay-Harness-2027-01.plan.md`
 - [x] v1.0.0 GA Contract Freeze And Release — `docs/plans/MCPA-Plan-v1-0-0-GA-Contract-Freeze-And-Release-2026-12.plan.md`
 
 ### 0.11.0 — OWASP MCP Top 10 & Rule Eval Suite (Era 2)
