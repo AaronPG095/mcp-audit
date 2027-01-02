@@ -1,5 +1,5 @@
 {
-  "name": "mcp-audit",
+  "name": "@aarndrogyne/mcp-audit",
   "version": "1.0.0",
   "description": "Fast, read-only, zero-dependency MCP Security & Permission Auditor CLI",
   "type": "module",
